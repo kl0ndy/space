@@ -221,3 +221,76 @@ details.faq-item p { margin-top: 14px; color: #cbd5e1; font-size: 0.96rem; line-
   .qr-card { padding: 10px; }
   .qr-card svg { width: 120px; height: 120px; }
 }
+/* === ИДЕАЛЬНАЯ МОБИЛЬНАЯ АДАПТАЦИЯ (СМАРТФОНЫ) === */
+@media (max-width: 768px) {
+  .container { padding: 0 16px; }
+
+  /* Компактная шапка в 2 аккуратных уровня */
+  .topbar { padding: 10px 0; }
+  .nav-inner { gap: 10px; }
+  .logo { font-size: 1.15rem; }
+  .nav-links {
+    width: 100%;
+    gap: 14px;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a:not(.btn-holo) { font-size: 0.85rem; white-space: nowrap; }
+  .nav-links .btn-holo {
+    position: absolute;
+    top: 10px;
+    right: 16px;
+    padding: 8px 14px !important;
+    font-size: 0.75rem !important;
+    border-radius: 12px;
+  }
+
+  /* Первый экран и Сатурн */
+  .hero { padding: 4px 0 40px; }
+  .saturn-wrap { max-width: 100%; margin: -10px auto -6px; }
+  .hint { font-size: 0.78rem; margin-bottom: 12px; line-height: 1.4; }
+  .badge { font-size: 0.78rem; padding: 6px 14px; margin-bottom: 14px; }
+  .hero h1 { font-size: 1.55rem; line-height: 1.25; margin-bottom: 14px; }
+  .hero p { font-size: 0.96rem; margin-bottom: 24px; line-height: 1.55; }
+
+  /* Кнопки на всю ширину для удобного нажатия пальцем */
+  .btn-group { flex-direction: column; gap: 12px; width: 100%; }
+  .btn-holo, .btn-sec { width: 100%; padding: 15px 20px; font-size: 0.88rem; text-align: center; }
+
+  /* Секции и сетка статистики 2x2 */
+  .sec { padding: 42px 0; }
+  .sec-head { margin-bottom: 28px; }
+  .sec-head h2, .sec-head h1 { font-size: 1.45rem; }
+  .sec-head p { font-size: 0.92rem; }
+
+  .grid-4 { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .grid-3 { grid-template-columns: 1fr; gap: 16px; }
+  .card { padding: 20px 18px; border-radius: 20px; }
+  .stat-num { font-size: 1.35rem; }
+  .stat div:last-child { font-size: 0.8rem; line-height: 1.35; }
+
+  /* Фильтры и карточки каталога */
+  .filter-bar { gap: 8px; margin-bottom: 24px; }
+  .btn-pill { padding: 9px 16px; font-size: 0.84rem; }
+  .icon { font-size: 2.1rem; margin-bottom: 10px; }
+  .card h3 { font-size: 1.05rem; }
+  .card p { font-size: 0.88rem; margin-bottom: 16px; }
+  .price { font-size: 1.05rem; }
+  .btn-card { padding: 11px 16px; font-size: 0.78rem; }
+
+  /* Блок акции CTA и подвал */
+  .cta { padding: 36px 20px; border-radius: 22px; }
+  .cta h2 { font-size: 1.35rem; }
+  .cta p { font-size: 0.95rem; margin-bottom: 22px; }
+
+  /* Модальное окно оплаты */
+  .modal { padding: 12px; }
+  .modal-box { padding: 24px 18px; border-radius: 22px; max-height: 92vh; overflow-y: auto; }
+  #finalPriceDisplay { font-size: 1.45rem !important; }
+  .qr-card { padding: 10px; }
+  .qr-card svg { width: 120px; height: 120px; }
+}
+
