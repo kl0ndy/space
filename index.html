@@ -5,6 +5,77 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SPACEPASS — Доступ к нейросетям и цифровым подпискам</title>
   <link rel="stylesheet" href="style.css?v=2">
+    <style>
+    /* Усиленное звездное небо с мерцанием */
+    .stars {
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
+        radial-gradient(1.5px 1.5px at 70px 110px, #80ffdb, transparent),
+        radial-gradient(2.5px 2.5px at 140px 50px, #ffc6ff, transparent),
+        radial-gradient(1.5px 1.5px at 200px 160px, #ffd6a5, transparent),
+        radial-gradient(2px 2px at 260px 80px, #ffffff, transparent),
+        radial-gradient(1.5px 1.5px at 310px 190px, #a0c4ff, transparent),
+        radial-gradient(2px 2px at 50px 210px, #80ffdb, transparent),
+        radial-gradient(1.5px 1.5px at 110px 250px, #ffffff, transparent),
+        radial-gradient(2px 2px at 230px 20px, #ffc6ff, transparent);
+      background-size: 330px 270px;
+      opacity: 0.95;
+      animation: twinkle 4s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle {
+      0% { opacity: 0.65; }
+      100% { opacity: 1; }
+    }
+
+    /* Гарантированная адаптация под телефон */
+    @media (max-width: 768px) {
+      .container { padding: 0 16px !important; }
+      .planet-left, .planet-right { display: none !important; }
+
+      .topbar { padding: 10px 0 !important; }
+      .nav-inner { flex-wrap: nowrap !important; justify-content: space-between !important; }
+      .logo { font-size: 1.15rem !important; }
+      .nav-links { gap: 0 !important; }
+      .nav-links li:not(:last-child) { display: none !important; }
+      .nav-links .btn-holo {
+        padding: 9px 15px !important;
+        font-size: 0.78rem !important;
+        border-radius: 12px !important;
+        width: auto !important;
+      }
+
+      .hero { padding: 4px 0 40px !important; }
+      .saturn-wrap {
+        width: 118% !important;
+        margin-left: -9% !important;
+        margin-top: -10px !important;
+        margin-bottom: -8px !important;
+      }
+      .hint { font-size: 0.76rem !important; margin-bottom: 12px !important; }
+      .badge { font-size: 0.75rem !important; padding: 6px 14px !important; margin-bottom: 14px !important; }
+      .hero h1 { font-size: 1.45rem !important; line-height: 1.25 !important; margin-bottom: 12px !important; }
+      .hero p { font-size: 0.92rem !important; margin-bottom: 22px !important; }
+
+      .btn-group { flex-direction: column !important; gap: 10px !important; width: 100% !important; }
+      .btn-holo, .btn-sec { width: 100% !important; padding: 14px 18px !important; font-size: 0.86rem !important; text-align: center !important; }
+
+      .sec { padding: 40px 0 !important; }
+      .sec-head { margin-bottom: 24px !important; }
+      .sec-head h2 { font-size: 1.38rem !important; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
+      .grid-3 { grid-template-columns: 1fr !important; gap: 14px !important; }
+      .card { padding: 18px 14px !important; border-radius: 18px !important; }
+      .stat-num { font-size: 1.25rem !important; }
+
+      .filter-bar { flex-wrap: nowrap !important; justify-content: flex-start !important; overflow-x: auto !important; gap: 8px !important; margin-bottom: 20px !important; }
+      .btn-pill { padding: 8px 14px !important; font-size: 0.8rem !important; white-space: nowrap !important; flex-shrink: 0 !important; }
+
+      .cta { padding: 30px 16px !important; }
+      .cta h2 { font-size: 1.28rem !important; }
+      .modal-box { padding: 22px 16px !important; max-height: 92vh !important; overflow-y: auto !important; }
+    }
+  </style>
+
 </head>
 <body>
   <div class="space-bg"></div>
