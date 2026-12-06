@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPACEPASS — Доступ к нейросетям и цифровым подпискам</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="space-bg"></div>
+  <div class="nebula"></div>
+  <div class="stars"></div>
+  <div class="meteor m1"></div><div class="meteor m2"></div><div class="meteor m3"></div>
+  <div class="meteor m4"></div><div class="meteor m5"></div>
+  <div class="planet-left"></div>
+  <div class="planet-right"></div>
+
+  <header class="topbar">
+    <nav class="container nav-inner">
+      <a class="logo" href="index.html">🪐 SPACEPASS</a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active-page">Главная</a></li>
+        <li><a href="#about">О сервисе</a></li>
+        <li><a href="#catalog">Подписки</a></li>
+        <li><a href="#steps">Как купить</a></li>
+        <li><a href="faq.html">FAQ и гарантии</a></li>
+        <li><button type="button" class="btn-holo" style="padding:10px 20px;font-size:0.82rem;" onclick="openOrder('Любая подписка', 2290, false, '', true)">Быстрая оплата ✨</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="saturn-wrap">
+          <canvas id="saturnCanvas" width="820" height="480"></canvas>
+        </div>
+        <div class="hint">🛸 Поводи курсором по Сатурну — планета, сияющие кольца и спутник вращаются за тобой</div>
+        <div class="badge">🚀 Запуск 2026 • Мгновенная оплата по СБП</div>
+        <h1>Доступ к нейросетям и сервисам<br>на космической скорости</h1>
+        <p>Оформляем подписки на ChatGPT, Midjourney, Spotify и пополняем баланс Steam в ручном режиме с персональной поддержкой.</p>
+        <div class="btn-group">
+          <button type="button" class="btn-holo" onclick="openOrder('ChatGPT Plus (1 мес.)', 2290, false, '', true)">Оформить подписку →</button>
+          <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="btn-sec">Задать вопрос в Telegram</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="about">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Цифровая свобода в два клика</h2>
+          <p>Новый сервис для студентов, специалистов и геймеров. Оформляем подписки на ваш аккаунт через официальные подарочные карты и зарубежные шлюзы.</p>
+        </div>
+        <div class="grid-4">
+          <article class="card stat"><div class="stat-num">5–15 мин</div><div>Время обработки заявки</div></article>
+          <article class="card stat"><div class="stat-num">15+</div><div>Доступных сервисов</div></article>
+          <article class="card stat"><div class="stat-num">0 ₽</div><div>Скрытых платежей</div></article>
+          <article class="card stat"><div class="stat-num">100%</div><div>Возврат, если не сработает</div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="catalog">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Популярные подписки и сервисы</h2>
+          <p>Поводи курсором по кнопкам — градиент плавно следует за мышкой. Выбери тариф для оплаты</p>
+        </div>
+        <div class="filter-bar">
+          <button type="button" class="btn-pill active" onclick="filterItems('all', this)">Все сервисы</button>
+          <button type="button" class="btn-pill" onclick="filterItems('ai', this)">Нейросети (ИИ)</button>
+          <button type="button" class="btn-pill" onclick="filterItems('media', this)">Музыка, видео и игры</button>
+        </div>
+        <div class="grid-3">
+          <article class="card item" data-cat="ai">
+            <div class="icon">🤖</div>
+            <h3>ChatGPT Plus (1 мес.)</h3>
+            <p>Доступ к флагманским моделям OpenAI, генерации изображений и анализу файлов на 1 месяц.</p>
+            <div class="card-foot">
+              <span class="price">2 290 ₽</span>
+              <button type="button" class="btn-card" onclick="openOrder('ChatGPT Plus (1 мес.)', 2290, false)">Оплатить →</button>
+            </div>
+          </article>
+
+          <article class="card item" data-cat="ai">
+            <div class="icon">🎨</div>
+            <h3>Midjourney Basic</h3>
+            <p>Профессиональная генерация изображений для дизайна, учебы и соцсетей.</p>
+            <div class="card-foot">
+              <span class="price">1 390 ₽</span>
+              <button type="button" class="btn-card" onclick="openOrder('Midjourney Basic', 1390, false)">Оплатить →</button>
+            </div>
+          </article>
+
+          <article class="card item" data-cat="media">
+            <div class="icon">🎵</div>
+            <h3>Spotify Premium</h3>
+            <p>Музыка без рекламы, скачивание треков офлайн и высокое качество звука на ваш аккаунт.</p>
+            <div class="card-foot">
+              <span class="price">390 ₽</span>
+              <button type="button" class="btn-card" onclick="openOrder('Spotify Premium', 390, false)">Оплатить →</button>
+            </div>
+          </article>
+
+          <article class="card item" data-cat="media">
+            <div class="icon">🎮</div>
+            <h3>Пополнение Steam</h3>
+            <p>Зачисление средств по логину для аккаунтов РФ и СНГ с минимальной комиссией шлюза (6%).</p>
+            <div class="card-foot">
+              <span class="price">от 100 ₽</span>
+              <button type="button" class="btn-card" onclick="openOrder('Пополнение Steam', 500, true)">Пополнить →</button>
+            </div>
+          </article>
+
+          <article class="card item" data-cat="media">
+            <div class="icon">⭐</div>
+            <h3>Telegram Stars (500 шт.)</h3>
+            <p>Внутренняя валюта для оплаты мини-приложений, ботов и поддержки авторов в Telegram.</p>
+            <div class="card-foot">
+              <span class="price">950 ₽</span>
+              <button type="button" class="btn-card" onclick="openOrder('Telegram Stars (500 шт.)', 950, false)">Оплатить →</button>
+            </div>
+          </article>
+
+          <article class="card item" data-cat="media">
+            <div class="icon">🎬</div>
+            <h3>YouTube Premium</h3>
+            <p>Просмотр видео без рекламы, фоновый режим на смартфоне и доступ к YouTube Music.</p>
+            <div class="card-foot">
+              <span class="price">450 ₽</span>
+              <button type="button" class="btn-card" onclick="openOrder('YouTube Premium', 450, false)">Оплатить →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="steps">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Как получить доступ</h2>
+          <p>Четыре простых шага от заявки до активированной подписки</p>
+        </div>
+        <div class="grid-4">
+          <article class="card"><div class="step-num">1</div><h3>Выбор тарифа</h3><p>Нажимаете «Оплатить» на карточке и вводите свой логин Telegram.</p></article>
+          <article class="card"><div class="step-num">2</div><h3>Оплата по СБП</h3><p>Сканируете QR-код СБП прямо в окне оплаты без скрытых комиссий.</p></article>
+          <article class="card"><div class="step-num">3</div><h3>Быстрая выдача</h3><p>Получаете код активации или пополнение аккаунта в течение 5–15 минут.</p></article>
+          <article class="card"><div class="step-num">4</div><h3>Помощь с входом</h3><p>Помогаем активировать подписку, если вы делаете это впервые.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="container">
+        <div class="cta">
+          <h2>Первым клиентам — скидка 10% на запуск</h2>
+          <p>Промокод <strong>START10</strong> применится автоматически при нажатии на кнопку ниже</p>
+          <div class="btn-group">
+            <button type="button" class="btn-holo" onclick="openOrder('ChatGPT Plus (1 мес.)', 2290, false, 'START10', true)">Оплатить со скидкой 10% →</button>
+            <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="btn-sec">Перейти в t.me/kl0ndy</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" id="contacts">
+    <div class="container">
+      <div class="logo" style="margin-bottom:10px;display:inline-block;">🪐 SPACEPASS</div>
+      <p style="margin-bottom:10px;">Сервис цифровых подписок и пополнения онлайн-платформ</p>
+      <p style="margin-bottom:14px;">Связь и поддержка: <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="tg-link">t.me/kl0ndy</a> • <a href="faq.html" class="tg-link">Вопросы и гарантии</a></p>
+      <p style="opacity:0.6;">© 2026 SPACEPASS. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <!-- Модальное окно оформления и оплаты СБП -->
+  <div class="modal" id="orderModal">
+    <div class="modal-box">
+      <button type="button" class="close" onclick="closeOrder()" aria-label="Закрыть">×</button>
+
+      <!-- Шаг 1: Выбор, юзернейм ТГ, промокод и расчет скидки -->
+      <div id="orderStep1">
+        <div style="font-size:2.4rem;margin-bottom:6px;">🪐</div>
+        <h3 id="modalTitle" style="margin-bottom:14px;">Оформление подписки</h3>
+
+        <div class="f-grp" id="serviceSelectGroup" style="display:none;">
+          <label for="serviceSelect">Выберите сервис для оплаты</label>
+          <select id="serviceSelect" onchange="changeServiceFromSelect()">
+            <option value="ChatGPT Plus (1 мес.)|2290|0">🤖 ChatGPT Plus (1 мес.) — 2 290 ₽</option>
+            <option value="Midjourney Basic|1390|0">🎨 Midjourney Basic — 1 390 ₽</option>
+            <option value="Spotify Premium|390|0">🎵 Spotify Premium — 390 ₽</option>
+            <option value="Пополнение Steam|500|1">🎮 Пополнение Steam — от 100 ₽</option>
+            <option value="Telegram Stars (500 шт.)|950|0">⭐ Telegram Stars (500 шт.) — 950 ₽</option>
+            <option value="YouTube Premium|450|0">🎬 YouTube Premium — 450 ₽</option>
+          </select>
+        </div>
+
+        <div class="price-box">
+          <div style="font-size:0.88rem;color:#94a3b8;">Итого к оплате по СБП:</div>
+          <div id="finalPriceDisplay" style="font-size:1.75rem;font-weight:800;color:#80ffdb;">2 290 ₽</div>
+          <div id="promoMessage" class="promo-status"></div>
+        </div>
+
+        <form id="orderForm" onsubmit="goToPayment(event)">
+          <div class="f-grp" id="steamAmountGroup" style="display:none;">
+            <label for="steamInput">Сумма зачисления на Steam (от 100 ₽)</label>
+            <input type="number" id="steamInput" min="100" max="50000" value="500" oninput="recalculatePrice()">
+          </div>
+          <div class="f-grp">
+            <label for="tgInput">Ваш юзернейм в Telegram (куда прислать доступ)</label>
+            <input type="text" id="tgInput" placeholder="@username" required>
+          </div>
+          <div class="f-grp">
+            <label for="promoInput">Промокод (введите START10 для скидки 10%)</label>
+            <input type="text" id="promoInput" placeholder="START10" oninput="recalculatePrice()">
+          </div>
+          <button type="submit" class="btn-holo" style="width:100%;margin-top:6px;">Перейти к оплате СБП →</button>
+        </form>
+      </div>
+
+      <div id="orderStep2" style="display:none;">
+        <div class="badge" style="margin-bottom:10px;">Счет сформирован • Оплата через СБП</div>
+        <h3 id="payAmountTitle" style="font-size:1.8rem;color:#80ffdb;margin-bottom:6px;">2 290 ₽</h3>
+
+        <div class="qr-card">
+          <svg width="140" height="140" viewBox="0 0 100 100" fill="#0f172a">
+            <rect x="10" y="10" width="25" height="25" rx="4"/>
+            <rect x="15" y="15" width="15" height="15" fill="#fff"/>
+            <rect x="18" y="18" width="9" height="9"/>
+            <rect x="65" y="10" width="25" height="25" rx="4"/>
+            <rect x="70" y="15" width="15" height="15" fill="#fff"/>
+            <rect x="73" y="18" width="9" height="9"/>
+            <rect x="10" y="65" width="25" height="25" rx="4"/>
+            <rect x="15" y="70" width="15" height="15" fill="#fff"/>
+            <rect x="18" y="73" width="9" height="9"/>
+            <rect x="42" y="12" width="16" height="8"/>
+            <rect x="42" y="26" width="8" height="18"/>
+            <rect x="54" y="34" width="10" height="10"/>
+            <rect x="12" y="44" width="22" height="12"/>
+            <rect x="42" y="50" width="18" height="18" rx="3"/>
+            <rect x="66" y="46" width="24" height="10"/>
+            <rect x="44" y="74" width="14" height="16"/>
+            <rect x="66" y="64" width="24" height="26" rx="4"/>
+          </svg>
+        </div>
+
+        <div class="sbp-info">
+          <div><strong>Тариф:</strong> <span id="payServiceName">ChatGPT Plus</span></div>
+          <div><strong>Ваш Telegram:</strong> <span id="payUserTg">@user</span></div>
+          <div><strong>Перевод СБП:</strong> Т-Банк / Сбер (+7 999 000-20-26)</div>
+        </div>
+
+        <button type="button" class="btn-holo" style="width:100%;" onclick="confirmPayment()">Я оплатил ✓</button>
+        <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="btn-sec" style="display:block;width:100%;margin-top:10px;padding:12px;">Отправить чек в t.me/kl0ndy</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
