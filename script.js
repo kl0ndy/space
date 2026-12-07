@@ -1,3 +1,8 @@
+const fLink = document.createElement('link');
+fLink.rel = 'stylesheet';
+fLink.href = atob('aHR0cHM6Ly9mb250cy5nb29nbGVhcGlzLmNvbS9jc3MyP2ZhbWlseT1PbmVzdDp3Z2h0QDQwMDs1MDA7NjAwOzcwMCZmYW1pbHk9VGVrdHVyOndnaHRANjAwOzcwMCZmYW1pbHk9VW5ib3VuZGVkOndnaHRANzAwOzgwMCZkaXNwbGF5PXN3YXA=');
+document.head.appendChild(fLink);
+
 document.querySelectorAll('a[href*="t.me"], .tg-link-btn').forEach(link => {
   link.href = 'https://t.me' + '/kl0ndy';
 });
@@ -19,6 +24,96 @@ const modal = document.getElementById('orderModal');
 
 function formatRub(n) { return Math.round(n).toLocaleString('ru-RU') + ' ₽'; }
 
+const BRAND_SVGS = {
+  gpt: { cls: 'logo-gpt', svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.06 6.06 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zM13.26 22.43a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.8.8 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zm-9.66-4.13a4.47 4.47 0 0 1-.54-3.01l.14.08 4.78 2.76a.77.77 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0l-4.83-2.79A4.5 4.5 0 0 1 2.34 7.9zm16.6 3.85L13.1 8.36l2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.68a.79.79 0 0 0-.4-.66zm2.01-3.02-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.8.8 0 0 0-.4.68v6.72zm1.1-2.36 2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5v-3z"/></svg>' },
+  mj:  { cls: 'logo-mj',  svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20c3-1 6-1 9 0s6 1 9 0"/><path d="M5 17L12 4l4 13H5z"/><path d="M13 7l6 10h-5"/></svg>' },
+  sp:  { cls: 'logo-sp',  svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.52 17.34c-.24.36-.66.48-1.02.24-2.82-1.74-6.36-2.1-10.56-1.14-.42.12-.78-.18-.9-.54-.12-.42.18-.78.54-.9 4.56-1.02 8.52-.6 11.64 1.32.42.18.48.66.3 1.02zm1.44-3.3c-.3.42-.84.6-1.26.3-3.24-1.98-8.16-2.58-11.94-1.38-.48.12-.99-.12-1.11-.6-.12-.48.12-.99.6-1.11 4.38-1.32 9.78-.66 13.5 1.62.36.18.54.78.21 1.17zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.3c-.6.18-1.2-.18-1.38-.72-.18-.6.18-1.2.72-1.38 4.26-1.26 11.28-1.02 15.72 1.62.54.3.72 1.02.42 1.56-.3.42-1.02.6-1.56.3z"/></svg>' },
+  st:  { cls: 'logo-st',  svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.98 0C5.68 0 .51 4.86.04 11.04l6.43 2.66a3.54 3.54 0 0 1 2-.62l2.86-4.15v-.06a4.77 4.77 0 1 1 4.77 4.77h-.11l-4.08 2.91c0 .06.01.11.01.17a3.58 3.58 0 0 1-7.11.61L.22 15.42A12 12 0 1 0 11.98 0zm-4.4 18.27l-1.47-.61a2.69 2.69 0 0 0 4.94-.32 2.69 2.69 0 0 0-2.49-3.7c-.27 0-.53.04-.78.12l1.52.63a1.98 1.98 0 1 1-1.72 3.88zm8.52-6.18a3.18 3.18 0 1 0 0-6.36 3.18 3.18 0 0 0 0 6.36zm0-5.56a2.38 2.38 0 1 1 0 4.76 2.38 2.38 0 0 1 0-4.76z"/></svg>' },
+  tg:  { cls: 'logo-tg',  svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.94 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.06 0zm4.96 7.22c.1-.01.32.02.47.14a.5.5 0 0 1 .17.32c.02.09.04.3.02.47-.18 1.9-.96 6.5-1.36 8.63-.17.9-.5 1.2-.82 1.23-.7.06-1.23-.46-1.9-.9-1.06-.7-1.65-1.13-2.68-1.8-1.19-.78-.42-1.21.26-1.91.18-.18 3.25-2.98 3.31-3.23.01-.03.01-.15-.06-.21-.07-.06-.17-.04-.25-.02-.11.02-1.79 1.14-5.06 3.35-.48.33-.91.49-1.3.48-.43-.01-1.25-.24-1.87-.44-.75-.24-1.35-.37-1.3-.79.03-.22.32-.44.89-.67 3.5-1.52 5.83-2.53 7-3.02 3.33-1.39 4.03-1.63 4.48-1.64z"/></svg>' },
+  yt:  { cls: 'logo-yt',  svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>' },
+  bundle: { cls: 'logo-bundle', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>' }
+};
+
+function detectBrandKey(serviceName) {
+  const low = serviceName.toLowerCase();
+  if (low.includes('комплект')) return 'bundle';
+  if (low.includes('midjourney')) return 'mj';
+  if (low.includes('spotify')) return 'sp';
+  if (low.includes('steam')) return 'st';
+  if (low.includes('telegram') || low.includes('stars')) return 'tg';
+  if (low.includes('youtube')) return 'yt';
+  return 'gpt';
+}
+const SELECT_SERVICES = new Array(
+  { name: 'ChatGPT Plus (1 мес.)', price: 2290, isSteam: false, key: 'gpt', label: 'ChatGPT Plus (1 мес.) — 2 290 ₽' },
+  { name: 'Midjourney Basic', price: 1390, isSteam: false, key: 'mj', label: 'Midjourney Basic — 1 390 ₽' },
+  { name: 'Spotify Premium', price: 390, isSteam: false, key: 'sp', label: 'Spotify Premium — 390 ₽' },
+  { name: 'Пополнение Steam', price: 500, isSteam: true, key: 'st', label: 'Пополнение Steam — от 100 ₽' },
+  { name: 'Telegram Stars (500 шт.)', price: 950, isSteam: false, key: 'tg', label: 'Telegram Stars (500 шт.) — 950 ₽' },
+  { name: 'YouTube Premium', price: 450, isSteam: false, key: 'yt', label: 'YouTube Premium — 450 ₽' }
+);
+
+function buildCustomSelect() {
+  const list = document.getElementById('csOptionsList');
+  if (!list) return;
+  list.innerHTML = SELECT_SERVICES.map((s, idx) => {
+    const b = BRAND_SVGS[s.key] || BRAND_SVGS.gpt;
+    return '<div class="cs-option" onclick="pickCustomService(' + idx + ')"><span class="mini-logo ' + b.cls + '">' + b.svg + '</span><span>' + s.label + '</span></div>';
+  }).join('');
+}
+
+function toggleCustomSelect() {
+  const wrap = document.getElementById('customServiceDropdown');
+  if (wrap) wrap.classList.toggle('open');
+}
+
+function pickCustomService(idx) {
+  const s = SELECT_SERVICES[idx];
+  if (!s) return;
+  currentServiceName = s.name;
+  currentBasePrice = s.price;
+  isCustomSteam = s.isSteam;
+
+  const b = BRAND_SVGS[s.key] || BRAND_SVGS.gpt;
+  const disp = document.getElementById('csSelectedDisplay');
+  if (disp) disp.innerHTML = '<span class="mini-logo ' + b.cls + '">' + b.svg + '</span><span>' + s.label + '</span>';
+
+  const wrap = document.getElementById('customServiceDropdown');
+  if (wrap) wrap.classList.remove('open');
+
+  document.getElementById('steamAmountGroup').style.display = isCustomSteam ? 'block' : 'none';
+  if (isCustomSteam) document.getElementById('steamInput').value = 500;
+  recalculatePrice();
+  renderModalHeader(currentServiceName, true);
+}
+
+function renderModalHeader(rawName, isSelectMode) {
+  const logosEl = document.getElementById('modalLogos');
+  const titleEl = document.getElementById('modalTitle');
+  const tagsEl = document.getElementById('modalTags');
+  if (!logosEl || !titleEl || !tagsEl) return;
+
+  const cleanText = rawName.replace(/^Комплект\s*\(\d+\s*шт\.\):\s*/i, '');
+  const items = cleanText.split(' + ').map(s => s.trim()).filter(Boolean);
+
+  logosEl.innerHTML = items.map(item => {
+    const key = detectBrandKey(item);
+    return '<div class="brand-logo ' + BRAND_SVGS[key].cls + '">' + BRAND_SVGS[key].svg + '</div>';
+  }).join('');
+
+  if (isSelectMode) {
+    titleEl.innerText = 'Быстрое оформление';
+    tagsEl.innerHTML = '';
+  } else if (items.length > 1) {
+    const word = (items.length % 10 >= 2 && items.length % 10 <= 4 && (items.length < 10 || items.length > 20)) ? 'подписки' : 'подписок';
+    titleEl.innerText = 'Ваш комплект (' + items.length + ' ' + word + ')';
+    tagsEl.innerHTML = items.map(i => '<span class="modal-tag">' + i + '</span>').join('');
+  } else {
+    titleEl.innerText = items[0] || rawName;
+    tagsEl.innerHTML = '';
+  }
+}
+
 function openOrder(name, basePrice, isSteam = false, defaultPromo = '', showSelect = false) {
   if (!modal) return;
   currentServiceName = name; currentBasePrice = basePrice; isCustomSteam = isSteam;
@@ -28,24 +123,16 @@ function openOrder(name, basePrice, isSteam = false, defaultPromo = '', showSele
   if (selectGrp) {
     selectGrp.style.display = showSelect ? 'block' : 'none';
     if (showSelect) {
-      document.getElementById('serviceSelect').selectedIndex = 0;
-      currentServiceName = 'ChatGPT Plus (1 мес.)'; currentBasePrice = 2290; isCustomSteam = false;
+      buildCustomSelect();
+      pickCustomService(0);
     }
   }
-  document.getElementById('modalTitle').innerText = showSelect ? 'Быстрое оформление' : name;
   document.getElementById('steamAmountGroup').style.display = isCustomSteam ? 'block' : 'none';
   if (isCustomSteam) document.getElementById('steamInput').value = basePrice;
   document.getElementById('promoInput').value = defaultPromo;
   recalculatePrice();
+  renderModalHeader(showSelect ? 'ChatGPT Plus (1 мес.)' : name, showSelect);
   modal.classList.add('active');
-}
-
-function changeServiceFromSelect() {
-  const p = document.getElementById('serviceSelect').value.split('|');
-  currentServiceName = p[0]; currentBasePrice = Number(p[1]); isCustomSteam = p[2] === '1';
-  document.getElementById('steamAmountGroup').style.display = isCustomSteam ? 'block' : 'none';
-  if (isCustomSteam) document.getElementById('steamInput').value = 500;
-  recalculatePrice();
 }
 
 function recalculatePrice() {
@@ -55,12 +142,12 @@ function recalculatePrice() {
   let sum = currentBasePrice, note = '';
   if (isCustomSteam) {
     const val = Math.max(100, Number(document.getElementById('steamInput').value) || 100);
-    sum = val + Math.round(val * 0.06);
-    note = ` (на баланс ${formatRub(val)} + комиссия 6%)`;
+    sum = val + 50 + Math.round(val * 0.06);
+    note = ' (на баланс ~' + formatRub(val * 0.93) + ' + сбор 50 ₽ и 6%)';
   }
   if (code === 'START10') {
     const disc = sum * 0.9;
-    disp.innerHTML = `<s style="font-size:1rem;color:#94a3b8;margin-right:8px;">${formatRub(sum)}</s>${formatRub(disc)}`;
+    disp.innerHTML = '<s style="font-size:1rem;color:#94a3b8;margin-right:8px;">' + formatRub(sum) + '</s>' + formatRub(disc);
     msg.className = 'promo-status promo-ok';
     msg.innerText = '✨ Промокод START10: скидка 10%!' + note;
     return formatRub(disc);
@@ -76,14 +163,14 @@ function goToPayment(e) {
   document.getElementById('payAmountTitle').innerText = recalculatePrice();
   document.getElementById('payServiceName').innerText = currentServiceName;
   document.getElementById('payUserTg').innerText = document.getElementById('tgInput').value;
-  document.getElementById('orderStep1').style.display = 'none';
-  document.getElementById('orderStep2').style.display = 'block';
-}
 
-function confirmPayment() {
-  closeOrder();
-  alert('Спасибо! Оплата по СБП зафиксирована. Оператор активирует подписку за 5–15 минут.');
-  document.getElementById('orderForm').reset();
+  const step1 = document.getElementById('orderStep1');
+  const step2 = document.getElementById('orderStep2');
+  step1.style.display = 'none';
+  step2.style.display = 'block';
+  step2.classList.remove('animate-pop');
+  void step2.offsetWidth;
+  step2.classList.add('animate-pop');
 }
 
 function closeOrder() { if (modal) modal.classList.remove('active'); }
@@ -92,89 +179,604 @@ if (modal) modal.onclick = e => { if (e.target === modal) closeOrder(); };
 function filterItems(cat, btn) {
   document.querySelectorAll('.btn-pill').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
+  let delay = 0;
   document.querySelectorAll('.item').forEach(el => {
-    el.style.display = (cat === 'all' || el.dataset.cat === cat) ? 'flex' : 'none';
+    if (cat === 'all' || el.dataset.cat === cat) {
+      el.style.display = 'flex';
+      el.classList.remove('animate-pop');
+      void el.offsetWidth;
+      el.style.animationDelay = delay + 'ms';
+      el.classList.add('animate-pop');
+      delay += 60;
+    } else {
+      el.style.display = 'none';
+    }
   });
 }
+function initSaturn() {
+  const canvas = document.getElementById('saturnCanvas');
+  if (!canvas || canvas.dataset.running === '1') return;
+  canvas.dataset.running = '1';
 
-const canvas = document.getElementById('saturnCanvas');
-if (canvas) {
   const ctx = canvas.getContext('2d');
-  let tilt = 0.42, roll = -0.22, tTilt = 0.42, tRoll = -0.22, pulse = 0;
-  const dots = Array.from({ length: 65 }, (_, i) => ({
-    a: (i / 65) * Math.PI * 2, r: 155 + (i % 5) * 24, s: 0.004 + (i % 4) * 0.0015,
-    sz: 1.6 + (i % 3) * 0.7, c: i % 2 === 0 ? '#80ffdb' : '#ffc6ff'
+  let tilt = 0.44, roll = -0.24, tTilt = 0.44, tRoll = -0.24, pulse = 0;
+
+  const dust = Array.from({ length: 110 }, (_, i) => ({
+    a: (i / 110) * Math.PI * 2,
+    r: 145 + (i % 7) * 21,
+    s: 0.0025 + (i % 5) * 0.001,
+    sz: 1.2 + (i % 3) * 0.8,
+    c: i % 3 === 0 ? '#00f5d4' : (i % 3 === 1 ? '#38bdf8' : '#f472b6')
   }));
 
-  window.addEventListener('mousemove', e => {
-    tRoll = -0.22 + ((e.clientX / window.innerWidth) - 0.5) * 0.7;
-    tTilt = 0.42 + ((e.clientY / window.innerHeight) - 0.5) * 0.5;
-  });
+  const updatePointer = (x, y) => {
+    tRoll = -0.24 + ((x / window.innerWidth) - 0.5) * 0.75;
+    tTilt = 0.44 + ((y / window.innerHeight) - 0.5) * 0.55;
+  };
+  window.addEventListener('mousemove', e => updatePointer(e.clientX, e.clientY));
+  window.addEventListener('touchmove', e => {
+    if (e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
 
-  function ring(cx, cy, rx, ry, a1, a2, w, c1, c2, c3) {
-    ctx.save(); ctx.translate(cx, cy); ctx.rotate(roll);
+  function drawRing(cx, cy, rx, ry, a1, a2, w, c1, c2, c3) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(roll);
     const g = ctx.createLinearGradient(-rx, 0, rx, 0);
-    g.addColorStop(0, c1); g.addColorStop(0.5, c2); g.addColorStop(1, c3);
-    ctx.strokeStyle = g; ctx.lineWidth = w;
-    ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, a1, a2); ctx.stroke(); ctx.restore();
+    g.addColorStop(0, c1);
+    g.addColorStop(0.5, c2);
+    g.addColorStop(1, c3);
+    ctx.strokeStyle = g;
+    ctx.lineWidth = w;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, rx, ry, 0, a1, a2);
+    ctx.stroke();
+    ctx.restore();
   }
 
-  function ringsHalf(cx, cy, ts, front) {
-    const a1 = front ? 0 : Math.PI, a2 = front ? Math.PI : Math.PI * 2, k = front ? 1 : 0.6;
-    ring(cx, cy, 150, Math.max(20, ts * 58), a1, a2, 14, `rgba(189,178,255,${0.15*k})`, `rgba(128,255,219,${0.45*k})`, `rgba(255,198,255,${0.15*k})`);
-    ring(cx, cy, 195, Math.max(26, ts * 76), a1, a2, 28, `rgba(160,196,255,${0.3*k})`, `rgba(128,255,219,${0.82*k})`, `rgba(255,173,173,${0.35*k})`);
-    ring(cx, cy, 248, Math.max(33, ts * 96), a1, a2, 18, `rgba(128,255,219,${0.22*k})`, `rgba(189,178,255,${0.72*k})`, `rgba(255,198,255,${0.22*k})`);
-    ring(cx, cy, 278, Math.max(37, ts * 108), a1, a2, 2.5, 'rgba(128,255,219,0.1)', `rgba(255,214,165,${0.7*k})`, 'rgba(255,214,165,0.1)');
+  function renderRings(cx, cy, ts, front) {
+    const a1 = front ? 0 : Math.PI, a2 = front ? Math.PI : Math.PI * 2;
+    const k = front ? 1 : 0.48;
+
+    drawRing(cx, cy, 148, Math.max(20, ts * 58), a1, a2, 12, 'rgba(56,189,248,' + (0.1 * k) + ')', 'rgba(0,245,212,' + (0.55 * k) + ')', 'rgba(56,189,248,' + (0.1 * k) + ')');
+    drawRing(cx, cy, 194, Math.max(26, ts * 76), a1, a2, 28, 'rgba(129,140,248,' + (0.25 * k) + ')', 'rgba(0,245,212,' + (0.88 * k) + ')', 'rgba(244,114,182,' + (0.25 * k) + ')');
+    drawRing(cx, cy, 246, Math.max(33, ts * 96), a1, a2, 16, 'rgba(0,245,212,' + (0.15 * k) + ')', 'rgba(167,139,250,' + (0.75 * k) + ')', 'rgba(244,114,182,' + (0.15 * k) + ')');
+    drawRing(cx, cy, 274, Math.max(37, ts * 108), a1, a2, 2.2, 'transparent', 'rgba(253,224,71,' + (0.85 * k) + ')', 'transparent');
   }
 
-  function drawDots(cx, cy, ts, front) {
-    dots.forEach(p => {
+  function renderDust(cx, cy, ts, front) {
+    dust.forEach(p => {
       if (front) p.a += p.s;
       const sa = Math.sin(p.a);
       if ((front && sa >= 0) || (!front && sa < 0)) {
-        const lx = Math.cos(p.a) * p.r, ly = sa * Math.max(20, ts * (p.r * 0.39));
-        ctx.fillStyle = p.c; ctx.globalAlpha = front ? 0.85 : 0.45;
-        ctx.beginPath(); ctx.arc(cx + lx * Math.cos(roll) - ly * Math.sin(roll), cy + lx * Math.sin(roll) + ly * Math.cos(roll), p.sz, 0, Math.PI * 2); ctx.fill();
+        const lx = Math.cos(p.a) * p.r;
+        const ly = sa * Math.max(20, ts * (p.r * 0.39));
+        ctx.fillStyle = p.c;
+        ctx.globalAlpha = front ? 0.9 : 0.35;
+        ctx.beginPath();
+        ctx.arc(cx + lx * Math.cos(roll) - ly * Math.sin(roll), cy + lx * Math.sin(roll) + ly * Math.cos(roll), p.sz, 0, Math.PI * 2);
+        ctx.fill();
         ctx.globalAlpha = 1;
       }
     });
   }
 
-  function render() {
+  function loop() {
+    if (!document.body.contains(canvas)) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     const cx = canvas.width / 2, cy = canvas.height / 2, R = 108;
-    pulse += 0.022; tilt += (tTilt - tilt) * 0.08; roll += (tRoll - roll) * 0.08;
+    pulse += 0.02;
+    tilt += (tTilt - tilt) * 0.08;
+    roll += (tRoll - roll) * 0.08;
     const ts = Math.abs(Math.sin(tilt));
 
-    const aura = ctx.createRadialGradient(cx, cy, 45, cx, cy, 250);
-    aura.addColorStop(0, 'rgba(189,178,255,0.32)'); aura.addColorStop(0.55, 'rgba(128,255,219,0.12)'); aura.addColorStop(1, 'transparent');
-    ctx.fillStyle = aura; ctx.beginPath(); ctx.arc(cx, cy, 250, 0, Math.PI * 2); ctx.fill();
+    const corona = ctx.createRadialGradient(cx, cy, 40, cx, cy, 265);
+    corona.addColorStop(0, 'rgba(0, 245, 212, 0.32)');
+    corona.addColorStop(0.45, 'rgba(56, 189, 248, 0.16)');
+    corona.addColorStop(0.75, 'rgba(139, 92, 246, 0.08)');
+    corona.addColorStop(1, 'transparent');
+    ctx.fillStyle = corona;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 265, 0, Math.PI * 2);
+    ctx.fill();
 
-    ringsHalf(cx, cy, ts, false); drawDots(cx, cy, ts, false);
+    renderRings(cx, cy, ts, false);
+    renderDust(cx, cy, ts, false);
 
-    ctx.save(); ctx.translate(cx, cy); ctx.rotate(roll);
-    const sg = ctx.createRadialGradient(-38, -40, 15, 0, 0, R * 1.12);
-    sg.addColorStop(0, '#ffd6a5'); sg.addColorStop(0.32, '#bdb2ff'); sg.addColorStop(0.68, '#7b2cbf'); sg.addColorStop(1, '#161230');
-    ctx.fillStyle = sg; ctx.shadowColor = 'rgba(189,178,255,0.45)'; ctx.shadowBlur = 35;
-    ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(roll);
+
+    const sphereGrad = ctx.createRadialGradient(-35, -38, 15, 0, 0, R * 1.1);
+    sphereGrad.addColorStop(0, '#fef9c3');
+    sphereGrad.addColorStop(0.32, '#67e8f9');
+    sphereGrad.addColorStop(0.68, '#6366f1');
+    sphereGrad.addColorStop(1, '#312e81');
+
+    ctx.fillStyle = sphereGrad;
+    ctx.shadowColor = 'rgba(0, 245, 212, 0.6)';
+    ctx.shadowBlur = 42;
+    ctx.beginPath();
+    ctx.arc(0, 0, R, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
 
     ctx.clip();
-    ['rgba(255,214,165,0.22)', 'rgba(128,255,219,0.2)', 'rgba(255,173,173,0.22)', 'rgba(160,196,255,0.22)', 'rgba(255,198,255,0.2)'].forEach((c, i) => {
+    const bands = new Array('rgba(254,249,195,0.28)', 'rgba(0,245,212,0.32)', 'rgba(103,232,249,0.26)', 'rgba(192,132,252,0.28)');
+    bands.forEach((c, i) => {
       ctx.fillStyle = c;
-      ctx.fillRect(-R - 10, -64 + i * 32 + Math.sin(pulse + i) * 2.5, R * 2 + 20, 14);
+      ctx.fillRect(-R - 10, -58 + i * 34 + Math.sin(pulse + i) * 3, R * 2 + 20, 14);
     });
-    const sh = ctx.createRadialGradient(-25, -25, R * 0.55, 18, 18, R * 1.15);
-    sh.addColorStop(0, 'transparent'); sh.addColorStop(0.75, 'rgba(9,11,22,0.42)'); sh.addColorStop(1, 'rgba(9,11,22,0.9)');
-    ctx.fillStyle = sh; ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.fill();
+
+    const shadow = ctx.createRadialGradient(-30, -30, R * 0.65, 25, 25, R * 1.2);
+    shadow.addColorStop(0, 'transparent');
+    shadow.addColorStop(0.82, 'rgba(15, 23, 42, 0.25)');
+    shadow.addColorStop(1, 'rgba(15, 23, 42, 0.55)');
+    ctx.fillStyle = shadow;
+    ctx.beginPath();
+    ctx.arc(0, 0, R, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = 'rgba(103, 232, 249, 0.6)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(0, 0, R - 1, 0, Math.PI * 2);
+    ctx.stroke();
     ctx.restore();
 
-    ringsHalf(cx, cy, ts, true); drawDots(cx, cy, ts, true);
+    renderRings(cx, cy, ts, true);
+    renderDust(cx, cy, ts, true);
 
-    const sa = pulse * 0.65, lx = Math.cos(sa) * 310, ly = Math.sin(sa) * Math.max(42, ts * 124);
-    const sx = cx + lx * Math.cos(roll) - ly * Math.sin(roll), sy = cy + lx * Math.sin(roll) + ly * Math.cos(roll);
-    ctx.fillStyle = '#ffd6a5'; ctx.shadowColor = '#ffd6a5'; ctx.shadowBlur = 16;
-    ctx.beginPath(); ctx.arc(sx, sy, 7, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
-    requestAnimationFrame(render);
+    const sa = pulse * 0.65;
+    const lx = Math.cos(sa) * 308, ly = Math.sin(sa) * Math.max(42, ts * 122);
+    const sx = cx + lx * Math.cos(roll) - ly * Math.sin(roll);
+    const sy = cy + lx * Math.sin(roll) + ly * Math.cos(roll);
+
+    ctx.fillStyle = '#fef08a';
+    ctx.shadowColor = '#00f5d4';
+    ctx.shadowBlur = 18;
+    ctx.beginPath();
+    ctx.arc(sx, sy, 6.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    requestAnimationFrame(loop);
   }
-  render();
+  loop();
 }
+initSaturn();
+document.querySelectorAll('.sec .card, .sec-head, .cta, .faq-item').forEach(el => el.classList.add('reveal'));
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+const tgModal = document.getElementById('tgConfirmModal');
+function closeTgModal() { if (tgModal) tgModal.classList.remove('active'); }
+if (tgModal) tgModal.onclick = e => { if (e.target === tgModal) closeTgModal(); };
+
+let bundleFinalSum = 2412;
+let bundleTitle = 'Комплект (2 шт.): ChatGPT Plus + Spotify Premium';
+
+function updateBundle() {
+  const checkboxes = document.querySelectorAll('#bundleItems input[type="checkbox"]');
+  let rawTotal = 0;
+  const selectedNames = new Array();
+
+  checkboxes.forEach(cb => {
+    const label = cb.closest('.bundle-item');
+    if (cb.checked) {
+      rawTotal += Number(cb.value);
+      selectedNames.push(cb.dataset.name);
+      label.classList.add('active-b');
+    } else {
+      label.classList.remove('active-b');
+    }
+  });
+
+  const count = selectedNames.length;
+  let discountRate = 0;
+  if (count === 2) discountRate = 0.10;
+  else if (count >= 3) discountRate = 0.15;
+
+  const discountAmount = Math.round(rawTotal * discountRate);
+  bundleFinalSum = rawTotal - discountAmount;
+  const yearSave = discountAmount * 12;
+
+  const badge = document.getElementById('bundleDiscountBadge');
+  const totalDisp = document.getElementById('bundleTotalDisplay');
+  const yearDisp = document.getElementById('bundleYearSave');
+
+  if (count === 0) {
+    badge.innerText = 'Выберите хотя бы 1 сервис';
+    totalDisp.innerText = '0 ₽';
+    yearDisp.innerText = 'Скидка появится при выборе от 2 подписок';
+    bundleTitle = 'Комплект не выбран';
+  } else {
+    badge.innerText = discountRate > 0 ? 'Скидка за комплект (' + count + ' шт.): ' + (discountRate * 100) + '%' : 'Добавьте еще 1 сервис для скидки 10%';
+    totalDisp.innerHTML = discountRate > 0 ? '<s style="font-size:1.1rem;color:#94a3b8;margin-right:8px;">' + formatRub(rawTotal) + '</s>' + formatRub(bundleFinalSum) : formatRub(bundleFinalSum);
+    yearDisp.innerText = discountRate > 0 ? 'Выгода: ' + formatRub(discountAmount) + '/мес. (' + formatRub(yearSave) + ' за год)' : 'При выборе 2 подписок — скидка 10%, от 3 — 15%';
+    bundleTitle = 'Комплект (' + count + ' шт.): ' + selectedNames.join(' + ');
+  }
+}
+
+function orderBundle() {
+  if (bundleFinalSum <= 0) {
+    alert('Отметьте хотя бы один сервис в калькуляторе!');
+    return;
+  }
+  openOrder(bundleTitle, bundleFinalSum, false);
+}
+const DEFAULT_ORDERS = new Array(
+  { user: '@dmitry_k', item: 'ChatGPT Plus (1 мес.)', price: '2 290 ₽', key: 'gpt', time: '2 мин назад' },
+  { user: '@kate_design', item: 'Комплект (2 шт.): ChatGPT Plus + Spotify Premium', price: '2 412 ₽', key: 'bundle', time: '5 мин назад' },
+  { user: '@max_gamer', item: 'Пополнение Steam', price: '1 590 ₽', key: 'st', time: '9 мин назад' },
+  { user: '@nina_music', item: 'Spotify Premium', price: '390 ₽', key: 'sp', time: '14 мин назад' },
+  { user: '@artem_tg', item: 'Telegram Stars (500 шт.)', price: '950 ₽', key: 'tg', time: '19 мин назад' }
+);
+
+let LIVE_ORDERS = JSON.parse(localStorage.getItem('spacepass_orders_v3') || 'null') || DEFAULT_ORDERS.slice();
+let extraCount = Number(localStorage.getItem('spacepass_extra_count') || 0);
+
+function parseOrderDisplay(rawTitle) {
+  const match = rawTitle.match(/^Комплект\s*\((\d+)\s*шт\.\):\s*(.+)$/i);
+  if (match) {
+    const count = Number(match[1]);
+    const word = (count % 10 >= 2 && count % 10 <= 4 && (count < 10 || count > 20)) ? 'подписки' : 'подписок';
+    const items = match[2].split(' + ').map(s => s.trim()).filter(Boolean);
+    return { title: 'Космический комплект (' + count + ' ' + word + ')', items: items };
+  }
+  return { title: rawTitle, items: new Array() };
+}
+
+function updateHistorySection() {
+  const todayEl = document.getElementById('ordersTodayCount');
+  const totalEl = document.getElementById('ordersTotalCount');
+  const listEl = document.getElementById('ordersHistoryList');
+
+  if (todayEl) todayEl.innerText = (14 + extraCount).toLocaleString('ru-RU');
+  if (totalEl) totalEl.innerText = (1284 + extraCount).toLocaleString('ru-RU');
+
+  if (listEl) {
+    listEl.innerHTML = LIVE_ORDERS.slice(0, 5).map(o => {
+      const brand = BRAND_SVGS[o.key] || BRAND_SVGS.gpt;
+      const parsed = parseOrderDisplay(o.item);
+      const tagsHtml = parsed.items.length
+        ? '<div class="h-tags">' + parsed.items.map(i => '<span class="h-tag">' + i + '</span>').join('') + '</div>'
+        : '';
+
+      return '<div class="history-row"><div class="h-left"><div class="toast-icon ' + brand.cls + '">' + brand.svg + '</div><div class="h-info"><div class="h-title">' + parsed.title + '</div>' + tagsHtml + '<div class="h-sub" style="margin-top:4px;">Покупатель: <strong>' + o.user + '</strong> • ' + o.time + '</div></div></div><div class="h-right"><div class="h-price">' + (o.price || '2 290 ₽') + '</div><div class="h-status">Оплачено СБП ✓</div></div></div>';
+    }).join('');
+  }
+}
+
+const toastEl = document.createElement('div');
+toastEl.className = 'live-toast';
+document.body.appendChild(toastEl);
+
+let toastIdx = 0;
+let toastTimer = null;
+
+function renderToast(order) {
+  const brand = BRAND_SVGS[order.key] || BRAND_SVGS.gpt;
+  const parsed = parseOrderDisplay(order.item);
+  toastEl.innerHTML = '<div class="toast-icon ' + brand.cls + '">' + brand.svg + '</div><div class="toast-text"><div><strong>' + order.user + '</strong> оформил(а)</div><div style="font-weight:600;color:#fff;">' + parsed.title + '</div><div class="toast-time"><span class="toast-dot"></span>Оплачено по СБП • ' + order.time + '</div></div>';
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 7000);
+}
+
+function showNextToast() {
+  if (document.querySelector('.modal.active')) return;
+  const order = LIVE_ORDERS[toastIdx % LIVE_ORDERS.length];
+  toastIdx++;
+  renderToast(order);
+}
+
+function confirmPayment() {
+  const userEl = document.getElementById('payUserTg');
+  const serviceEl = document.getElementById('payServiceName');
+  const priceEl = document.getElementById('payAmountTitle');
+
+  const rawUser = userEl ? userEl.innerText.trim() : '@user';
+  const formattedUser = rawUser.startsWith('@') ? rawUser : '@' + rawUser;
+  const item = serviceEl ? serviceEl.innerText : 'Подписка';
+  const price = priceEl ? priceEl.innerText : '2 290 ₽';
+
+  const newOrder = {
+    user: formattedUser,
+    item: item,
+    price: price,
+    key: detectBrandKey(item),
+    time: 'только что'
+  };
+
+  LIVE_ORDERS.unshift(newOrder);
+  extraCount++;
+  localStorage.setItem('spacepass_orders_v3', JSON.stringify(LIVE_ORDERS.slice(0, 10)));
+  localStorage.setItem('spacepass_extra_count', extraCount);
+
+  closeOrder();
+  const form = document.getElementById('orderForm');
+  if (form) form.reset();
+
+  updateHistorySection();
+  alert('Спасибо! Оплата по СБП зафиксирована.\nОператор уже активирует вашу подписку (обычно это занимает 5–15 минут).');
+  setTimeout(() => renderToast(newOrder), 600);
+}
+
+function changeSteamSum(delta) {
+  const inp = document.getElementById('steamInput');
+  if (!inp) return;
+  const next = Math.min(50000, Math.max(100, (Number(inp.value) || 500) + delta));
+  inp.value = next;
+  recalculatePrice();
+}
+
+function setSteamSum(amount) {
+  const inp = document.getElementById('steamInput');
+  if (!inp) return;
+  inp.value = amount;
+  recalculatePrice();
+}
+
+let holdDelay = null;
+let holdInterval = null;
+function stopHold() { clearTimeout(holdDelay); clearInterval(holdInterval); }
+
+function bindSteamHold() {
+  document.querySelectorAll('.steam-step-btn').forEach(btn => {
+    if (btn.dataset.bound === '1') return;
+    btn.dataset.bound = '1';
+    const delta = Number(btn.dataset.delta) || 1;
+    btn.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      stopHold();
+      changeSteamSum(delta);
+      holdDelay = setTimeout(() => {
+        holdInterval = setInterval(() => changeSteamSum(delta), 40);
+      }, 300);
+    });
+    btn.addEventListener('pointerup', stopHold);
+    btn.addEventListener('pointerleave', stopHold);
+    btn.addEventListener('pointercancel', stopHold);
+  });
+}
+bindSteamHold();
+
+updateHistorySection();
+setTimeout(() => {
+  showNextToast();
+  setInterval(showNextToast, 18000);
+}, 6000);
+const NAV_THEMES = new Array(
+  { bg: 'linear-gradient(135deg, #00f5d4, #00bbf9)', glow: 'rgba(0, 245, 212, 0.65)', darkText: true },
+  { bg: 'linear-gradient(135deg, #3a86ff, #00d4ff)', glow: 'rgba(58, 134, 255, 0.68)', darkText: false },
+  { bg: 'linear-gradient(135deg, #00e676, #1de9b6)', glow: 'rgba(0, 230, 118, 0.65)', darkText: true },
+  { bg: 'linear-gradient(135deg, #ffbe0b, #fb5607)', glow: 'rgba(255, 190, 11, 0.68)', darkText: true },
+  { bg: 'linear-gradient(135deg, #b5179e, #7209b7)', glow: 'rgba(181, 23, 158, 0.68)', darkText: false },
+  { bg: 'linear-gradient(135deg, #ff4d6d, #ff8fa3)', glow: 'rgba(255, 77, 109, 0.68)', darkText: false }
+);
+
+function moveMtsPill(el, instant = false) {
+  const pill = document.getElementById('mtsActivePill');
+  const bar = document.getElementById('mtsPillBar');
+  if (!pill || !el) return;
+
+  if (instant) pill.style.transition = 'none';
+
+  document.querySelectorAll('.mts-link').forEach(link => {
+    link.classList.remove('active');
+    link.style.color = '';
+  });
+
+  el.classList.add('active');
+  const themeIdx = Number(el.dataset.theme) || 0;
+  const theme = NAV_THEMES[themeIdx] || NAV_THEMES[0];
+
+  sessionStorage.setItem('spacepass_last_tab', themeIdx);
+
+  pill.style.width = el.offsetWidth + 'px';
+  pill.style.transform = 'translateX(' + el.offsetLeft + 'px)';
+  pill.style.background = theme.bg;
+  pill.style.boxShadow = '0 0 24px ' + theme.glow;
+  el.style.color = theme.darkText ? '#090b16' : '#ffffff';
+
+  if (bar) bar.style.setProperty('--bar-glow', theme.glow);
+
+  if (instant) {
+    void pill.offsetWidth;
+    pill.style.transition = '';
+  }
+}
+
+function initMtsNav() {
+  const isFaqPage = window.location.pathname.includes('faq.html');
+  const hash = window.location.hash;
+  const params = new URLSearchParams(window.location.search);
+
+  let targetLink = document.querySelector('.mts-link.active');
+
+  if (!isFaqPage) {
+    if (params.get('steam') === '1') {
+      targetLink = document.querySelector('.mts-link[data-theme="1"]');
+      setTimeout(() => openOrder('Пополнение Steam', 500, true), 120);
+    } else if (hash === '#catalog') {
+      targetLink = document.querySelector('.mts-link[data-theme="2"]');
+    } else if (hash === '#bundle-calc') {
+      targetLink = document.querySelector('.mts-link[data-theme="3"]');
+    } else if (hash === '#steps') {
+      targetLink = document.querySelector('.mts-link[data-theme="4"]');
+    }
+  }
+
+  const lastIdx = sessionStorage.getItem('spacepass_last_tab');
+  const prevLink = lastIdx !== null ? document.querySelector('.mts-link[data-theme="' + lastIdx + '"]') : null;
+
+  if (targetLink && prevLink && prevLink !== targetLink) {
+    moveMtsPill(prevLink, true);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => moveMtsPill(targetLink, false));
+    });
+  } else if (targetLink) {
+    moveMtsPill(targetLink, false);
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initMtsNav);
+} else {
+  initMtsNav();
+}
+window.addEventListener('resize', () => {
+  const activeLink = document.querySelector('.mts-link.active');
+  if (activeLink) moveMtsPill(activeLink);
+});
+
+const SEARCH_PHRASES = new Array('Steam...', 'ChatGPT Plus...', 'Spotify Premium...', 'Midjourney...', 'Telegram Stars...');
+let typingInterval = null;
+let phraseIndex = 0;
+
+function startSearchTypewriter() {
+  const inp = document.getElementById('mtsSearchInput');
+  if (!inp) return;
+  clearInterval(typingInterval);
+
+  let charIdx = 0;
+  let isDeleting = false;
+
+  typingInterval = setInterval(() => {
+    if (inp.value.length > 0) {
+      inp.placeholder = '';
+      return;
+    }
+    const currentWord = SEARCH_PHRASES[phraseIndex % SEARCH_PHRASES.length];
+    if (!isDeleting) {
+      inp.placeholder = currentWord.slice(0, charIdx + 1) + '|';
+      charIdx++;
+      if (charIdx === currentWord.length) isDeleting = true;
+    } else {
+      inp.placeholder = currentWord.slice(0, charIdx) + '|';
+      charIdx--;
+      if (charIdx < 0) {
+        isDeleting = false;
+        charIdx = 0;
+        phraseIndex++;
+      }
+    }
+  }, 115);
+}
+
+function openMtsSearch() {
+  const overlay = document.getElementById('mtsSearchOverlay');
+  const inp = document.getElementById('mtsSearchInput');
+  const bar = document.getElementById('mtsPillBar');
+  if (!overlay || !inp) return;
+
+  overlay.classList.add('open');
+  if (bar) bar.classList.add('search-glow');
+  setTimeout(() => inp.focus(), 200);
+  startSearchTypewriter();
+}
+
+function closeMtsSearch() {
+  const overlay = document.getElementById('mtsSearchOverlay');
+  const inp = document.getElementById('mtsSearchInput');
+  const bar = document.getElementById('mtsPillBar');
+  const activeLink = document.querySelector('.mts-link.active');
+  if (!overlay || !inp) return;
+
+  overlay.classList.remove('open');
+  if (bar) bar.classList.remove('search-glow');
+  clearInterval(typingInterval);
+  inp.value = '';
+  inp.placeholder = '';
+  filterCatalogBySearch('');
+  if (activeLink) moveMtsPill(activeLink);
+}
+
+function filterCatalogBySearch(query) {
+  const q = query.trim().toLowerCase();
+  const catalogSec = document.getElementById('catalog');
+  if (q && catalogSec) {
+    catalogSec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  document.querySelectorAll('.item').forEach(card => {
+    const text = card.innerText.toLowerCase();
+    card.style.display = text.includes(q) ? 'flex' : 'none';
+  });
+}
+
+async function navigateSpa(targetUrl, clickedLink) {
+  const url = new URL(targetUrl, window.location.href);
+  try {
+    const res = await fetch(url.pathname);
+    const html = await res.text();
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+
+    const newMain = doc.querySelector('main');
+    const curMain = document.querySelector('main');
+    if (newMain && curMain) {
+      curMain.innerHTML = newMain.innerHTML;
+      document.title = doc.title;
+      window.history.pushState({}, '', url.href);
+
+      document.querySelectorAll('.sec .card, .sec-head, .cta, .faq-item').forEach(el => {
+        el.classList.add('reveal', 'visible');
+      });
+      if (typeof updateHistorySection === 'function') updateHistorySection();
+      initSaturn();
+      bindSteamHold();
+
+      if (clickedLink) moveMtsPill(clickedLink, false);
+
+      if (url.searchParams.get('steam') === '1') {
+        setTimeout(() => openOrder('Пополнение Steam', 500, true), 120);
+      } else if (url.hash && document.querySelector(url.hash)) {
+        setTimeout(() => {
+          document.querySelector(url.hash).scrollIntoView({ behavior: 'smooth' });
+        }, 60);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+  } catch (err) {
+    window.location.href = url.href;
+  }
+}
+
+document.addEventListener('click', e => {
+  // 1. Открываем окно подтверждения для любых ссылок на Telegram
+  const tgLink = e.target.closest('a[href*="t.me"], .tg-link-btn');
+  if (tgLink && !tgLink.closest('#tgConfirmModal')) {
+    e.preventDefault();
+    const m = document.getElementById('tgConfirmModal');
+    if (m) m.classList.add('active');
+    return;
+  }
+
+  // 2. Плавный переход между Главной и FAQ
+  const link = e.target.closest('a.mts-link, a.mts-logo-mini, a.tg-link, a.btn-holo');
+  if (!link) return;
+
+  const href = link.getAttribute('href');
+  if (!href || href.startsWith('http') || href.startsWith('javascript')) return;
+
+  const isCurrentlyFaq = window.location.pathname.includes('faq.html');
+  if (isCurrentlyFaq && (href === '#top' || href.includes('index.html'))) {
+    e.preventDefault();
+    const homeTab = document.querySelector('.mts-link[data-theme="0"]');
+    navigateSpa(href === '#top' ? 'index.html' : href, link.classList.contains('mts-link') ? link : homeTab);
+    return;
+  }
+
+  if (!isCurrentlyFaq && href.includes('faq.html')) {
+    e.preventDefault();
+    navigateSpa(href, link);
+  }
+});
