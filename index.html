@@ -4,10 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SPACEPASS — Доступ к нейросетям и цифровым подпискам</title>
-  <link rel="stylesheet" href="style.css?v=2">
-  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="stylesheet" href="https://googleapis.com">
+  <link rel="stylesheet" href="style.css?v=43">
+  <link href="https://fonts.googleapis.com/css2?family=Aldrich&display=swap" rel="stylesheet">
     <style>
-    /* Усиленное звездное небо с мерцанием */
+    /* Усиленное звездное небо с мерцанием */Ф
     .stars {
       background-image:
         radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
@@ -87,18 +89,48 @@
   <div class="planet-left"></div>
   <div class="planet-right"></div>
 
-  <header class="topbar">
-    <nav class="container nav-inner">
-      <a class="logo" href="index.html">🪐 SPACEPASS</a>
-      <ul class="nav-links">
-        <li><a href="index.html" class="active-page">Главная</a></li>
-        <li><a href="#about">О сервисе</a></li>
-        <li><a href="#catalog">Подписки</a></li>
-        <li><a href="#steps">Как купить</a></li>
-        <li><a href="faq.html">FAQ и гарантии</a></li>
-        <li><button type="button" class="btn-holo" style="padding:10px 20px;font-size:0.82rem;" onclick="openOrder('Любая подписка', 2290, false, '', true)">Быстрая оплата ✨</button></li>
-      </ul>
-    </nav>
+<header class="mts-nav-wrap">
+    <div class="mts-pill-bar" id="mtsPillBar">
+      <a href="index.html" class="mts-logo-mini">🪐 <span>SPACEPASS</span></a>
+
+      <nav class="mts-links" id="mtsLinksContainer">
+        <div class="mts-active-pill" id="mtsActivePill"></div>
+
+        <a href="#top" class="mts-link active" data-theme="0" onclick="event.preventDefault(); moveMtsPill(this); window.scrollTo({top:0, behavior:'smooth'});">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          <span>Главная</span>
+        </a>
+        <a href="#catalog" class="mts-link" data-theme="1" onclick="moveMtsPill(this); openOrder('Пополнение Steam', 500, true)">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.98 0C5.68 0 .51 4.86.04 11.04l6.43 2.66a3.54 3.54 0 0 1 2-.62l2.86-4.15v-.06a4.77 4.77 0 1 1 4.77 4.77h-.11l-4.08 2.91c0 .06.01.11.01.17a3.58 3.58 0 0 1-7.11.61L.22 15.42A12 12 0 1 0 11.98 0z"/></svg>
+          <span>Steam</span>
+        </a>
+        <a href="#catalog" class="mts-link" data-theme="2" onclick="moveMtsPill(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>
+          <span>Подписки</span>
+        </a>
+        <a href="#bundle-calc" class="mts-link" data-theme="3" onclick="moveMtsPill(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <span>Комплекты</span>
+        </a>
+        <a href="#steps" class="mts-link" data-theme="4" onclick="moveMtsPill(this)">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          <span>Как купить</span>
+        </a>
+        <a href="faq.html" class="mts-link" data-theme="5" onclick="moveMtsPill(this)">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+          <span>FAQ</span>
+        </a>
+      </nav>
+
+      <button type="button" class="mts-search-trigger" onclick="openMtsSearch()" aria-label="Поиск">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+      </button>
+
+      <div class="mts-search-overlay" id="mtsSearchOverlay">
+        <input type="text" id="mtsSearchInput" placeholder="" oninput="filterCatalogBySearch(this.value)" autocomplete="off">
+        <button type="button" class="mts-search-close" onclick="closeMtsSearch()" aria-label="Закрыть поиск">×</button>
+      </div>
+    </div>
   </header>
 
   <main>
@@ -146,7 +178,9 @@
         </div>
         <div class="grid-3">
           <article class="card item" data-cat="ai">
-            <div class="icon">🤖</div>
+            <div class="brand-logo logo-gpt">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.06 6.06 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zM13.26 22.43a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.8.8 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zm-9.66-4.13a4.47 4.47 0 0 1-.54-3.01l.14.08 4.78 2.76a.77.77 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0l-4.83-2.79A4.5 4.5 0 0 1 2.34 7.9zm16.6 3.85L13.1 8.36l2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.68a.79.79 0 0 0-.4-.66zm2.01-3.02-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.8.8 0 0 0-.4.68v6.72zm1.1-2.36 2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5v-3z"/></svg>
+</div>
             <h3>ChatGPT Plus (1 мес.)</h3>
             <p>Доступ к флагманским моделям OpenAI, генерации изображений и анализу файлов на 1 месяц.</p>
             <div class="card-foot">
@@ -156,7 +190,9 @@
           </article>
 
           <article class="card item" data-cat="ai">
-            <div class="icon">🎨</div>
+            <div class="brand-logo logo-mj">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20c3-1 6-1 9 0s6 1 9 0"/><path d="M5 17L12 4l4 13H5z"/><path d="M13 7l6 10h-5"/></svg>
+</div>
             <h3>Midjourney Basic</h3>
             <p>Профессиональная генерация изображений для дизайна, учебы и соцсетей.</p>
             <div class="card-foot">
@@ -166,7 +202,10 @@
           </article>
 
           <article class="card item" data-cat="media">
-            <div class="icon">🎵</div>
+            <div class="brand-logo logo-sp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.52 17.34c-.24.36-.66.48-1.02.24-2.82-1.74-6.36-2.1-10.56-1.14-.42.12-.78-.18-.9-.54-.12-.42.18-.78.54-.9 4.56-1.02 8.52-.6 11.64 1.32.42.18.48.66.3 1.02zm1.44-3.3c-.3.42-.84.6-1.26.3-3.24-1.98-8.16-2.58-11.94-1.38-.48.12-.99-.12-1.11-.6-.12-.48.12-.99.6-1.11 4.38-1.32 9.78-.66 13.5 1.62.36.18.54.78.21 1.17zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.3c-.6.18-1.2-.18-1.38-.72-.18-.6.18-1.2.72-1.38 4.26-1.26 11.28-1.02 15.72 1.62.54.3.72 1.02.42 1.56-.3.42-1.02.6-1.56.3z"/></svg>
+</div>
+
             <h3>Spotify Premium</h3>
             <p>Музыка без рекламы, скачивание треков офлайн и высокое качество звука на ваш аккаунт.</p>
             <div class="card-foot">
@@ -176,7 +215,9 @@
           </article>
 
           <article class="card item" data-cat="media">
-            <div class="icon">🎮</div>
+            <div class="brand-logo logo-st">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.98 0C5.68 0 .51 4.86.04 11.04l6.43 2.66a3.54 3.54 0 0 1 2-.62l2.86-4.15v-.06a4.77 4.77 0 1 1 4.77 4.77h-.11l-4.08 2.91c0 .06.01.11.01.17a3.58 3.58 0 0 1-7.11.61L.22 15.42A12 12 0 1 0 11.98 0zm-4.4 18.27l-1.47-.61a2.69 2.69 0 0 0 4.94-.32 2.69 2.69 0 0 0-2.49-3.7c-.27 0-.53.04-.78.12l1.52.63a1.98 1.98 0 1 1-1.72 3.88zm8.52-6.18a3.18 3.18 0 1 0 0-6.36 3.18 3.18 0 0 0 0 6.36zm0-5.56a2.38 2.38 0 1 1 0 4.76 2.38 2.38 0 0 1 0-4.76z"/></svg>
+</div>
             <h3>Пополнение Steam</h3>
             <p>Зачисление средств по логину для аккаунтов РФ и СНГ с минимальной комиссией шлюза (6%).</p>
             <div class="card-foot">
@@ -186,7 +227,9 @@
           </article>
 
           <article class="card item" data-cat="media">
-            <div class="icon">⭐</div>
+            <div class="brand-logo logo-tg">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.94 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.06 0zm4.96 7.22c.1-.01.32.02.47.14a.5.5 0 0 1 .17.32c.02.09.04.3.02.47-.18 1.9-.96 6.5-1.36 8.63-.17.9-.5 1.2-.82 1.23-.7.06-1.23-.46-1.9-.9-1.06-.7-1.65-1.13-2.68-1.8-1.19-.78-.42-1.21.26-1.91.18-.18 3.25-2.98 3.31-3.23.01-.03.01-.15-.06-.21-.07-.06-.17-.04-.25-.02-.11.02-1.79 1.14-5.06 3.35-.48.33-.91.49-1.3.48-.43-.01-1.25-.24-1.87-.44-.75-.24-1.35-.37-1.3-.79.03-.22.32-.44.89-.67 3.5-1.52 5.83-2.53 7-3.02 3.33-1.39 4.03-1.63 4.48-1.64z"/></svg>
+</div>
             <h3>Telegram Stars (500 шт.)</h3>
             <p>Внутренняя валюта для оплаты мини-приложений, ботов и поддержки авторов в Telegram.</p>
             <div class="card-foot">
@@ -196,7 +239,10 @@
           </article>
 
           <article class="card item" data-cat="media">
-            <div class="icon">🎬</div>
+            <div class="brand-logo logo-yt">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>
+</div>
+
             <h3>YouTube Premium</h3>
             <p>Просмотр видео без рекламы, фоновый режим на смартфоне и доступ к YouTube Music.</p>
             <div class="card-foot">
@@ -207,8 +253,98 @@
         </div>
       </div>
     </section>
+        <section class="sec" id="bundle-calc">
+      <div class="container">
+        <div class="sec-head">
+          <div class="badge">🧮 Конструктор выгоды • Скидка до 15%</div>
+          <h2>Собери свой космический комплект</h2>
+          <p>Отметь 2 или более подписки — система автоматически посчитает скидку за пакет и выгоду за год</p>
+        </div>
+
+        <div class="bundle-box">
+                    <div class="bundle-list" id="bundleItems">
+            <label class="bundle-item active-b">
+              <input type="checkbox" value="2290" data-name="ChatGPT Plus" checked onchange="updateBundle()">
+              <span class="b-info">
+                <span class="mini-logo logo-gpt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.06 6.06 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zM13.26 22.43a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.8.8 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zm-9.66-4.13a4.47 4.47 0 0 1-.54-3.01l.14.08 4.78 2.76a.77.77 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0l-4.83-2.79A4.5 4.5 0 0 1 2.34 7.9zm16.6 3.85L13.1 8.36l2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.68a.79.79 0 0 0-.4-.66zm2.01-3.02-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.8.8 0 0 0-.4.68v6.72zm1.1-2.36 2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5v-3z"/></svg></span>
+                ChatGPT Plus (1 мес.)
+              </span>
+              <span class="b-price">2 290 ₽</span>
+            </label>
+
+            <label class="bundle-item active-b">
+              <input type="checkbox" value="390" data-name="Spotify Premium" checked onchange="updateBundle()">
+              <span class="b-info">
+                <span class="mini-logo logo-sp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.52 17.34c-.24.36-.66.48-1.02.24-2.82-1.74-6.36-2.1-10.56-1.14-.42.12-.78-.18-.9-.54-.12-.42.18-.78.54-.9 4.56-1.02 8.52-.6 11.64 1.32.42.18.48.66.3 1.02zm1.44-3.3c-.3.42-.84.6-1.26.3-3.24-1.98-8.16-2.58-11.94-1.38-.48.12-.99-.12-1.11-.6-.12-.48.12-.99.6-1.11 4.38-1.32 9.78-.66 13.5 1.62.36.18.54.78.21 1.17zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.3c-.6.18-1.2-.18-1.38-.72-.18-.6.18-1.2.72-1.38 4.26-1.26 11.28-1.02 15.72 1.62.54.3.72 1.02.42 1.56-.3.42-1.02.6-1.56.3z"/></svg></span>
+                Spotify Premium
+              </span>
+              <span class="b-price">390 ₽</span>
+            </label>
+
+            <label class="bundle-item">
+              <input type="checkbox" value="1390" data-name="Midjourney Basic" onchange="updateBundle()">
+              <span class="b-info">
+                <span class="mini-logo logo-mj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20c3-1 6-1 9 0s6 1 9 0"/><path d="M5 17L12 4l4 13H5z"/><path d="M13 7l6 10h-5"/></svg></span>
+                Midjourney Basic
+              </span>
+              <span class="b-price">1 390 ₽</span>
+            </label>
+
+            <label class="bundle-item">
+              <input type="checkbox" value="450" data-name="YouTube Premium" onchange="updateBundle()">
+              <span class="b-info">
+                <span class="mini-logo logo-yt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></span>
+                YouTube Premium
+              </span>
+              <span class="b-price">450 ₽</span>
+            </label>
+
+            <label class="bundle-item">
+              <input type="checkbox" value="950" data-name="Telegram Stars (500)" onchange="updateBundle()">
+              <span class="b-info">
+                <span class="mini-logo logo-tg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.94 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.06 0zm4.96 7.22c.1-.01.32.02.47.14a.5.5 0 0 1 .17.32c.02.09.04.3.02.47-.18 1.9-.96 6.5-1.36 8.63-.17.9-.5 1.2-.82 1.23-.7.06-1.23-.46-1.9-.9-1.06-.7-1.65-1.13-2.68-1.8-1.19-.78-.42-1.21.26-1.91.18-.18 3.25-2.98 3.31-3.23.01-.03.01-.15-.06-.21-.07-.06-.17-.04-.25-.02-.11.02-1.79 1.14-5.06 3.35-.48.33-.91.49-1.3.48-.43-.01-1.25-.24-1.87-.44-.75-.24-1.35-.37-1.3-.79.03-.22.32-.44.89-.67 3.5-1.52 5.83-2.53 7-3.02 3.33-1.39 4.03-1.63 4.48-1.64z"/></svg></span>
+                Telegram Stars (500 шт.)
+              </span>
+              <span class="b-price">950 ₽</span>
+            </label>
+          </div>
+
+
+          <div class="bundle-summary">
+            <div class="b-badge" id="bundleDiscountBadge">Скидка за комплект: 10%</div>
+            <div style="color:#94a3b8;font-size:0.9rem;margin-top:10px;">Итого за комплект в месяц:</div>
+            <div class="b-total" id="bundleTotalDisplay">2 412 ₽</div>
+            <div class="b-economy" id="bundleYearSave">Экономия за год: 3 216 ₽</div>
+            <button type="button" class="btn-holo" style="width:100%;margin-top:18px;" onclick="orderBundle()">Оформить комплект →</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section class="sec" id="steps">
+          <section class="sec" id="live-history">
+      <div class="container">
+        <div class="sec-head">
+          <div class="badge">📊 Прозрачная статистика в реальном времени</div>
+          <h2>Последние заказы сервиса</h2>
+          <p>Каждый оформленный заказ автоматически фиксируется в ленте транзакций</p>
+        </div>
+
+        <div class="history-stats">
+          <div class="card stat">
+            <div class="stat-num" id="ordersTodayCount">14</div>
+            <div>Заказов за сегодня</div>
+          </div>
+          <div class="card stat">
+            <div class="stat-num" id="ordersTotalCount">1 284</div>
+            <div>Успешных выдач за всё время</div>
+          </div>
+        </div>
+
+        <div class="history-list" id="ordersHistoryList"></div>
+      </div>
+    </section>
+
       <div class="container">
         <div class="sec-head">
           <h2>Как получить доступ</h2>
@@ -240,7 +376,7 @@
 
   <footer class="foot" id="contacts">
     <div class="container">
-      <div class="logo" style="margin-bottom:10px;display:inline-block;">🪐 SPACEPASS</div>
+      <div class="logo" style="margin-bottom: 10px;">🪐 <span>SPACEPASS</span></div>
       <p style="margin-bottom:10px;">Сервис цифровых подписок и пополнения онлайн-платформ</p>
       <p style="margin-bottom:14px;">Связь и поддержка: <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="tg-link">t.me/kl0ndy</a> • <a href="faq.html" class="tg-link"></a></p>
       <p style="opacity:0.6;">© 2026 SPACEPASS. Все права защищены.</p>
@@ -254,20 +390,22 @@
 
       <!-- Шаг 1: Выбор, юзернейм ТГ, промокод и расчет скидки -->
       <div id="orderStep1">
-        <div style="font-size:2.4rem;margin-bottom:6px;">🪐</div>
-        <h3 id="modalTitle" style="margin-bottom:14px;">Оформление подписки</h3>
-
+        <div id="modalLogos" class="modal-logos"></div>
+        <h3 id="modalTitle" style="margin-bottom:10px;">Оформление подписки</h3>
+        <div id="modalTags" class="modal-tags"></div>
         <div class="f-grp" id="serviceSelectGroup" style="display:none;">
-          <label for="serviceSelect">Выберите сервис для оплаты</label>
-          <select id="serviceSelect" onchange="changeServiceFromSelect()">
-            <option value="ChatGPT Plus (1 мес.)|2290|0">🤖 ChatGPT Plus (1 мес.) — 2 290 ₽</option>
-            <option value="Midjourney Basic|1390|0">🎨 Midjourney Basic — 1 390 ₽</option>
-            <option value="Spotify Premium|390|0">🎵 Spotify Premium — 390 ₽</option>
-            <option value="Пополнение Steam|500|1">🎮 Пополнение Steam — от 100 ₽</option>
-            <option value="Telegram Stars (500 шт.)|950|0">⭐ Telegram Stars (500 шт.) — 950 ₽</option>
-            <option value="YouTube Premium|450|0">🎬 YouTube Premium — 450 ₽</option>
-          </select>
-        </div>
+            <label>Выберите сервис для оплаты</label>
+            <div class="custom-select-wrap" id="customServiceDropdown">
+              <button type="button" class="custom-select-btn" onclick="toggleCustomSelect()">
+                <span class="cs-left" id="csSelectedDisplay">
+                  <span class="mini-logo logo-gpt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.06 6.06 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07z"/></svg></span>
+                  <span>ChatGPT Plus (1 мес.) — 2 290 ₽</span>
+                </span>
+                <span class="cs-arrow">▾</span>
+              </button>
+              <div class="custom-select-list" id="csOptionsList"></div>
+            </div>
+          </div>
 
         <div class="price-box">
           <div style="font-size:0.88rem;color:#94a3b8;">Итого к оплате по СБП:</div>
@@ -278,7 +416,18 @@
         <form id="orderForm" onsubmit="goToPayment(event)">
           <div class="f-grp" id="steamAmountGroup" style="display:none;">
             <label for="steamInput">Сумма зачисления на Steam (от 100 ₽)</label>
-            <input type="number" id="steamInput" min="100" max="50000" value="500" oninput="recalculatePrice()">
+            <div class="steam-input-wrap">
+              <button type="button" class="steam-step-btn" data-delta="-1">−</button>
+              <input type="number" id="steamInput" min="100" max="50000" value="500" style="text-align:center;font-weight:700;" oninput="recalculatePrice()">
+              <button type="button" class="steam-step-btn" data-delta="1">+</button>
+            </div>
+            <div class="steam-chips">
+              <button type="button" class="steam-chip" onclick="setSteamSum(500)">500 ₽</button>
+              <button type="button" class="steam-chip" onclick="setSteamSum(1000)">1 000 ₽</button>
+              <button type="button" class="steam-chip" onclick="setSteamSum(2500)">2 500 ₽</button>
+              <button type="button" class="steam-chip" onclick="setSteamSum(5000)">5 000 ₽</button>
+            </div>
+          </div>
           </div>
           <div class="f-grp">
             <label for="tgInput">Ваш юзернейм в Telegram (куда прислать доступ)</label>
@@ -329,7 +478,41 @@
       </div>
     </div>
   </div>
+    <!-- Модальное окно выбора направления перехода в Telegram -->
+  <div class="modal" id="tgConfirmModal">
+    <div class="modal-box" style="max-width: 420px;">
+      <button type="button" class="close" onclick="document.getElementById('tgConfirmModal').classList.remove('active')" aria-label="Закрыть">×</button>
+      <div class="brand-logo logo-tg" style="margin: 0 auto 14px; width: 56px; height: 56px;">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.94 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.06 0zm4.96 7.22c.1-.01.32.02.47.14a.5.5 0 0 1 .17.32c.02.09.04.3.02.47-.18 1.9-.96 6.5-1.36 8.63-.17.9-.5 1.2-.82 1.23-.7.06-1.23-.46-1.9-.9-1.06-.7-1.65-1.13-2.68-1.8-1.19-.78-.42-1.21.26-1.91.18-.18 3.25-2.98 3.31-3.23.01-.03.01-.15-.06-.21-.07-.06-.17-.04-.25-.02-.11.02-1.79 1.14-5.06 3.35-.48.33-.91.49-1.3.48-.43-.01-1.25-.24-1.87-.44-.75-.24-1.35-.37-1.3-.79.03-.22.32-.44.89-.67 3.5-1.52 5.83-2.53 7-3.02 3.33-1.39 4.03-1.63 4.48-1.64z"/></svg>
+</div>
+      <h3 style="margin-bottom: 10px;">Куда перейдем в Telegram?</h3>
+      <p style="color: #94a3b8; font-size: 0.94rem; margin-bottom: 22px;">
+        Выберите удобный вариант связи или перейдите в наш основной канал:
+      </p>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
 
-  <script src="script.js"></script>
+        <!-- Кнопка 1: В личные сообщения -->
+        <button type="button" class="btn-holo" style="width: 100%; padding: 14px;" onclick="document.getElementById('tgConfirmModal').classList.remove('active'); window.open('https://t.me' + '/kl0ndy', '_blank');">
+          💬 Написать менеджеру в ЛС (@kl0ndy)
+        </button>
+
+        <!-- Кнопка 2: В канал / бот / группу -->
+        <button type="button" class="btn-sec" style="width: 100%; padding: 14px;" onclick="document.getElementById('tgConfirmModal').classList.remove('active'); window.open('https://t.me' + '/spaceeepass', '_blank');">
+        Перейти в Telegram-канал
+        </button>
+        <!-- Кнопка 2: В канал / бот / группу -->
+        <button type="button" class="btn-holo" style="width: 100%; padding: 14px;" onclick="document.getElementById('tgConfirmModal').classList.remove('active'); window.open('https://t.me' + '', '_blank');">
+        Перейти в Telegram-канал
+        </button>
+
+        <!-- Кнопка 3: Закрыть окно -->
+        <button type="button" style="background: none; border: none; color: #94a3b8; font-size: 0.88rem; margin-top: 6px; cursor: pointer;" onclick="document.getElementById('tgConfirmModal').classList.remove('active')">
+          Остаться на сайте
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js?v=39"></script>
 </body>
 </html>
