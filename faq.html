@@ -4,31 +4,62 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FAQ и гарантии — SPACEPASS</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=43">
 </head>
 <body>
   <div class="space-bg"></div>
   <div class="nebula"></div>
   <div class="stars"></div>
+  <div class="meteor m1"></div><div class="meteor m2"></div><div class="meteor m3"></div>
   <div class="planet-left"></div>
   <div class="planet-right"></div>
 
-  <header class="topbar">
-    <nav class="container nav-inner">
-      <a class="logo" href="index.html">🪐 SPACEPASS</a>
-      <ul class="nav-links">
-        <li><a href="index.html">Главная</a></li>
-        <li><a href="index.html#about">О сервисе</a></li>
-        <li><a href="index.html#catalog">Подписки</a></li>
-        <li><a href="index.html#steps">Как купить</a></li>
-        <li><a href="faq.html" class="active-page">FAQ и гарантии</a></li>
-        <li><a href="index.html#catalog" class="btn-holo" style="padding:10px 20px;font-size:0.82rem;">Выбрать тариф ✨</a></li>
-      </ul>
-    </nav>
+  <header class="mts-nav-wrap">
+    <div class="mts-pill-bar" id="mtsPillBar">
+      <a href="index.html" class="mts-logo-mini" onclick="sessionStorage.setItem('spacepass_last_tab', 5)">🪐 <span>SPACEPASS</span></a>
+
+      <nav class="mts-links" id="mtsLinksContainer">
+        <div class="mts-active-pill" id="mtsActivePill"></div>
+
+        <a href="index.html" class="mts-link" data-theme="0" onclick="moveMtsPill(this)">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          <span>Главная</span>
+        </a>
+        <a href="index.html?steam=1" class="mts-link" data-theme="1" onclick="moveMtsPill(this)">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.98 0C5.68 0 .51 4.86.04 11.04l6.43 2.66a3.54 3.54 0 0 1 2-.62l2.86-4.15v-.06a4.77 4.77 0 1 1 4.77 4.77h-.11l-4.08 2.91c0 .06.01.11.01.17a3.58 3.58 0 0 1-7.11.61L.22 15.42A12 12 0 1 0 11.98 0z"/></svg>
+          <span>Steam</span>
+        </a>
+        <a href="index.html#catalog" class="mts-link" data-theme="2" onclick="moveMtsPill(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>
+          <span>Подписки</span>
+        </a>
+        <a href="index.html#bundle-calc" class="mts-link" data-theme="3" onclick="moveMtsPill(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <span>Комплекты</span>
+        </a>
+        <a href="index.html#steps" class="mts-link" data-theme="4" onclick="moveMtsPill(this)">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          <span>Как купить</span>
+        </a>
+        <a href="#top" class="mts-link active" data-theme="5" onclick="event.preventDefault(); moveMtsPill(this); window.scrollTo({top:0, behavior:'smooth'});">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+          <span>FAQ</span>
+        </a>
+      </nav>
+
+      <button type="button" class="mts-search-trigger" onclick="openMtsSearch()" aria-label="Поиск">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+      </button>
+
+      <div class="mts-search-overlay" id="mtsSearchOverlay">
+        <input type="text" id="mtsSearchInput" placeholder="" oninput="filterFaqBySearch(this.value)" autocomplete="off">
+        <button type="button" class="mts-search-close" onclick="closeFaqSearch()" aria-label="Закрыть поиск">×</button>
+      </div>
+    </div>
   </header>
 
   <main>
-    <section class="sec">
+    <section class="sec" style="padding-top: 54px;">
       <div class="container">
         <div class="sec-head">
           <div class="badge">🛡️ Прозрачные условия и поддержка 24/7</div>
@@ -36,7 +67,7 @@
           <p>Отвечаем на главные вопросы о безопасности аккаунтов, расчете стоимости и возврате средств</p>
         </div>
 
-        <div class="faq-list">
+        <div class="faq-list" id="faqList">
           <details class="faq-item" open>
             <summary>Безопасно ли передавать данные для активации подписки?</summary>
             <p>Для Steam и Telegram Stars пароль вообще не нужен — пополнение идет строго по вашему публичному логину или @username. Для подписок ChatGPT Plus и Spotify мы используем официальные предоплаченные карты зарубежных банков или подарочные коды.</p>
@@ -56,11 +87,18 @@
             <summary>Как применить промокод START10 на скидку 10%?</summary>
             <p>Нажмите «Оплатить» на любой карточке на главной странице и введите <strong>START10</strong> в поле промокода — калькулятор автоматически пересчитает итоговую сумму к оплате со скидкой 10%.</p>
           </details>
+
+          <details class="faq-item">
+            <summary>Как работает скидка при покупке комплекта подписок?</summary>
+            <p>В разделе «Комплекты» на главной странице вы можете отметить сразу несколько сервисов. При выборе 2 подписок срабатывает автоматическая скидка 10%, а при выборе 3 и более — максимальная скидка 15%.</p>
+          </details>
         </div>
 
-        <div class="btn-group" style="margin-top: 48px;">
-          <a href="index.html#catalog" class="btn-holo">Перейти к выбору подписки →</a>
-          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-sec tg-link-btn">Задать свой вопрос в Telegram</a>
+        <div style="text-align: center; margin-top: 44px;">
+          <div class="btn-group">
+            <a href="index.html#catalog" class="btn-holo" onclick="sessionStorage.setItem('spacepass_last_tab', 5)">Перейти к выбору подписки →</a>
+            <a href="#" onclick="event.preventDefault(); document.getElementById('tgConfirmModal').classList.add('active');" class="btn-sec">Задать свой вопрос в Telegram</a>
+          </div>
         </div>
       </div>
     </section>
@@ -68,13 +106,51 @@
 
   <footer class="foot">
     <div class="container">
-      <div class="logo" style="margin-bottom:10px;display:inline-block;">🪐 SPACEPASS</div>
-      <p style="margin-bottom:10px;">Сервис цифровых подписок и пополнения онлайн-платформ</p>
-      <p style="margin-bottom:14px;">Связь и поддержка: <a href="#" target="_blank" rel="noopener noreferrer" class="tg-link tg-link-btn">t.me/kl0ndy</a> • <a href="index.html" class="tg-link">На главную</a></p>
-      <p style="opacity:0.6;">© 2026 SPACEPASS. Все права защищены.</p>
+      <div class="logo" style="margin-bottom: 10px;">🪐 SPACEPASS</div>
+      <p style="margin-bottom: 12px;">Сервис цифровых подписок и пополнения онлайн-платформ</p>
+      <p style="margin-bottom: 16px;">Связь и поддержка: <a href="#" onclick="event.preventDefault(); document.getElementById('tgConfirmModal').classList.add('active');" class="tg-link">t.me/kl0ndy</a> • <a href="index.html" class="tg-link" onclick="sessionStorage.setItem('spacepass_last_tab', 5)">На главную</a></p>
+      <p style="font-size: 0.82rem; opacity: 0.65;">© 2026 SPACEPASS. Все права защищены.</p>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <div class="modal" id="tgConfirmModal">
+    <div class="modal-box" style="max-width: 420px;">
+      <button type="button" class="close" onclick="document.getElementById('tgConfirmModal').classList.remove('active')" aria-label="Закрыть">×</button>
+      <div class="brand-logo logo-tg" style="margin: 0 auto 14px; width: 56px; height: 56px;">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.94 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.06 0zm4.96 7.22c.1-.01.32.02.47.14a.5.5 0 0 1 .17.32c.02.09.04.3.02.47-.18 1.9-.96 6.5-1.36 8.63-.17.9-.5 1.2-.82 1.23-.7.06-1.23-.46-1.9-.9-1.06-.7-1.65-1.13-2.68-1.8-1.19-.78-.42-1.21.26-1.91.18-.18 3.25-2.98 3.31-3.23.01-.03.01-.15-.06-.21-.07-.06-.17-.04-.25-.02-.11.02-1.79 1.14-5.06 3.35-.48.33-.91.49-1.3.48-.43-.01-1.25-.24-1.87-.44-.75-.24-1.35-.37-1.3-.79.03-.22.32-.44.89-.67 3.5-1.52 5.83-2.53 7-3.02 3.33-1.39 4.03-1.63 4.48-1.64z"/></svg>
+      </div>
+      <h3 style="margin-bottom: 10px;">Куда перейдем в Telegram?</h3>
+      <p style="color: #94a3b8; font-size: 0.94rem; margin-bottom: 22px;">
+        Выберите удобный вариант связи или перейдите в наш основной канал:
+      </p>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <button type="button" class="btn-holo" style="width: 100%; padding: 14px;" onclick="document.getElementById('tgConfirmModal').classList.remove('active'); window.open('https://t.me' + '/kl0ndy', '_blank');">
+          💬 Написать менеджеру в ЛС (@kl0ndy)
+        </button>
+        <button type="button" class="btn-sec" style="width: 100%; padding: 14px;" onclick="document.getElementById('tgConfirmModal').classList.remove('active'); window.open('https://t.me' + '/kl0ndy', '_blank');">
+          📢 Перейти в Telegram-канал / Бот
+        </button>
+        <button type="button" style="background: none; border: none; color: #94a3b8; font-size: 0.88rem; margin-top: 6px; cursor: pointer;" onclick="document.getElementById('tgConfirmModal').classList.remove('active')">
+          Остаться на сайте
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js?v=39"></script>
+  <script>
+    function filterFaqBySearch(query) {
+      const q = query.trim().toLowerCase();
+      document.querySelectorAll('#faqList details').forEach(item => {
+        const match = item.innerText.toLowerCase().includes(q);
+        item.style.display = match ? 'block' : 'none';
+        if (q && match) item.open = true;
+      });
+    }
+    function closeFaqSearch() {
+      closeMtsSearch();
+      filterFaqBySearch('');
+    }
+  </script>
 </body>
 </html>
