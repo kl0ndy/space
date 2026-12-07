@@ -1,5 +1,3 @@
-@import url('https://googleapis.com');
-
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
@@ -84,6 +82,7 @@ main { flex-grow: 1; }
   display: inline-block;
 }
 .btn-sec:hover { border-color: #ffc6ff; transform: translateY(-2px); }
+
 .btn-card {
   background: radial-gradient(circle 120px at var(--mx) var(--my), #80ffdb, #a0c4ff 45%, #bdb2ff 80%, #ffc6ff 100%);
   color: #0f172a;
@@ -221,76 +220,923 @@ details.faq-item p { margin-top: 14px; color: #cbd5e1; font-size: 0.96rem; line-
   .qr-card { padding: 10px; }
   .qr-card svg { width: 120px; height: 120px; }
 }
-/* === ИДЕАЛЬНАЯ МОБИЛЬНАЯ АДАПТАЦИЯ (СМАРТФОНЫ) === */
-@media (max-width: 768px) {
-  .container { padding: 0 16px; }
+.logo {
+  font-family: 'Aldrich', sans-serif !important;
+}
+/* === ЖИВЫЕ АНИМАЦИИ ИНТЕРФЕЙСА === */
 
-  /* Компактная шапка в 2 аккуратных уровня */
-  .topbar { padding: 10px 0; }
-  .nav-inner { gap: 10px; }
-  .logo { font-size: 1.15rem; }
-  .nav-links {
-    width: 100%;
-    gap: 14px;
-    overflow-x: auto;
-    flex-wrap: nowrap;
-    padding-bottom: 4px;
-    scrollbar-width: none;
-  }
-  .nav-links::-webkit-scrollbar { display: none; }
-  .nav-links a:not(.btn-holo) { font-size: 0.85rem; white-space: nowrap; }
-  .nav-links .btn-holo {
-    position: absolute;
-    top: 10px;
-    right: 16px;
-    padding: 8px 14px !important;
-    font-size: 0.75rem !important;
-    border-radius: 12px;
-  }
-
-  /* Первый экран и Сатурн */
-  .hero { padding: 4px 0 40px; }
-  .saturn-wrap { max-width: 100%; margin: -10px auto -6px; }
-  .hint { font-size: 0.78rem; margin-bottom: 12px; line-height: 1.4; }
-  .badge { font-size: 0.78rem; padding: 6px 14px; margin-bottom: 14px; }
-  .hero h1 { font-size: 1.55rem; line-height: 1.25; margin-bottom: 14px; }
-  .hero p { font-size: 0.96rem; margin-bottom: 24px; line-height: 1.55; }
-
-  /* Кнопки на всю ширину для удобного нажатия пальцем */
-  .btn-group { flex-direction: column; gap: 12px; width: 100%; }
-  .btn-holo, .btn-sec { width: 100%; padding: 15px 20px; font-size: 0.88rem; text-align: center; }
-
-  /* Секции и сетка статистики 2x2 */
-  .sec { padding: 42px 0; }
-  .sec-head { margin-bottom: 28px; }
-  .sec-head h2, .sec-head h1 { font-size: 1.45rem; }
-  .sec-head p { font-size: 0.92rem; }
-
-  .grid-4 { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .grid-3 { grid-template-columns: 1fr; gap: 16px; }
-  .card { padding: 20px 18px; border-radius: 20px; }
-  .stat-num { font-size: 1.35rem; }
-  .stat div:last-child { font-size: 0.8rem; line-height: 1.35; }
-
-  /* Фильтры и карточки каталога */
-  .filter-bar { gap: 8px; margin-bottom: 24px; }
-  .btn-pill { padding: 9px 16px; font-size: 0.84rem; }
-  .icon { font-size: 2.1rem; margin-bottom: 10px; }
-  .card h3 { font-size: 1.05rem; }
-  .card p { font-size: 0.88rem; margin-bottom: 16px; }
-  .price { font-size: 1.05rem; }
-  .btn-card { padding: 11px 16px; font-size: 0.78rem; }
-
-  /* Блок акции CTA и подвал */
-  .cta { padding: 36px 20px; border-radius: 22px; }
-  .cta h2 { font-size: 1.35rem; }
-  .cta p { font-size: 0.95rem; margin-bottom: 22px; }
-
-  /* Модальное окно оплаты */
-  .modal { padding: 12px; }
-  .modal-box { padding: 24px 18px; border-radius: 22px; max-height: 92vh; overflow-y: auto; }
-  #finalPriceDisplay { font-size: 1.45rem !important; }
-  .qr-card { padding: 10px; }
-  .qr-card svg { width: 120px; height: 120px; }
+/* 1. Анимация открытия и закрытия модального окна оплаты */
+.modal {
+  display: flex !important;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+.modal.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.modal-box {
+  transform: translateY(28px) scale(0.92);
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+}
+.modal.active .modal-box {
+  transform: translateY(0) scale(1);
+  opacity: 1;
 }
 
+/* 2. Анимация переключения шагов внутри окна оплаты и вкладок каталога */
+@keyframes popIn {
+  0% { opacity: 0; transform: translateY(14px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-pop {
+  animation: popIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 3. Плавное появление вкладок FAQ (аккордеона) */
+details.faq-item[open] p {
+  animation: fadeSlideDown 0.35s ease forwards;
+}
+@keyframes fadeSlideDown {
+  0% { opacity: 0; transform: translateY(-8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* 4. Эффект пружины при нажатии на любую кнопку */
+.btn-holo:active, .btn-card:active, .btn-sec:active, .btn-pill:active {
+  transform: scale(0.95) !important;
+  transition: transform 0.1s ease !important;
+}
+
+/* 5. Плавное появление секций при прокрутке (Scroll Reveal) */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* === ЯРКИЙ КОСМИЧЕСКИЙ ГРАДИЕНТ ДЛЯ СРЕДНИХ КНОПОК (БЕЗ ЧЕРНОГО) === */
+.btn-sec {
+  background: radial-gradient(circle 160px at var(--mx) var(--my), #4cc9f0, #4361ee 45%, #7209b7 85%, #b5179e 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  box-shadow: 0 8px 26px rgba(114, 9, 183, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.4) !important;
+  transition: transform 0.25s ease, box-shadow 0.3s ease, filter 0.3s ease !important;
+}
+
+.btn-sec:hover {
+  transform: translateY(-3px) scale(1.03) !important;
+  filter: brightness(1.12);
+  box-shadow: 0 12px 34px rgba(76, 201, 240, 0.55), 0 0 22px rgba(181, 23, 158, 0.45) !important;
+}
+body, p, input, select, .nav-links a, .btn-sec, .btn-pill, details.faq-item summary {
+  font-family: 'Onest', system-ui, sans-serif !important;
+}
+
+.card h3, .modal-box h3 {
+  font-family: 'Onest', sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 1.2rem !important;
+}
+
+.stat-num, .price, #finalPriceDisplay, #payAmountTitle, .step-num, .badge {
+  font-family: 'Tektur', sans-serif !important;
+  letter-spacing: 0.03em;
+}
+
+.btn-holo, .btn-card {
+  font-family: 'Onest', sans-serif !important;
+  font-weight: 700 !important;
+}
+/* === КАЛЬКУЛЯТОР КОМПЛЕКТОВ ПОДПИСОК === */
+.bundle-box {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 28px;
+  background: linear-gradient(145deg, rgba(22, 27, 51, 0.85), rgba(35, 25, 66, 0.6));
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(160, 196, 255, 0.28);
+  border-radius: 26px;
+  padding: 32px;
+  align-items: center;
+}
+.bundle-list { display: flex; flex-direction: column; gap: 12px; }
+.bundle-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 18px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(160, 196, 255, 0.2);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.bundle-item:hover { border-color: rgba(128, 255, 219, 0.5); }
+.bundle-item.active-b {
+  background: rgba(128, 255, 219, 0.1);
+  border-color: #80ffdb;
+  box-shadow: 0 4px 18px rgba(128, 255, 219, 0.12);
+}
+.bundle-item input[type="checkbox"] { width: 19px; height: 19px; accent-color: #80ffdb; cursor: pointer; }
+.b-info { flex-grow: 1; font-weight: 600; color: #f8fafc; }
+.b-price { font-family: 'Tektur', sans-serif; font-weight: 700; color: #a0c4ff; }
+
+.bundle-summary {
+  background: rgba(9, 11, 22, 0.75);
+  border: 1px solid rgba(189, 178, 255, 0.35);
+  border-radius: 22px;
+  padding: 28px 24px;
+  text-align: center;
+}
+.b-badge {
+  display: inline-block;
+  background: linear-gradient(90deg, #80ffdb, #bdb2ff);
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 0.84rem;
+  padding: 6px 14px;
+  border-radius: 50px;
+}
+.b-total { font-family: 'Tektur', sans-serif; font-size: 2.1rem; font-weight: 800; color: #80ffdb; margin: 6px 0; }
+.b-economy { color: #ffd6a5; font-size: 0.92rem; font-weight: 600; }
+
+@media (max-width: 768px) {
+  .bundle-box { grid-template-columns: 1fr; padding: 20px 16px; gap: 20px; }
+  .bundle-item { padding: 12px 14px; font-size: 0.9rem; }
+  .b-total { font-size: 1.7rem; }
+}
+/* === ФИРМЕННЫЕ SVG-ЛОГОТИПЫ СЕРВИСОВ === */
+.brand-logo {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+.brand-logo svg { width: 30px; height: 30px; }
+.logo-gpt { background: rgba(16, 163, 127, 0.15); border-color: rgba(16, 163, 127, 0.4); color: #10a37f; }
+.logo-mj { background: rgba(189, 178, 255, 0.15); border-color: rgba(189, 178, 255, 0.4); color: #bdb2ff; }
+.logo-sp { background: rgba(29, 185, 84, 0.15); border-color: rgba(29, 185, 84, 0.4); color: #1db954; }
+.logo-st { background: rgba(102, 192, 244, 0.15); border-color: rgba(102, 192, 244, 0.4); color: #66c0f4; }
+.logo-tg { background: rgba(42, 171, 238, 0.15); border-color: rgba(42, 171, 238, 0.4); color: #2aabee; }
+.logo-yt { background: rgba(255, 0, 51, 0.15); border-color: rgba(255, 0, 51, 0.4); color: #ff3b5c; }
+/* === МИНИ-ЛОГОТИПЫ В КАЛЬКУЛЯТОРЕ КОМПЛЕКТОВ === */
+.b-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mini-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.mini-logo svg {
+  width: 16px;
+  height: 16px;
+}
+/* === КРАСИВАЯ ШАПКА МОДАЛЬНОГО ОКНА С SVG-ЛОГОТИПАМИ И ПЛАШКАМИ === */
+.modal-logos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.modal-logos .brand-logo {
+  margin-bottom: 0;
+  width: 50px;
+  height: 50px;
+  animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.modal-tags {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.modal-tag {
+  background: rgba(160, 196, 255, 0.12);
+  border: 1px solid rgba(160, 196, 255, 0.3);
+  color: #e2e8f0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 50px;
+}
+.live-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(145deg, rgba(19, 24, 46, 0.94), rgba(35, 25, 66, 0.92));
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(128, 255, 219, 0.35);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5), 0 0 18px rgba(128, 255, 219, 0.15);
+  border-radius: 18px;
+  padding: 12px 16px;
+  max-width: 330px;
+  transform: translateY(130%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+}
+.live-toast.show { transform: translateY(0); opacity: 1; }
+.toast-icon { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.toast-icon svg { width: 20px; height: 20px; }
+.toast-text { text-align: left; font-size: 0.82rem; line-height: 1.35; color: #e2e8f0; }
+.toast-text strong { color: #80ffdb; font-weight: 600; }
+.toast-time { font-size: 0.74rem; color: #94a3b8; margin-top: 2px; display: flex; align-items: center; gap: 5px; }
+.toast-dot { width: 6px; height: 6px; border-radius: 50%; background: #80ffdb; display: inline-block; box-shadow: 0 0 8px #80ffdb; }
+@media (max-width: 768px) {
+  .live-toast { left: 14px; right: 14px; bottom: 14px; max-width: none; padding: 10px 14px; border-radius: 16px; }
+}
+.logo-bundle {
+  background: linear-gradient(135deg, rgba(128, 255, 219, 0.2), rgba(189, 178, 255, 0.25));
+  border-color: rgba(128, 255, 219, 0.5);
+  color: #80ffdb;
+}
+/* === ЛЕНТА ПОСЛЕДНИХ ЗАКАЗОВ И СЧЕТЧИКИ === */
+.history-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 680px;
+  margin: 0 auto 28px;
+}
+.history-list {
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.history-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  background: linear-gradient(145deg, rgba(22, 27, 51, 0.8), rgba(35, 25, 66, 0.55));
+  border: 1px solid rgba(160, 196, 255, 0.22);
+  border-radius: 18px;
+  transition: 0.25s;
+}
+.history-row:hover {
+  border-color: rgba(128, 255, 219, 0.45);
+  transform: translateX(4px);
+}
+.h-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.h-info { text-align: left; }
+.h-title { font-weight: 700; color: #f8fafc; font-size: 0.96rem; }
+.h-sub { font-size: 0.82rem; color: #94a3b8; margin-top: 2px; }
+.h-sub strong { color: #80ffdb; }
+.h-right { text-align: right; flex-shrink: 0; }
+.h-price { font-family: 'Tektur', sans-serif; font-weight: 700; color: #e2e8f0; font-size: 1rem; }
+.h-status { font-size: 0.76rem; color: #80ffdb; font-weight: 600; }
+
+@media (max-width: 768px) {
+  .history-stats { gap: 12px; }
+  .history-row { padding: 14px; }
+  .h-title { font-size: 0.88rem; }
+}
+/* Мини-плашки состава комплекта в ленте заказов */
+.h-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+.h-tag {
+  background: rgba(160, 196, 255, 0.12);
+  border: 1px solid rgba(160, 196, 255, 0.25);
+  color: #cbd5e1;
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 2px 9px;
+  border-radius: 50px;
+}
+/* Убираем стандартные белые стрелки у поля ввода чисел */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Красивый блок ввода суммы с кнопками - и + */
+.steam-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.steam-step-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(128, 255, 219, 0.4);
+  background: rgba(128, 255, 219, 0.12);
+  color: #80ffdb;
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: 0.2s;
+}
+.steam-step-btn:hover {
+  background: rgba(128, 255, 219, 0.25);
+  transform: scale(1.05);
+}
+.steam-chips {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.steam-chip {
+  flex: 1;
+  padding: 6px 0;
+  border-radius: 8px;
+  border: 1px solid rgba(160, 196, 255, 0.25);
+  background: rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.steam-chip:hover {
+  border-color: #80ffdb;
+  color: #fff;
+}
+/* === ПЛАВАЮЩАЯ ШАПКА С ПЕРЕТЕКАЮЩЕЙ ПОДСВЕТКОЙ И 7 ЦВЕТАМИ === */
+.mts-nav-wrap {
+  position: sticky;
+  top: 16px;
+  z-index: 200;
+  padding: 0 16px;
+  display: flex;
+  justify-content: center;
+}
+.mts-pill-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  max-width: 1000px;
+  height: 64px;
+  padding: 6px 8px 6px 20px;
+  border-radius: 999px;
+  background: rgba(20, 24, 48, 0.78);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.48), 0 0 28px var(--bar-glow, rgba(0, 245, 212, 0.25));
+  transition: box-shadow 0.5s ease, border-color 0.5s ease;
+}
+
+/* Сочный яркий переливающийся логотип (не тусклый) */
+.mts-logo-mini, .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'Unbounded', sans-serif !important;
+  font-weight: 800;
+  font-size: 0.96rem;
+  text-decoration: none;
+  background: linear-gradient(90deg, #00f5d4 0%, #00bbf9 25%, #ff007f 55%, #fee440 80%, #00f5d4 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 12px rgba(0, 245, 212, 0.35));
+  animation: logoShimmer 4.5s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes logoShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+
+.mts-links {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0;
+}
+
+/* Плавно скользящая капсула между кнопками (без квадратных обрезаний) */
+.mts-active-pill {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  border-radius: 999px;
+  background: var(--pill-bg, linear-gradient(135deg, #00f5d4, #00bbf9));
+  box-shadow: 0 0 22px var(--pill-glow, rgba(0, 245, 212, 0.65));
+  transition: transform 0.45s cubic-bezier(0.34, 1.35, 0.64, 1),
+              width 0.4s cubic-bezier(0.34, 1.35, 0.64, 1),
+              background 0.45s ease,
+              box-shadow 0.45s ease;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.mts-link {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+.mts-link svg { width: 17px; height: 17px; }
+.mts-link:hover { color: #ffffff; }
+.mts-link.active { color: #090b16; }
+
+/* 7-й цвет: Кнопка и строка поиска (Огненный коралл -> Розовый неон) */
+.mts-search-trigger {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, #ff007f, #ff5e00);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 0 22px rgba(255, 0, 127, 0.6);
+  transition: transform 0.25s ease, box-shadow 0.3s ease;
+}
+.mts-search-trigger:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 28px rgba(255, 94, 0, 0.8);
+}
+.mts-search-trigger svg { width: 20px; height: 20px; }
+
+.mts-search-overlay {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  bottom: 4px;
+  width: 48px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff007f 0%, #ff3d3d 50%, #ff7b00 100%);
+  box-shadow: 0 0 30px rgba(255, 0, 127, 0.7);
+  display: flex;
+  align-items: center;
+  padding: 0 16px 0 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+  z-index: 10;
+}
+.mts-search-overlay.open {
+  width: calc(100% - 8px);
+  opacity: 1;
+  pointer-events: auto;
+}
+.mts-search-overlay input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: 'Onest', sans-serif;
+}
+.mts-search-overlay input::placeholder { color: rgba(255, 255, 255, 0.9); }
+.mts-search-close {
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 1.6rem;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+@media (max-width: 820px) {
+  .mts-nav-wrap { top: 10px; padding: 0 10px; }
+  .mts-pill-bar { height: 54px; padding: 5px 6px 5px 14px; }
+  .mts-logo-mini span { display: none; }
+  .mts-links { overflow-x: auto; scrollbar-width: none; }
+  .mts-links::-webkit-scrollbar { display: none; }
+  .mts-link { padding: 8px 12px; font-size: 0.82rem; }
+  .mts-search-trigger { width: 42px; height: 42px; }
+  .mts-search-overlay { width: 42px; padding: 0 12px 0 18px; }
+}
+/* === ЕДИНАЯ ЯРКАЯ НЕОНОВО-КОСМИЧЕСКАЯ ПАЛИТРА ДЛЯ ВСЕГО САЙТА === */
+
+/* 1. Белое неоновое свечение при открытии поиска */
+.mts-pill-bar.search-glow {
+  border-color: rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 0 38px rgba(255, 255, 255, 0.75), 0 0 75px rgba(255, 255, 255, 0.35), 0 14px 40px rgba(0, 0, 0, 0.5) !important;
+}
+.mts-search-overlay.open {
+  box-shadow: 0 0 32px rgba(255, 255, 255, 0.85), inset 0 0 14px rgba(255, 255, 255, 0.45) !important;
+}
+
+/* 2. Более сочный фон космоса и яркая туманность */
+.space-bg {
+  background: radial-gradient(circle at 50% 10%, #2b1055 0%, #120c38 45%, #060714 100%) !important;
+}
+.nebula {
+  background: radial-gradient(ellipse, rgba(0, 245, 212, 0.22), rgba(255, 0, 127, 0.2), rgba(58, 134, 255, 0.22), transparent 72%) !important;
+  filter: blur(55px) !important;
+}
+
+/* 3. Сочные заголовки, плашки и цифры статистики */
+.hero h1 {
+  background: linear-gradient(120deg, #ffffff 15%, #00f5d4 45%, #00bbf9 70%, #ff007f 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 4px 24px rgba(0, 245, 212, 0.22));
+}
+.sec-head h2, .sec-head h1, .cta h2 {
+  background: linear-gradient(95deg, #ffffff 10%, #00f5d4 55%, #ff4d6d 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+.badge {
+  background: linear-gradient(90deg, rgba(0, 245, 212, 0.16), rgba(255, 0, 127, 0.16)) !important;
+  border: 1px solid rgba(0, 245, 212, 0.45) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 20px rgba(0, 245, 212, 0.18);
+}
+.stat-num, .b-total, #finalPriceDisplay {
+  background: linear-gradient(90deg, #00f5d4, #00bbf9, #ffbe0b) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 0 14px rgba(0, 245, 212, 0.35));
+}
+
+/* 4. Трендовые кнопки (Главные, Карточки, Фильтры) */
+.btn-holo {
+  background: radial-gradient(circle 160px at var(--mx) var(--my), #fee440, #ff007f 45%, #8338ec 80%, #00f5d4 100%) !important;
+  color: #ffffff !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 10px 32px rgba(255, 0, 127, 0.42), 0 0 18px rgba(0, 245, 212, 0.25) !important;
+}
+.btn-holo:hover {
+  box-shadow: 0 14px 40px rgba(255, 0, 127, 0.65), 0 0 26px rgba(0, 245, 212, 0.45) !important;
+}
+
+.btn-card {
+  background: radial-gradient(circle 120px at var(--mx) var(--my), #00f5d4, #00bbf9 55%, #3a86ff 100%) !important;
+  color: #060714 !important;
+  box-shadow: 0 6px 20px rgba(0, 245, 212, 0.35) !important;
+}
+.btn-card:hover {
+  box-shadow: 0 10px 28px rgba(0, 245, 212, 0.6) !important;
+}
+
+.btn-pill.active {
+  background: linear-gradient(135deg, #00f5d4, #00bbf9) !important;
+  color: #060714 !important;
+  box-shadow: 0 0 22px rgba(0, 245, 212, 0.55) !important;
+}
+
+/* 5. Стеклянные карточки с неоновой подсветкой при наведении */
+.card, .bundle-box, .history-row, details.faq-item {
+  background: linear-gradient(145deg, rgba(24, 28, 58, 0.84), rgba(43, 16, 85, 0.62)) !important;
+  border: 1px solid rgba(0, 245, 212, 0.22) !important;
+}
+.card:hover, .history-row:hover {
+  border-color: #00f5d4 !important;
+  box-shadow: 0 16px 42px rgba(0, 245, 212, 0.22), 0 0 20px rgba(255, 0, 127, 0.16) !important;
+}
+.price, .b-price, .h-price {
+  color: #00f5d4 !important;
+  text-shadow: 0 0 12px rgba(0, 245, 212, 0.35);
+}
+.step-num {
+  background: linear-gradient(135deg, #00f5d4, #00bbf9) !important;
+  color: #060714 !important;
+  box-shadow: 0 0 20px rgba(0, 245, 212, 0.5);
+}
+.cta {
+  background: linear-gradient(135deg, rgba(0, 245, 212, 0.16), rgba(131, 56, 236, 0.26), rgba(255, 0, 127, 0.2)) !important;
+  border: 1px solid rgba(0, 245, 212, 0.45) !important;
+  box-shadow: 0 20px 50px rgba(131, 56, 236, 0.25);
+}
+/* === 1. БЕСШОВНЫЙ БЕСКОНЕЧНЫЙ ГРАДИЕНТ ЛОГОТИПА (БЕЗ СКАЧКОВ) === */
+.mts-logo-mini, .logo {
+  background: linear-gradient(90deg, #00f5d4 0%, #3a86ff 25%, #ff007f 50%, #3a86ff 75%, #00f5d4 100%) !important;
+  background-size: 200% auto !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  animation: seamlessLogoFlow 5s linear infinite !important;
+}
+@keyframes seamlessLogoFlow {
+  0% { background-position: 0% center; }
+  100% { background-position: -200% center; }
+}
+
+/* === 2. ПЕРЕЛИВАЮЩИЙСЯ ГРАДИЕНТ ДЛЯ АКТИВНОГО ФИЛЬТРА (1 СКРИН) === */
+.btn-pill.active {
+  background: linear-gradient(120deg, #00f5d4, #3a86ff, #b5179e, #00f5d4) !important;
+  background-size: 240% 240% !important;
+  color: #ffffff !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  box-shadow: 0 0 24px rgba(58, 134, 255, 0.55), 0 0 14px rgba(181, 23, 158, 0.45) !important;
+  animation: pillAurora 4s ease infinite !important;
+}
+@keyframes pillAurora {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* === 3. ДОРОГОЙ ГЛУБОКИЙ ГРАДИЕНТ ДЛЯ ГЛАВНЫХ КНОПОК (2 СКРИН, БЕЗ РЕЗИ В ГЛАЗАХ) === */
+.btn-holo {
+  background: radial-gradient(circle 180px at var(--mx) var(--my), #38bdf8, #6366f1 45%, #9333ea 85%, #c026d3 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 10px 28px rgba(99, 102, 241, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.35) !important;
+  transition: transform 0.25s ease, box-shadow 0.3s ease, filter 0.3s ease !important;
+}
+.btn-holo:hover {
+  transform: translateY(-2px) scale(1.02) !important;
+  filter: brightness(1.1);
+  box-shadow: 0 14px 36px rgba(147, 51, 234, 0.6), 0 0 22px rgba(56, 189, 248, 0.45) !important;
+}
+/* === 1. ИДЕАЛЬНЫЙ БЕСКОНЕЧНЫЙ ГРАДИЕНТ ЛОГОТИПА (БЕЗ ОБРЫВОВ) === */
+.mts-logo-mini, .logo {
+  background-image: linear-gradient(90deg, #00f5d4, #00bbf9, #ff007f, #fee440, #00f5d4, #00bbf9, #ff007f) !important;
+  background-size: 300% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  animation: infinityLogoFlow 6s ease-in-out infinite alternate !important;
+}
+@keyframes infinityLogoFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* === 2. ВОЗВРАЩАЕМ ПЛАВНЫЕ АНИМАЦИИ НАВЕДЕНИЯ НА КАРТОЧКИ И ОКОШКИ === */
+.card, .bundle-item, .history-row, details.faq-item {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.35s ease,
+              box-shadow 0.35s ease,
+              background 0.35s ease !important;
+}
+.card:hover {
+  transform: translateY(-7px) scale(1.015) !important;
+  border-color: #00f5d4 !important;
+  box-shadow: 0 18px 44px rgba(0, 245, 212, 0.25), 0 0 24px rgba(255, 0, 127, 0.18) !important;
+}
+.bundle-item:hover {
+  transform: translateX(6px) !important;
+  border-color: #00f5d4 !important;
+  background: rgba(0, 245, 212, 0.12) !important;
+}
+.history-row:hover {
+  transform: translateX(6px) scale(1.01) !important;
+  border-color: #00f5d4 !important;
+  box-shadow: 0 12px 32px rgba(0, 245, 212, 0.2) !important;
+}
+details.faq-item:hover {
+  transform: translateY(-3px) !important;
+  border-color: rgba(0, 245, 212, 0.6) !important;
+  box-shadow: 0 12px 30px rgba(0, 245, 212, 0.16) !important;
+}
+.mts-link {
+  transition: color 0.3s ease, transform 0.25s ease !important;
+}
+.mts-link:hover {
+  transform: translateY(-1px);
+  color: #ffffff !important;
+}
+/* === 1. НЕПРЕРЫВНЫЙ БЕСКОНЕЧНЫЙ ГРАДИЕНТ ЛОГОТИПА (БЕЗ ПРЫЖКОВ) === */
+.mts-logo-mini, .logo {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  background: linear-gradient(90deg, #00f5d4 0%, #3a86ff 25%, #ff007f 50%, #fee440 75%, #00f5d4 100%) !important;
+  background-size: 200% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  animation: pureInfiniteLogo 3.5s linear infinite !important;
+}
+@keyframes pureInfiniteLogo {
+  0% { background-position: 0% 50%; }
+  100% { background-position: -200% 50%; }
+}
+
+/* === 2. ЖИВАЯ АНИМАЦИЯ ПРИ НАВЕДЕНИИ НА КАРТОЧКИ (ПОВЕРХ SCROLL REVEAL) === */
+.card.reveal.visible, .card {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease,
+              box-shadow 0.3s ease !important;
+}
+.card.reveal.visible:hover, .card:hover {
+  transform: translateY(-9px) scale(1.02) !important;
+  border-color: #00f5d4 !important;
+  box-shadow: 0 20px 48px rgba(0, 245, 212, 0.28), 0 0 25px rgba(255, 0, 127, 0.2) !important;
+}
+.card:hover .brand-logo {
+  transform: scale(1.1) rotate(-4deg);
+  transition: transform 0.3s ease;
+}
+/* === 100% РАБОЧИЙ БЕСКОНЕЧНЫЙ ПЕРЕЛИВ ЛОГОТИПА В CHROME / SAFARI === */
+.mts-logo-mini span,
+.logo {
+  display: inline-block !important;
+  background-image: linear-gradient(
+    90deg,
+    #00f5d4 0%,
+    #00bbf9 20%,
+    #ff007f 40%,
+    #fee440 60%,
+    #00bbf9 80%,
+    #00f5d4 100%
+  ) !important;
+  background-size: 300% auto !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  animation: spacepassFlow 4s linear infinite !important;
+}
+
+@keyframes spacepassFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 300% 50%;
+  }
+}
+/* === БЛАГОРОДНЫЕ ТРЕНДОВЫЕ ГРАДИЕНТЫ ДЛЯ ВСЕХ КНОПОК САЙТА === */
+
+/* 1. Главные кнопки (Оформить, Перейти к оплате, Написать менеджеру) */
+.btn-holo {
+  background: radial-gradient(circle 180px at var(--mx) var(--my), #38bdf8, #2563eb 55%, #4f46e5 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(186, 230, 253, 0.45) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25) !important;
+  box-shadow: 0 8px 26px rgba(37, 99, 235, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.4) !important;
+  transition: transform 0.25s ease, box-shadow 0.3s ease, filter 0.3s ease !important;
+}
+.btn-holo:hover {
+  transform: translateY(-2px) scale(1.02) !important;
+  filter: brightness(1.08);
+  box-shadow: 0 12px 34px rgba(56, 189, 248, 0.55), 0 0 20px rgba(79, 70, 229, 0.45) !important;
+}
+
+/* 2. Второстепенные кнопки (Telegram-канал, Задать вопрос, FAQ) */
+.btn-sec {
+  background: radial-gradient(circle 180px at var(--mx) var(--my), rgba(99, 102, 241, 0.55), rgba(67, 56, 202, 0.42) 55%, rgba(30, 27, 75, 0.85) 100%) !important;
+  backdrop-filter: blur(12px);
+  color: #f8fafc !important;
+  border: 1px solid rgba(165, 180, 252, 0.45) !important;
+  box-shadow: 0 6px 22px rgba(49, 46, 129, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.22) !important;
+  transition: transform 0.25s ease, box-shadow 0.3s ease, border-color 0.3s ease !important;
+}
+.btn-sec:hover {
+  transform: translateY(-2px) scale(1.02) !important;
+  border-color: #818cf8 !important;
+  box-shadow: 0 10px 30px rgba(99, 102, 241, 0.5), inset 0 0 18px rgba(129, 140, 248, 0.25) !important;
+}
+
+/* 3. Кнопки в карточках каталога (Оплатить / Пополнить) */
+.btn-card {
+  background: linear-gradient(135deg, #00f5d4 0%, #0ea5e9 100%) !important;
+  color: #060714 !important;
+  font-weight: 700 !important;
+  border: none !important;
+  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.35) !important;
+  transition: transform 0.25s ease, box-shadow 0.3s ease, filter 0.3s ease !important;
+}
+.btn-card:hover {
+  transform: translateY(-2px) scale(1.03) !important;
+  filter: brightness(1.08);
+  box-shadow: 0 10px 26px rgba(0, 245, 212, 0.5) !important;
+}
+/* === КАСТОМНЫЙ СПИСОК СЕРВИСОВ С SVG-ЛОГОТИПАМИ === */
+.custom-select-wrap { position: relative; width: 100%; }
+.custom-select-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(0, 245, 212, 0.4);
+  color: #f8fafc;
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s;
+}
+.custom-select-btn:hover { border-color: #00f5d4; box-shadow: 0 0 18px rgba(0, 245, 212, 0.25); }
+.cs-left { display: flex; align-items: center; gap: 10px; }
+.cs-arrow { color: #00f5d4; font-size: 1.1rem; transition: transform 0.25s; }
+.custom-select-wrap.open .cs-arrow { transform: rotate(180deg); }
+
+.custom-select-list {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: #12162e;
+  border: 1px solid rgba(0, 245, 212, 0.45);
+  border-radius: 16px;
+  padding: 6px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75);
+  max-height: 240px;
+  overflow-y: auto;
+}
+.custom-select-wrap.open .custom-select-list { display: block; animation: popIn 0.25s ease forwards; }
+.cs-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  color: #e2e8f0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.cs-option:hover { background: rgba(0, 245, 212, 0.16); color: #ffffff; }
+
+/* === ЖИВОЙ ГРАДИЕНТ ЛОГОТИПА В ПОДВАЛЕ (3 СКРИН) === */
+.foot .logo {
+  display: inline-block !important;
+  background: linear-gradient(90deg, #00f5d4, #00bbf9, #ff007f, #fee440, #00f5d4) !important;
+  background-size: 300% auto !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  animation: spacepassFlow 4s linear infinite !important;
+}
+
+/* === ВОЗВРАЩАЕМ ПЛАВНЫЙ ПОДЪЕМ КАРТОЧЕК ПРИ НАВЕДЕНИИ (5 И 6 СКРИН) === */
+.grid-3 .card, .grid-4 .card {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+.grid-3 .card:hover, .grid-4 .card:hover {
+  transform: translateY(-8px) scale(1.015) !important;
+  border-color: #00f5d4 !important;
+  box-shadow: 0 18px 42px rgba(0, 245, 212, 0.25), 0 0 22px rgba(56, 189, 248, 0.18) !important;
+}
+.foot .logo {
+  background: none !important;
+  -webkit-text-fill-color: initial !important;
+}
+.foot .logo span {
+  display: inline-block !important;
+  background-image: linear-gradient(90deg, #00f5d4 0%, #00bbf9 25%, #ff007f 50%, #fee440 75%, #00f5d4 100%) !important;
+  background-size: 300% auto !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  animation: spacepassFlow 4s linear infinite !important;
+}
