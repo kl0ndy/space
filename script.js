@@ -19,7 +19,7 @@ document.querySelectorAll('.btn-holo, .btn-card, .btn-sec').forEach(btn => {
   });
 });
 
-let currentBasePrice = 2290, isCustomSteam = false, currentServiceName = 'ChatGPT Plus (1 мес.)';
+let currentBasePrice = 349, isCustomSteam = false, currentServiceName = 'KRYONIX Pro (Все игры)';
 const modal = document.getElementById('orderModal');
 
 function formatRub(n) { return Math.round(n).toLocaleString('ru-RU') + ' ₽'; }
@@ -37,20 +37,20 @@ const BRAND_SVGS = {
 function detectBrandKey(serviceName) {
   const low = serviceName.toLowerCase();
   if (low.includes('комплект')) return 'bundle';
-  if (low.includes('midjourney')) return 'mj';
-  if (low.includes('spotify')) return 'sp';
-  if (low.includes('steam')) return 'st';
-  if (low.includes('telegram') || low.includes('stars')) return 'tg';
-  if (low.includes('youtube')) return 'yt';
-  return 'gpt';
+  if (low.includes('ultra')) return 'mj';
+  if (low.includes('gta')) return 'sp';
+  if (low.includes('pro') || low.includes('lite')) return 'st';
+  if (low.includes('cs2') || low.includes('valorant')) return 'tg';
+  if (low.includes('rust')) return 'yt';
+  return 'st';
 }
+
 const SELECT_SERVICES = new Array(
-  { name: 'ChatGPT Plus (1 мес.)', price: 2290, isSteam: false, key: 'gpt', label: 'ChatGPT Plus (1 мес.) — 2 290 ₽' },
-  { name: 'Midjourney Basic', price: 1390, isSteam: false, key: 'mj', label: 'Midjourney Basic — 1 390 ₽' },
-  { name: 'Spotify Premium', price: 390, isSteam: false, key: 'sp', label: 'Spotify Premium — 390 ₽' },
-  { name: 'Пополнение Steam', price: 500, isSteam: true, key: 'st', label: 'Пополнение Steam — от 100 ₽' },
-  { name: 'Telegram Stars (500 шт.)', price: 950, isSteam: false, key: 'tg', label: 'Telegram Stars (500 шт.) — 950 ₽' },
-  { name: 'YouTube Premium', price: 450, isSteam: false, key: 'yt', label: 'YouTube Premium — 450 ₽' }
+  { name: 'KRYONIX Pro (Все игры)', price: 349, isSteam: false, key: 'st', label: 'KRYONIX Pro (Все игры) — 349 ₽' },
+  { name: 'KRYONIX Ultra (VIP-настройка)', price: 1490, isSteam: false, key: 'mj', label: 'KRYONIX Ultra (VIP) — 1 490 ₽' },
+  { name: 'Профиль CS2 + Valorant', price: 299, isSteam: false, key: 'tg', label: 'Профиль CS2 + Valorant — 299 ₽' },
+  { name: 'Профиль Rust (Pro)', price: 299, isSteam: false, key: 'yt', label: 'Профиль Rust (Pro) — 299 ₽' },
+  { name: 'Профиль GTA 5 / RP', price: 299, isSteam: false, key: 'sp', label: 'Профиль GTA 5 / RP — 299 ₽' }
 );
 
 function buildCustomSelect() {
@@ -131,7 +131,7 @@ function openOrder(name, basePrice, isSteam = false, defaultPromo = '', showSele
   if (isCustomSteam) document.getElementById('steamInput').value = basePrice;
   document.getElementById('promoInput').value = defaultPromo;
   recalculatePrice();
-  renderModalHeader(showSelect ? 'ChatGPT Plus (1 мес.)' : name, showSelect);
+    renderModalHeader(showSelect ? 'KRYONIX Pro (Все игры)' : name, showSelect);
   modal.classList.add('active');
 }
 
@@ -360,8 +360,8 @@ const tgModal = document.getElementById('tgConfirmModal');
 function closeTgModal() { if (tgModal) tgModal.classList.remove('active'); }
 if (tgModal) tgModal.onclick = e => { if (e.target === tgModal) closeTgModal(); };
 
-let bundleFinalSum = 2412;
-let bundleTitle = 'Комплект (2 шт.): ChatGPT Plus + Spotify Premium';
+let bundleFinalSum = 538;
+let bundleTitle = 'Комплект (2 шт.): Профиль CS2 + Valorant + Профиль Rust';
 
 function updateBundle() {
   const checkboxes = document.querySelectorAll('#bundleItems input[type="checkbox"]');
@@ -413,15 +413,15 @@ function orderBundle() {
   openOrder(bundleTitle, bundleFinalSum, false);
 }
 const DEFAULT_ORDERS = new Array(
-  { user: '@dmitry_k', item: 'ChatGPT Plus (1 мес.)', price: '2 290 ₽', key: 'gpt', time: '2 мин назад' },
-  { user: '@kate_design', item: 'Комплект (2 шт.): ChatGPT Plus + Spotify Premium', price: '2 412 ₽', key: 'bundle', time: '5 мин назад' },
-  { user: '@max_gamer', item: 'Пополнение Steam', price: '1 590 ₽', key: 'st', time: '9 мин назад' },
-  { user: '@nina_music', item: 'Spotify Premium', price: '390 ₽', key: 'sp', time: '14 мин назад' },
-  { user: '@artem_tg', item: 'Telegram Stars (500 шт.)', price: '950 ₽', key: 'tg', time: '19 мин назад' }
+  { user: '@dmitry_k', item: 'KRYONIX Pro (Все игры)', price: '349 ₽', key: 'st', time: '2 мин назад' },
+  { user: '@kate_design', item: 'Комплект (2 шт.): Профиль CS2 + Valorant + Профиль Rust', price: '538 ₽', key: 'bundle', time: '5 мин назад' },
+  { user: '@max_gamer', item: 'Профиль Rust (Pro)', price: '299 ₽', key: 'yt', time: '9 мин назад' },
+  { user: '@nina_music', item: 'KRYONIX Ultra (VIP-настройка)', price: '1 490 ₽', key: 'mj', time: '14 мин назад' },
+  { user: '@artem_tg', item: 'Профиль CS2 + Valorant', price: '299 ₽', key: 'tg', time: '19 мин назад' }
 );
 
-let LIVE_ORDERS = JSON.parse(localStorage.getItem('spacepass_orders_v3') || 'null') || DEFAULT_ORDERS.slice();
-let extraCount = Number(localStorage.getItem('spacepass_extra_count') || 0);
+let LIVE_ORDERS = JSON.parse(localStorage.getItem('KRYONIX_orders_v3') || 'null') || DEFAULT_ORDERS.slice();
+let extraCount = Number(localStorage.getItem('KRYONIX_extra_count') || 0);
 
 function parseOrderDisplay(rawTitle) {
   const match = rawTitle.match(/^Комплект\s*\((\d+)\s*шт\.\):\s*(.+)$/i);
@@ -450,7 +450,7 @@ function updateHistorySection() {
         ? '<div class="h-tags">' + parsed.items.map(i => '<span class="h-tag">' + i + '</span>').join('') + '</div>'
         : '';
 
-      return '<div class="history-row"><div class="h-left"><div class="toast-icon ' + brand.cls + '">' + brand.svg + '</div><div class="h-info"><div class="h-title">' + parsed.title + '</div>' + tagsHtml + '<div class="h-sub" style="margin-top:4px;">Покупатель: <strong>' + o.user + '</strong> • ' + o.time + '</div></div></div><div class="h-right"><div class="h-price">' + (o.price || '2 290 ₽') + '</div><div class="h-status">Оплачено СБП ✓</div></div></div>';
+            return '<div class="history-row"><div class="h-left"><div class="toast-icon ' + brand.cls + '">' + brand.svg + '</div><div class="h-info"><div class="h-title">' + parsed.title + '</div>' + tagsHtml + '<div class="h-sub" style="margin-top:4px;">Покупатель: <strong>' + o.user + '</strong> • ' + o.time + '</div></div></div><div class="h-right"><div class="h-price">' + (o.price || '349 ₽') + '</div><div class="h-status">Оплачено СБП ✓</div></div></div>';
     }).join('');
   }
 }
@@ -478,6 +478,17 @@ function showNextToast() {
   renderToast(order);
 }
 
+function generateLicenseKey(serviceName) {
+  const tier = serviceName.toLowerCase().includes('ultra') ? 'ULTRA' : 'PRO';
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let part1 = '', part2 = '';
+  for (let i = 0; i < 4; i++) {
+    part1 += chars.charAt(Math.floor(Math.random() * chars.length));
+    part2 += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+  return 'KRYONIX-' + tier + '-' + part1 + '-' + part2;
+}
+
 function confirmPayment() {
   const userEl = document.getElementById('payUserTg');
   const serviceEl = document.getElementById('payServiceName');
@@ -485,8 +496,9 @@ function confirmPayment() {
 
   const rawUser = userEl ? userEl.innerText.trim() : '@user';
   const formattedUser = rawUser.startsWith('@') ? rawUser : '@' + rawUser;
-  const item = serviceEl ? serviceEl.innerText : 'Подписка';
-  const price = priceEl ? priceEl.innerText : '2 290 ₽';
+  const item = serviceEl ? serviceEl.innerText : 'KRYONIX Pro';
+  const price = priceEl ? priceEl.innerText : '349 ₽';
+  const licenseKey = generateLicenseKey(item);
 
   const newOrder = {
     user: formattedUser,
@@ -498,15 +510,15 @@ function confirmPayment() {
 
   LIVE_ORDERS.unshift(newOrder);
   extraCount++;
-  localStorage.setItem('spacepass_orders_v3', JSON.stringify(LIVE_ORDERS.slice(0, 10)));
-  localStorage.setItem('spacepass_extra_count', extraCount);
+  localStorage.setItem('kryonix_orders_v1', JSON.stringify(LIVE_ORDERS.slice(0, 10)));
+  localStorage.setItem('kryonix_extra_count', extraCount);
 
   closeOrder();
   const form = document.getElementById('orderForm');
   if (form) form.reset();
 
   updateHistorySection();
-  alert('Спасибо! Оплата по СБП зафиксирована.\nОператор уже активирует вашу подписку (обычно это занимает 5–15 минут).');
+  prompt('Оплата подтверждена! Скопируйте ваш лицензионный ключ для KRYONIX Optimizer:', licenseKey);
   setTimeout(() => renderToast(newOrder), 600);
 }
 
@@ -579,7 +591,7 @@ function moveMtsPill(el, instant = false) {
   const themeIdx = Number(el.dataset.theme) || 0;
   const theme = NAV_THEMES[themeIdx] || NAV_THEMES[0];
 
-  sessionStorage.setItem('spacepass_last_tab', themeIdx);
+  sessionStorage.setItem('KRYONIX_last_tab', themeIdx);
 
   pill.style.width = el.offsetWidth + 'px';
   pill.style.transform = 'translateX(' + el.offsetLeft + 'px)';
@@ -598,35 +610,31 @@ function moveMtsPill(el, instant = false) {
 function initMtsNav() {
   const isFaqPage = window.location.pathname.includes('faq.html');
   const hash = window.location.hash;
-  const params = new URLSearchParams(window.location.search);
+
+  // Убираем якорь из адресной строки после перехода, чтобы при F5 не залипала вкладка
+  if (hash && !isFaqPage) {
+    window.history.replaceState(null, '', window.location.pathname);
+  }
 
   let targetLink = document.querySelector('.mts-link.active');
-
   if (!isFaqPage) {
-    if (params.get('steam') === '1') {
-      targetLink = document.querySelector('.mts-link[data-theme="1"]');
-      setTimeout(() => openOrder('Пополнение Steam', 500, true), 120);
-    } else if (hash === '#catalog') {
-      targetLink = document.querySelector('.mts-link[data-theme="2"]');
-    } else if (hash === '#bundle-calc') {
-      targetLink = document.querySelector('.mts-link[data-theme="3"]');
-    } else if (hash === '#steps') {
-      targetLink = document.querySelector('.mts-link[data-theme="4"]');
-    }
+    if (hash === '#fps-calc') targetLink = document.querySelector('.mts-link[data-theme="1"]');
+    else if (hash === '#catalog') targetLink = document.querySelector('.mts-link[data-theme="2"]');
+    else if (hash === '#bundle-calc') targetLink = document.querySelector('.mts-link[data-theme="3"]');
+    else if (hash === '#steps') targetLink = document.querySelector('.mts-link[data-theme="4"]');
   }
 
-  const lastIdx = sessionStorage.getItem('spacepass_last_tab');
+  const lastIdx = sessionStorage.getItem('KRYONIX_last_tab');
   const prevLink = lastIdx !== null ? document.querySelector('.mts-link[data-theme="' + lastIdx + '"]') : null;
 
-  if (targetLink && prevLink && prevLink !== targetLink) {
+  if (targetLink && prevLink && prevLink !== targetLink && hash) {
     moveMtsPill(prevLink, true);
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => moveMtsPill(targetLink, false));
-    });
+    requestAnimationFrame(() => requestAnimationFrame(() => moveMtsPill(targetLink, false)));
   } else if (targetLink) {
-    moveMtsPill(targetLink, false);
+    moveMtsPill(targetLink, true);
   }
 }
+
 
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initMtsNav);
@@ -638,7 +646,7 @@ window.addEventListener('resize', () => {
   if (activeLink) moveMtsPill(activeLink);
 });
 
-const SEARCH_PHRASES = new Array('Steam...', 'ChatGPT Plus...', 'Spotify Premium...', 'Midjourney...', 'Telegram Stars...');
+const SEARCH_PHRASES = new Array('CS2 Pro...', 'Rust FPS...', 'Valorant...', 'GTA 5 RP...', 'KRYONIX Ultra...')
 let typingInterval = null;
 let phraseIndex = 0;
 
@@ -780,3 +788,178 @@ document.addEventListener('click', e => {
     navigateSpa(href, link);
   }
 });
+let selectedFpsGameName = 'CS2';
+let baseGameBoost = 0.18;
+let pcLevelMult = 1.0;
+
+function selectFpsGame(btn) {
+  document.querySelectorAll('#fpsGamePills .btn-pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  selectedFpsGameName = btn.innerText.trim();
+  baseGameBoost = Number(btn.dataset.boost) || 0.18;
+  calcFpsBoost();
+}
+
+function selectFpsPc(btn) {
+  document.querySelectorAll('#fpsPcPills .btn-pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  pcLevelMult = Number(btn.dataset.mult) || 1.0;
+  calcFpsBoost();
+}
+
+function calcFpsBoost() {
+  const slider = document.getElementById('fpsSlider');
+  if (!slider) return;
+  const before = Number(slider.value);
+  const effectiveBoost = Math.min(0.28, Math.max(0.11, baseGameBoost * pcLevelMult));
+  const after = Math.round(before * (1 + effectiveBoost));
+  const pct = Math.round(effectiveBoost * 100);
+  const lowPct = Math.round(pct * 1.45);
+  const lagDrop = (effectiveBoost * 18.5).toFixed(1);
+
+  document.getElementById('currentFpsVal').innerText = before + ' FPS';
+  document.getElementById('fpsBeforeLabel').innerText = before + ' FPS';
+  document.getElementById('fpsAfterLabel').innerText = after + ' FPS';
+  document.getElementById('fpsGainBadge').innerText = 'Прогноз для ' + selectedFpsGameName + ': +' + pct + '% FPS';
+  document.getElementById('fpsLowGain').innerText = '+' + lowPct + '% плавнее';
+  document.getElementById('fpsLagDrop').innerText = '-' + lagDrop + ' мс';
+
+  const maxScale = Math.max(420, after + 30);
+  document.getElementById('fpsBarBefore').style.width = Math.min(100, (before / maxScale) * 100) + '%';
+  document.getElementById('fpsBarAfter').style.width = Math.min(100, (after / maxScale) * 100) + '%';
+}
+
+function buySelectedGameProfile() {
+  openOrder('KRYONIX Pro: Профиль ' + selectedFpsGameName, 349, false);
+}
+
+function downloadKryonixLite() {
+  const link = document.createElement('a');
+  link.href = 'KRYONIX_Optimizer_Lite.exe';
+  link.download = 'KRYONIX_Optimizer_Lite.exe';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  if (typeof renderToast === 'function') {
+    renderToast({
+      user: 'Загрузка запущена',
+      item: 'KRYONIX Optimizer Lite v1.0 (.exe)',
+      key: 'st',
+      time: 'Windows 10 / 11'
+    });
+  }
+}
+
+function updateRefLink() {
+  const inp = document.getElementById('refNickInput');
+  const out = document.getElementById('refLinkOutput');
+  if (!inp || !out) return;
+  const raw = inp.value.trim().replace(/^@/, '') || 'player';
+  out.innerText = 'Ваша ссылка: https://kryonix-fps.ru' + encodeURIComponent(raw);
+}
+
+function copyRefLink() {
+  const inp = document.getElementById('refNickInput');
+  const raw = (inp ? inp.value.trim().replace(/^@/, '') : '') || 'player';
+  const url = 'https://kryonix-fps.ru' + encodeURIComponent(raw);
+  navigator.clipboard.writeText(url);
+  alert('Партнёрская ссылка скопирована!\n' + url + '\n\nДелитесь ей в TikTok и получайте 20% с каждой оплаты.');
+}
+// === 1. SPOTLIGHT ПОДСВЕТКА КАРТОЧЕК ОТ КУРСОРА ===
+document.addEventListener('mousemove', e => {
+  const card = e.target.closest('.card');
+  if (!card) return;
+  const r = card.getBoundingClientRect();
+  card.style.setProperty('--cx', (e.clientX - r.left) + 'px');
+  card.style.setProperty('--cy', (e.clientY - r.top) + 'px');
+});
+
+// === 2. АВТООПРЕДЕЛЕНИЕ ЖЕЛЕЗА ПК В БРАУЗЕРЕ (CPU CORES + WEBGL GPU) ===
+function detectUserHardware() {
+  const cores = navigator.hardwareConcurrency || 4;
+  let gpuName = 'Интегрированная графика';
+
+  try {
+    const gl = document.createElement('canvas').getContext('webgl');
+    if (gl) {
+      const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      if (dbg) {
+        gpuName = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL).replace(/ANGLE \(|, Direct3D.*|\)/g, '').trim();
+      }
+    }
+  } catch (e) {}
+
+  // Определяем уровень ПК по ядрам и видеокарте
+  const lowGpu = /intel|uhd|hd graphics|vega|radeon\(tm\) graphics/i.test(gpuName);
+  const highGpu = /rtx 30|rtx 40|rtx 50|rx 6[789]|rx 7[789]/i.test(gpuName);
+
+  const pcButtons = document.querySelectorAll('#fpsPcPills .btn-pill');
+  let targetBtn = pcButtons[1]; // Средний по умолчанию
+  let tierLabel = 'Средний игровой ПК';
+
+  if (cores <= 4 || lowGpu) {
+    targetBtn = pcButtons[0];
+    tierLabel = 'Слабый ПК / ноутбук';
+  } else if (cores >= 12 && highGpu) {
+    targetBtn = pcButtons[2];
+    tierLabel = 'Мощный игровой ПК';
+  }
+
+  if (targetBtn) selectFpsPc(targetBtn);
+
+  const infoBox = document.getElementById('detectedHwInfo');
+  if (infoBox) {
+    infoBox.style.display = 'block';
+    infoBox.innerText = '✓ Обнаружено: ' + cores + ' потоков CPU • ' + gpuName.slice(0, 38) + ' (' + tierLabel + ')';
+  }
+}
+
+// === 3. ЖИВОЙ ОСЦИЛЛОГРАФ СТАБИЛЬНОСТИ FRAMETIME (ДО / ПОСЛЕ) ===
+(function initFrametimeGraph() {
+  const cv = document.getElementById('frametimeCanvas');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  let tick = 0;
+
+  function draw() {
+    if (!document.body.contains(cv)) return;
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    tick += 0.14;
+
+    // Сетка осциллографа
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.1)';
+    ctx.lineWidth = 1;
+    for (let y = 16; y < cv.height; y += 18) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cv.width, y); ctx.stroke();
+    }
+
+    // Линия ДО оптимизации (серая с резкими скачками/фризами)
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    for (let x = 0; x <= cv.width; x += 6) {
+      const spike = Math.sin(x * 0.09 + tick * 1.6) * 11 + (Math.sin(x * 0.31 + tick * 3.2) > 0.82 ? -18 : 0);
+      const y = 38 + spike;
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Линия ПОСЛЕ KRYONIX Pro (ровная неоновая бирюзовая волна без провалов)
+    ctx.strokeStyle = '#00f5d4';
+    ctx.lineWidth = 2.4;
+    ctx.shadowColor = 'rgba(0, 245, 212, 0.65)';
+    ctx.shadowBlur = 8;
+    ctx.beginPath();
+    for (let x = 0; x <= cv.width; x += 6) {
+      const smooth = Math.sin(x * 0.05 + tick) * 2.5;
+      const y = 24 + smooth;
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
