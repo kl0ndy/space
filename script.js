@@ -24,19 +24,19 @@ function formatRub(n) { return Math.round(n).toLocaleString('ru-RU') + ' ₽'; }
 const BRAND_SVGS = {
   cs2: {
     cls: 'logo-cs2',
-    svg: '<img src="icons/cs2.png" alt="CS2" class="custom-game-icon">'
+    svg: '<img src="cs2.png" alt="CS2" class="custom-game-icon">'
   },
   val: {
     cls: 'logo-val',
-    svg: '<img src="icons/valorant.png" alt="Valorant" class="custom-game-icon">'
+    svg: '<img src="valorant.png" alt="Valorant" class="custom-game-icon">'
   },
   rust: {
     cls: 'logo-rust',
-    svg: '<img src="icons/rust.png" alt="Rust" class="custom-game-icon">'
+    svg: '<img src="rust.png" alt="Rust" class="custom-game-icon">'
   },
   gta: {
     cls: 'logo-gta',
-    svg: '<img src="icons/gta5.png" alt="GTA 5" class="custom-game-icon">'
+    svg: '<img src="gta5.png" alt="GTA 5" class="custom-game-icon">'
   },
   pro: {
     cls: 'logo-pro',
