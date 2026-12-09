@@ -13,42 +13,61 @@ document.querySelectorAll('.btn-holo, .btn-card, .btn-sec').forEach(btn => {
     btn.style.setProperty('--mx', ((e.clientX - r.left) / r.width) * 100 + '%');
     btn.style.setProperty('--my', ((e.clientY - r.top) / r.height) * 100 + '%');
   });
-  btn.addEventListener('mouseleave', () => {
-    btn.style.setProperty('--mx', '50%');
-    btn.style.setProperty('--my', '50%');
-  });
 });
 
-let currentBasePrice = 349, isCustomSteam = false, currentServiceName = 'KRYONIX Pro (Все игры)';
+
+let currentBasePrice = 499, isCustomSteam = false, currentServiceName = 'KRYONIX Pro (Все игры)';
 const modal = document.getElementById('orderModal');
 
 function formatRub(n) { return Math.round(n).toLocaleString('ru-RU') + ' ₽'; }
 
 const BRAND_SVGS = {
-  gpt: { cls: 'logo-gpt', svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.06 6.06 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zM13.26 22.43a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.8.8 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zm-9.66-4.13a4.47 4.47 0 0 1-.54-3.01l.14.08 4.78 2.76a.77.77 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0l-4.83-2.79A4.5 4.5 0 0 1 2.34 7.9zm16.6 3.85L13.1 8.36l2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.68a.79.79 0 0 0-.4-.66zm2.01-3.02-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.8.8 0 0 0-.4.68v6.72zm1.1-2.36 2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5v-3z"/></svg>' },
-  mj:  { cls: 'logo-mj',  svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20c3-1 6-1 9 0s6 1 9 0"/><path d="M5 17L12 4l4 13H5z"/><path d="M13 7l6 10h-5"/></svg>' },
-  sp:  { cls: 'logo-sp',  svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.52 17.34c-.24.36-.66.48-1.02.24-2.82-1.74-6.36-2.1-10.56-1.14-.42.12-.78-.18-.9-.54-.12-.42.18-.78.54-.9 4.56-1.02 8.52-.6 11.64 1.32.42.18.48.66.3 1.02zm1.44-3.3c-.3.42-.84.6-1.26.3-3.24-1.98-8.16-2.58-11.94-1.38-.48.12-.99-.12-1.11-.6-.12-.48.12-.99.6-1.11 4.38-1.32 9.78-.66 13.5 1.62.36.18.54.78.21 1.17zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.3c-.6.18-1.2-.18-1.38-.72-.18-.6.18-1.2.72-1.38 4.26-1.26 11.28-1.02 15.72 1.62.54.3.72 1.02.42 1.56-.3.42-1.02.6-1.56.3z"/></svg>' },
-  st:  { cls: 'logo-st',  svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.98 0C5.68 0 .51 4.86.04 11.04l6.43 2.66a3.54 3.54 0 0 1 2-.62l2.86-4.15v-.06a4.77 4.77 0 1 1 4.77 4.77h-.11l-4.08 2.91c0 .06.01.11.01.17a3.58 3.58 0 0 1-7.11.61L.22 15.42A12 12 0 1 0 11.98 0zm-4.4 18.27l-1.47-.61a2.69 2.69 0 0 0 4.94-.32 2.69 2.69 0 0 0-2.49-3.7c-.27 0-.53.04-.78.12l1.52.63a1.98 1.98 0 1 1-1.72 3.88zm8.52-6.18a3.18 3.18 0 1 0 0-6.36 3.18 3.18 0 0 0 0 6.36zm0-5.56a2.38 2.38 0 1 1 0 4.76 2.38 2.38 0 0 1 0-4.76z"/></svg>' },
-  tg:  { cls: 'logo-tg',  svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.94 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.06 0zm4.96 7.22c.1-.01.32.02.47.14a.5.5 0 0 1 .17.32c.02.09.04.3.02.47-.18 1.9-.96 6.5-1.36 8.63-.17.9-.5 1.2-.82 1.23-.7.06-1.23-.46-1.9-.9-1.06-.7-1.65-1.13-2.68-1.8-1.19-.78-.42-1.21.26-1.91.18-.18 3.25-2.98 3.31-3.23.01-.03.01-.15-.06-.21-.07-.06-.17-.04-.25-.02-.11.02-1.79 1.14-5.06 3.35-.48.33-.91.49-1.3.48-.43-.01-1.25-.24-1.87-.44-.75-.24-1.35-.37-1.3-.79.03-.22.32-.44.89-.67 3.5-1.52 5.83-2.53 7-3.02 3.33-1.39 4.03-1.63 4.48-1.64z"/></svg>' },
-  yt:  { cls: 'logo-yt',  svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>' },
-  bundle: { cls: 'logo-bundle', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>' }
+  cs2: {
+    cls: 'logo-cs2',
+    svg: '<img src="icons/cs2.png" alt="CS2" class="custom-game-icon">'
+  },
+  val: {
+    cls: 'logo-val',
+    svg: '<img src="icons/valorant.png" alt="Valorant" class="custom-game-icon">'
+  },
+  rust: {
+    cls: 'logo-rust',
+    svg: '<img src="icons/rust.png" alt="Rust" class="custom-game-icon">'
+  },
+  gta: {
+    cls: 'logo-gta',
+    svg: '<img src="icons/gta5.png" alt="GTA 5" class="custom-game-icon">'
+  },
+  pro: {
+    cls: 'logo-pro',
+    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+  },
+  ultra: {
+    cls: 'logo-ultra',
+    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>'
+  },
+  bundle: {
+    cls: 'logo-bundle',
+    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>'
+  }
 };
+
 
 function detectBrandKey(serviceName) {
   const low = serviceName.toLowerCase();
   if (low.includes('комплект')) return 'bundle';
-  if (low.includes('ultra')) return 'mj';
-  if (low.includes('gta')) return 'sp';
-  if (low.includes('pro') || low.includes('lite')) return 'st';
-  if (low.includes('cs2') || low.includes('valorant')) return 'tg';
-  if (low.includes('rust')) return 'yt';
-  return 'st';
+  if (low.includes('ultra')) return 'ultra';
+  if (low.includes('cs2')) return 'cs2';
+  if (low.includes('valorant')) return 'val';
+  if (low.includes('rust')) return 'rust';
+  if (low.includes('gta')) return 'gta';
+  return 'pro';
 }
-
 const SELECT_SERVICES = new Array(
-  { name: 'KRYONIX Pro (Все игры)', price: 349, isSteam: false, key: 'st', label: 'KRYONIX Pro (Все игры) — 349 ₽' },
+  { name: 'KRYONIX Pro (Все 4 игры)', price: 349, isSteam: false, key: 'st', label: 'KRYONIX Pro (Все 4 игры) — 349 ₽' },
   { name: 'KRYONIX Ultra (VIP-настройка)', price: 1490, isSteam: false, key: 'mj', label: 'KRYONIX Ultra (VIP) — 1 490 ₽' },
-  { name: 'Профиль CS2 + Valorant', price: 299, isSteam: false, key: 'tg', label: 'Профиль CS2 + Valorant — 299 ₽' },
+  { name: 'Профиль CS2 (Pro)', price: 299, isSteam: false, key: 'tg', label: 'Профиль CS2 (Pro) — 299 ₽' },
+  { name: 'Профиль Valorant (Pro)', price: 299, isSteam: false, key: 'mj', label: 'Профиль Valorant (Pro) — 299 ₽' },
   { name: 'Профиль Rust (Pro)', price: 299, isSteam: false, key: 'yt', label: 'Профиль Rust (Pro) — 299 ₽' },
   { name: 'Профиль GTA 5 / RP', price: 299, isSteam: false, key: 'sp', label: 'Профиль GTA 5 / RP — 299 ₽' }
 );
@@ -105,7 +124,7 @@ function renderModalHeader(rawName, isSelectMode) {
     titleEl.innerText = 'Быстрое оформление';
     tagsEl.innerHTML = '';
   } else if (items.length > 1) {
-    const word = (items.length % 10 >= 2 && items.length % 10 <= 4 && (items.length < 10 || items.length > 20)) ? 'подписки' : 'подписок';
+    const word = (items.length % 10 >= 2 && items.length % 10 <= 4 && (items.length < 10 || items.length > 20)) ? 'модуля' : 'модулей';
     titleEl.innerText = 'Ваш комплект (' + items.length + ' ' + word + ')';
     tagsEl.innerHTML = items.map(i => '<span class="modal-tag">' + i + '</span>').join('');
   } else {
@@ -115,6 +134,7 @@ function renderModalHeader(rawName, isSelectMode) {
 }
 
 function openOrder(name, basePrice, isSteam = false, defaultPromo = '', showSelect = false) {
+  const s3 = document.getElementById('orderStep3'); if (s3) s3.style.display = 'none';
   if (!modal) return;
   currentServiceName = name; currentBasePrice = basePrice; isCustomSteam = isSteam;
   document.getElementById('orderStep1').style.display = 'block';
@@ -361,7 +381,7 @@ function closeTgModal() { if (tgModal) tgModal.classList.remove('active'); }
 if (tgModal) tgModal.onclick = e => { if (e.target === tgModal) closeTgModal(); };
 
 let bundleFinalSum = 538;
-let bundleTitle = 'Комплект (2 шт.): Профиль CS2 + Valorant + Профиль Rust';
+let bundleTitle = 'Комплект (2 шт.): Профиль CS2 + Профиль Valorant';
 
 function updateBundle() {
   const checkboxes = document.querySelectorAll('#bundleItems input[type="checkbox"]');
@@ -400,7 +420,7 @@ function updateBundle() {
   } else {
     badge.innerText = discountRate > 0 ? 'Скидка за комплект (' + count + ' шт.): ' + (discountRate * 100) + '%' : 'Добавьте еще 1 сервис для скидки 10%';
     totalDisp.innerHTML = discountRate > 0 ? '<s style="font-size:1.1rem;color:#94a3b8;margin-right:8px;">' + formatRub(rawTotal) + '</s>' + formatRub(bundleFinalSum) : formatRub(bundleFinalSum);
-    yearDisp.innerText = discountRate > 0 ? 'Выгода: ' + formatRub(discountAmount) + '/мес. (' + formatRub(yearSave) + ' за год)' : 'При выборе 2 подписок — скидка 10%, от 3 — 15%';
+    yearDisp.innerText = discountRate > 0 ? 'Выгода: ' + formatRub(discountAmount) + ' при покупке пакетом' : 'При выборе 2 модулей — скидка 10%, от 3 — 15%';
     bundleTitle = 'Комплект (' + count + ' шт.): ' + selectedNames.join(' + ');
   }
 }
@@ -412,24 +432,42 @@ function orderBundle() {
   }
   openOrder(bundleTitle, bundleFinalSum, false);
 }
+
 const DEFAULT_ORDERS = new Array(
-  { user: '@dmitry_k', item: 'KRYONIX Pro (Все игры)', price: '349 ₽', key: 'st', time: '2 мин назад' },
-  { user: '@kate_design', item: 'Комплект (2 шт.): Профиль CS2 + Valorant + Профиль Rust', price: '538 ₽', key: 'bundle', time: '5 мин назад' },
-  { user: '@max_gamer', item: 'Профиль Rust (Pro)', price: '299 ₽', key: 'yt', time: '9 мин назад' },
-  { user: '@nina_music', item: 'KRYONIX Ultra (VIP-настройка)', price: '1 490 ₽', key: 'mj', time: '14 мин назад' },
-  { user: '@artem_tg', item: 'Профиль CS2 + Valorant', price: '299 ₽', key: 'tg', time: '19 мин назад' }
+  { user: '@anonim', item: 'KRYONIX Pro (Все 4 игры)', price: '499 ₽', key: 'pro', time: '2 мин назад' },
+  { user: '@anonim', item: 'Комплект (2 шт.): Профиль CS2 + Профиль Valorant', price: '538 ₽', key: 'bundle', time: '5 мин назад' },
+  { user: '@anonim', item: 'Профиль Rust (Pro)', price: '299 ₽', key: 'rust', time: '9 мин назад' },
+  { user: '@anonim', item: 'KRYONIX Ultra (Автопилот)', price: '899 ₽', key: 'ultra', time: '14 мин назад' },
+  { user: '@anonim', item: 'Профиль CS2 (Pro)', price: '299 ₽', key: 'cs2', time: '19 мин назад' }
 );
 
-let LIVE_ORDERS = JSON.parse(localStorage.getItem('KRYONIX_orders_v3') || 'null') || DEFAULT_ORDERS.slice();
-let extraCount = Number(localStorage.getItem('KRYONIX_extra_count') || 0);
+// === ЧЕСТНЫЙ ЖУРНАЛ РЕАЛЬНЫХ ПОКУПОК С ТОЧНОЙ ДАТОЙ И ВРЕМЕНЕМ ===
+let LIVE_ORDERS = JSON.parse(localStorage.getItem('kryonix_real_orders_v1') || '[]');
+
+function getFormattedDateTime() {
+  const now = new Date();
+  const dd = String(now.getDate()).padStart(2, '0');
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  const yyyy = now.getFullYear();
+  const hh = String(now.getHours()).padStart(2, '0');
+  const min = String(now.getMinutes()).padStart(2, '0');
+  return dd + '.' + mm + '.' + yyyy + ' в ' + hh + ':' + min;
+}
+
+function getTodayDateString() {
+  const now = new Date();
+  const dd = String(now.getDate()).padStart(2, '0');
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  return dd + '.' + mm + '.' + now.getFullYear();
+}
 
 function parseOrderDisplay(rawTitle) {
   const match = rawTitle.match(/^Комплект\s*\((\d+)\s*шт\.\):\s*(.+)$/i);
   if (match) {
     const count = Number(match[1]);
-    const word = (count % 10 >= 2 && count % 10 <= 4 && (count < 10 || count > 20)) ? 'подписки' : 'подписок';
+    const word = (count % 10 >= 2 && count % 10 <= 4 && (count < 10 || count > 20)) ? 'профиля' : 'профилей';
     const items = match[2].split(' + ').map(s => s.trim()).filter(Boolean);
-    return { title: 'Космический комплект (' + count + ' ' + word + ')', items: items };
+    return { title: 'Набор KRYONIX (' + count + ' ' + word + ')', items: items };
   }
   return { title: rawTitle, items: new Array() };
 }
@@ -439,18 +477,26 @@ function updateHistorySection() {
   const totalEl = document.getElementById('ordersTotalCount');
   const listEl = document.getElementById('ordersHistoryList');
 
-  if (todayEl) todayEl.innerText = (14 + extraCount).toLocaleString('ru-RU');
-  if (totalEl) totalEl.innerText = (1284 + extraCount).toLocaleString('ru-RU');
+  const todayStr = getTodayDateString();
+  const todayOrdersCount = LIVE_ORDERS.filter(o => o.dateOnly === todayStr).length;
+
+  if (todayEl) todayEl.innerText = todayOrdersCount.toLocaleString('ru-RU');
+  if (totalEl) totalEl.innerText = LIVE_ORDERS.length.toLocaleString('ru-RU');
 
   if (listEl) {
+    if (LIVE_ORDERS.length === 0) {
+      listEl.innerHTML = '<div class="history-row" style="justify-content:center;color:#94a3b8;padding:24px;">Пока нет оформленных активаций — станьте первым покупателем KRYONIX!</div>';
+      return;
+    }
+
     listEl.innerHTML = LIVE_ORDERS.slice(0, 5).map(o => {
-      const brand = BRAND_SVGS[o.key] || BRAND_SVGS.gpt;
+      const brand = BRAND_SVGS[o.key] || BRAND_SVGS.pro;
       const parsed = parseOrderDisplay(o.item);
       const tagsHtml = parsed.items.length
         ? '<div class="h-tags">' + parsed.items.map(i => '<span class="h-tag">' + i + '</span>').join('') + '</div>'
         : '';
 
-            return '<div class="history-row"><div class="h-left"><div class="toast-icon ' + brand.cls + '">' + brand.svg + '</div><div class="h-info"><div class="h-title">' + parsed.title + '</div>' + tagsHtml + '<div class="h-sub" style="margin-top:4px;">Покупатель: <strong>' + o.user + '</strong> • ' + o.time + '</div></div></div><div class="h-right"><div class="h-price">' + (o.price || '349 ₽') + '</div><div class="h-status">Оплачено СБП ✓</div></div></div>';
+      return '<div class="history-row"><div class="h-left"><div class="toast-icon ' + brand.cls + '">' + brand.svg + '</div><div class="h-info"><div class="h-title">' + parsed.title + '</div>' + tagsHtml + '<div class="h-sub" style="margin-top:4px;">Покупатель: <strong>' + o.user + '</strong> • ' + o.time + '</div></div></div><div class="h-right"><div class="h-price">' + o.price + '</div><div class="h-status">Оплачено СБП ✓</div></div></div>';
     }).join('');
   }
 }
@@ -463,16 +509,18 @@ let toastIdx = 0;
 let toastTimer = null;
 
 function renderToast(order) {
-  const brand = BRAND_SVGS[order.key] || BRAND_SVGS.gpt;
+  const brand = BRAND_SVGS[order.key] || BRAND_SVGS.pro;
   const parsed = parseOrderDisplay(order.item);
-  toastEl.innerHTML = '<div class="toast-icon ' + brand.cls + '">' + brand.svg + '</div><div class="toast-text"><div><strong>' + order.user + '</strong> оформил(а)</div><div style="font-weight:600;color:#fff;">' + parsed.title + '</div><div class="toast-time"><span class="toast-dot"></span>Оплачено по СБП • ' + order.time + '</div></div>';
+  const action = order.actionText !== undefined ? order.actionText : ' оформил(а)';
+  toastEl.innerHTML = '<div class="toast-icon ' + brand.cls + '">' + brand.svg + '</div><div class="toast-text"><div><strong>' + order.user + '</strong>' + action + '</div><div style="font-weight:600;color:#fff;">' + parsed.title + '</div><div class="toast-time"><span class="toast-dot"></span>' + order.time + '</div></div>';
   toastEl.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toastEl.classList.remove('show'), 7000);
 }
 
 function showNextToast() {
-  if (document.querySelector('.modal.active')) return;
+  // Показываем уведомление только если есть реальные заказы
+  if (LIVE_ORDERS.length === 0 || document.querySelector('.modal.active')) return;
   const order = LIVE_ORDERS[toastIdx % LIVE_ORDERS.length];
   toastIdx++;
   renderToast(order);
@@ -487,6 +535,38 @@ function generateLicenseKey(serviceName) {
     part2 += chars.charAt(Math.floor(Math.random() * chars.length));
   }
   return 'KRYONIX-' + tier + '-' + part1 + '-' + part2;
+}
+
+function confirmPayment() {
+  const userEl = document.getElementById('payUserTg');
+  const serviceEl = document.getElementById('payServiceName');
+  const priceEl = document.getElementById('payAmountTitle');
+
+  const rawUser = userEl ? userEl.innerText.trim() : '@user';
+  const formattedUser = rawUser.startsWith('@') ? rawUser : '@' + rawUser;
+  const item = serviceEl ? serviceEl.innerText : 'KRYONIX Pro';
+  const price = priceEl ? priceEl.innerText : '499 ₽';
+  const licenseKey = generateLicenseKey(item);
+
+  const newOrder = {
+    user: formattedUser,
+    item: item,
+    price: price,
+    key: detectBrandKey(item),
+    time: getFormattedDateTime(),
+    dateOnly: getTodayDateString()
+  };
+
+  LIVE_ORDERS.unshift(newOrder);
+  localStorage.setItem('kryonix_real_orders_v1', JSON.stringify(LIVE_ORDERS.slice(0, 20)));
+
+  closeOrder();
+  const form = document.getElementById('orderForm');
+  if (form) form.reset();
+
+  updateHistorySection();
+  prompt('Оплата подтверждена! Скопируйте ваш лицензионный ключ для KRYONIX Optimizer:', licenseKey);
+  setTimeout(() => renderToast(newOrder), 500);
 }
 
 function confirmPayment() {
@@ -568,11 +648,11 @@ setTimeout(() => {
 }, 6000);
 const NAV_THEMES = new Array(
   { bg: 'linear-gradient(135deg, #00f5d4, #00bbf9)', glow: 'rgba(0, 245, 212, 0.65)', darkText: true },
-  { bg: 'linear-gradient(135deg, #3a86ff, #00d4ff)', glow: 'rgba(58, 134, 255, 0.68)', darkText: false },
+  { bg: 'linear-gradient(135deg, #3a86ff, #00d4ff)', glow: 'rgba(58, 134, 255, 0.68)', darkText: true },
   { bg: 'linear-gradient(135deg, #00e676, #1de9b6)', glow: 'rgba(0, 230, 118, 0.65)', darkText: true },
   { bg: 'linear-gradient(135deg, #ffbe0b, #fb5607)', glow: 'rgba(255, 190, 11, 0.68)', darkText: true },
-  { bg: 'linear-gradient(135deg, #b5179e, #7209b7)', glow: 'rgba(181, 23, 158, 0.68)', darkText: false },
-  { bg: 'linear-gradient(135deg, #ff4d6d, #ff8fa3)', glow: 'rgba(255, 77, 109, 0.68)', darkText: false }
+  { bg: 'linear-gradient(135deg, #b5179e, #7209b7)', glow: 'rgba(181, 23, 158, 0.68)', darkText: true },
+  { bg: 'linear-gradient(135deg, #ff4d6d, #ff8fa3)', glow: 'rgba(255, 77, 109, 0.68)', darkText: true }
 );
 
 function moveMtsPill(el, instant = false) {
@@ -830,7 +910,7 @@ function calcFpsBoost() {
 }
 
 function buySelectedGameProfile() {
-  openOrder('KRYONIX Pro: Профиль ' + selectedFpsGameName, 349, false);
+  openOrder('KRYONIX Pro: Профиль ' + selectedFpsGameName, 299, false);
 }
 
 function downloadKryonixLite() {
@@ -844,8 +924,9 @@ function downloadKryonixLite() {
   if (typeof renderToast === 'function') {
     renderToast({
       user: 'Загрузка запущена',
+      actionText: '',
       item: 'KRYONIX Optimizer Lite v1.0 (.exe)',
-      key: 'st',
+      key: 'pro',
       time: 'Windows 10 / 11'
     });
   }
@@ -875,7 +956,42 @@ document.addEventListener('mousemove', e => {
   card.style.setProperty('--cy', (e.clientY - r.top) + 'px');
 });
 
-// === 2. АВТООПРЕДЕЛЕНИЕ ЖЕЛЕЗА ПК В БРАУЗЕРЕ (CPU CORES + WEBGL GPU) ===
+function moveCalcPill(pillId, targetBtn, gradientCss, glowCss) {
+  const pill = document.getElementById(pillId);
+  if (!pill || !targetBtn) return;
+  pill.style.width = targetBtn.offsetWidth + 'px';
+  pill.style.transform = 'translateX(' + targetBtn.offsetLeft + 'px)';
+  if (gradientCss) pill.style.background = gradientCss;
+  if (glowCss) pill.style.boxShadow = '0 0 22px ' + glowCss;
+}
+
+const GAME_PILL_STYLES = {
+  cs2: { bg: 'linear-gradient(135deg, #f59e0b, #2563eb)', glow: 'rgba(245, 158, 11, 0.55)' },
+  valorant: { bg: 'linear-gradient(135deg, #ff4655, #b91c1c)', glow: 'rgba(255, 70, 85, 0.55)' },
+  rust: { bg: 'linear-gradient(135deg, #ea580c, #9a3412)', glow: 'rgba(234, 88, 12, 0.55)' },
+  gta5: { bg: 'linear-gradient(135deg, #10b981, #047857)', glow: 'rgba(16, 185, 129, 0.55)' }
+};
+
+function selectFpsGame(btn) {
+  document.querySelectorAll('#fpsGamePills .calc-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  selectedFpsGameName = btn.innerText.trim();
+  baseGameBoost = Number(btn.dataset.boost) || 0.18;
+
+  const st = GAME_PILL_STYLES[btn.dataset.game] || GAME_PILL_STYLES.cs2;
+  moveCalcPill('fpsGameSlider', btn, st.bg, st.glow);
+  calcFpsBoost();
+}
+
+function selectFpsPc(btn) {
+  document.querySelectorAll('#fpsPcPills .calc-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  pcLevelMult = Number(btn.dataset.mult) || 1.0;
+
+  moveCalcPill('fpsPcSlider', btn, 'linear-gradient(135deg, #00f5d4, #38bdf8)', 'rgba(0, 245, 212, 0.55)');
+  calcFpsBoost();
+}
+
 function detectUserHardware() {
   const cores = navigator.hardwareConcurrency || 4;
   let gpuName = 'Интегрированная графика';
@@ -885,17 +1001,19 @@ function detectUserHardware() {
     if (gl) {
       const dbg = gl.getExtension('WEBGL_debug_renderer_info');
       if (dbg) {
-        gpuName = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL).replace(/ANGLE \(|, Direct3D.*|\)/g, '').trim();
+        gpuName = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)
+          .replace(/ANGLE \(|, Direct3D.*|\(0x[0-9a-fA-F]+|\)/g, '')
+          .replace(/,\s*/g, ' ')
+          .trim();
       }
     }
   } catch (e) {}
 
-  // Определяем уровень ПК по ядрам и видеокарте
   const lowGpu = /intel|uhd|hd graphics|vega|radeon\(tm\) graphics/i.test(gpuName);
   const highGpu = /rtx 30|rtx 40|rtx 50|rx 6[789]|rx 7[789]/i.test(gpuName);
 
-  const pcButtons = document.querySelectorAll('#fpsPcPills .btn-pill');
-  let targetBtn = pcButtons[1]; // Средний по умолчанию
+  const pcButtons = document.querySelectorAll('#fpsPcPills .calc-tab');
+  let targetBtn = pcButtons[1];
   let tierLabel = 'Средний игровой ПК';
 
   if (cores <= 4 || lowGpu) {
@@ -908,12 +1026,21 @@ function detectUserHardware() {
 
   if (targetBtn) selectFpsPc(targetBtn);
 
-  const infoBox = document.getElementById('detectedHwInfo');
-  if (infoBox) {
-    infoBox.style.display = 'block';
-    infoBox.innerText = '✓ Обнаружено: ' + cores + ' потоков CPU • ' + gpuName.slice(0, 38) + ' (' + tierLabel + ')';
+  const card = document.getElementById('hwScanResultCard');
+  if (card) {
+    card.style.display = 'flex';
+    document.getElementById('hwCpuVal').innerText = cores + ' потоков CPU';
+    document.getElementById('hwGpuVal').innerText = gpuName.slice(0, 32);
+    document.getElementById('hwTierVal').innerText = tierLabel;
   }
 }
+
+window.addEventListener('load', () => {
+  const gBtn = document.querySelector('#fpsGamePills .calc-tab.active');
+  const pBtn = document.querySelector('#fpsPcPills .calc-tab.active');
+  if (gBtn) selectFpsGame(gBtn);
+  if (pBtn) selectFpsPc(pBtn);
+});
 
 // === 3. ЖИВОЙ ОСЦИЛЛОГРАФ СТАБИЛЬНОСТИ FRAMETIME (ДО / ПОСЛЕ) ===
 (function initFrametimeGraph() {
@@ -963,3 +1090,55 @@ function detectUserHardware() {
   }
   draw();
 })();
+// === ЧИНИМ ОПЛАТУ И ДОБАВЛЯЕМ КОПИРОВАНИЕ КЛЮЧА ВНУТРИ ОКНА ===
+function copyIssuedKey() {
+  const keyEl = document.getElementById('issuedKeyDisplay');
+  if (!keyEl) return;
+  const keyText = keyEl.innerText.trim();
+  navigator.clipboard.writeText(keyText);
+  alert('Лицензионный ключ скопирован:\n' + keyText + '\n\nВставьте его в программу KRYONIX Optimizer.');
+}
+
+function confirmPayment() {
+  const userEl = document.getElementById('payUserTg');
+  const serviceEl = document.getElementById('payServiceName');
+  const priceEl = document.getElementById('payAmountTitle');
+
+  const rawUser = userEl ? userEl.innerText.trim() : '@user';
+  const formattedUser = rawUser.startsWith('@') ? rawUser : '@' + rawUser;
+  const item = serviceEl ? serviceEl.innerText : 'KRYONIX Pro';
+  const price = priceEl ? priceEl.innerText : '499 ₽';
+  const licenseKey = generateLicenseKey(item);
+
+  const newOrder = {
+    user: formattedUser,
+    item: item,
+    price: price,
+    key: detectBrandKey(item),
+    time: getFormattedDateTime(),
+    dateOnly: getTodayDateString()
+  };
+
+  LIVE_ORDERS.unshift(newOrder);
+  localStorage.setItem('kryonix_real_orders_v1', JSON.stringify(LIVE_ORDERS.slice(0, 20)));
+
+  const form = document.getElementById('orderForm');
+  if (form) form.reset();
+
+  updateHistorySection();
+
+  const step2 = document.getElementById('orderStep2');
+  const step3 = document.getElementById('orderStep3');
+  const keyDisp = document.getElementById('issuedKeyDisplay');
+
+  if (step2 && step3 && keyDisp) {
+    step2.style.display = 'none';
+    step3.style.display = 'block';
+    keyDisp.innerText = licenseKey;
+  } else {
+    closeOrder();
+    prompt('Оплата подтверждена! Скопируйте ваш ключ:', licenseKey);
+  }
+
+  setTimeout(() => renderToast(newOrder), 500);
+}
