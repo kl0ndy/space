@@ -6,10 +6,10 @@
   <title>KRYONIX Optimizer — Оптимизация Windows и буст FPS</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="stylesheet" href="https://googleapis.com">
-  <link rel="stylesheet" href="style.css?v=43">
+  <link rel="stylesheet" href="style.css?v=60">
   <link href="https://fonts.googleapis.com/css2?family=Aldrich&display=swap" rel="stylesheet">
     <style>
-    /* Усиленное звездное небо с мерцанием */Ф
+    /* Усиленное звездное небо с мерцанием */
     .stars {
       background-image:
         radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
@@ -150,17 +150,60 @@
       </div>
     </section>
 
+    <!-- БЕГУЩАЯ НЕОНОВАЯ ЛЕНТА ПОДДЕРЖИВАЕМЫХ ИГР -->
+    <div class="game-marquee">
+      <div class="marquee-track">
+        <div class="m-chip chip-cs2"><span class="m-dot"></span>COUNTER-STRIKE 2 • +18% FPS</div>
+        <div class="m-chip chip-val"><span class="m-dot"></span>VALORANT • -3.2 MS INPUT LAG</div>
+        <div class="m-chip chip-rust"><span class="m-dot"></span>RUST • +24% 1% LOW (БЕЗ ФРИЗОВ)</div>
+        <div class="m-chip chip-gta"><span class="m-dot"></span>GTA 5 / MAJESTIC RP • СТАБИЛЬНЫЙ CPU</div>
+        <div class="m-chip chip-safe"><span class="m-dot"></span>VAC • VANGUARD • EAC 100% SAFE</div>
+        <!-- Дубль для бесшовной бесконечной прокрутки -->
+        <div class="m-chip chip-cs2"><span class="m-dot"></span>COUNTER-STRIKE 2 • +18% FPS</div>
+        <div class="m-chip chip-val"><span class="m-dot"></span>VALORANT • -3.2 MS INPUT LAG</div>
+        <div class="m-chip chip-rust"><span class="m-dot"></span>RUST • +24% 1% LOW (БЕЗ ФРИЗОВ)</div>
+        <div class="m-chip chip-gta"><span class="m-dot"></span>GTA 5 / MAJESTIC RP • СТАБИЛЬНЫЙ CPU</div>
+        <div class="m-chip chip-safe"><span class="m-dot"></span>VAC • VANGUARD • EAC 100% SAFE</div>
+      </div>
+    </div>
+
+    <!-- НОВАЯ ТРЕНДОВАЯ BENTO-СЕТКА ПРЕИМУЩЕСТВ -->
     <section class="sec" id="about">
       <div class="container">
         <div class="sec-head">
+          <div class="badge">🌌 Архитектура KRYONIX Engine</div>
           <h2>Инженерный подход к производительности ПК</h2>
-          <p>Утилита KRYONIX Optimizer устраняет фоновую нагрузку Windows, парковку ядер CPU и сетевые задержки без риска для системы и игровых аккаунтов.</p>
+          <p>Утилита устраняет фоновую нагрузку Windows, парковку ядер CPU и сетевые задержки без риска для аккаунтов</p>
         </div>
-        <div class="grid-4">
-          <div class="card stat"><div class="stat-num">+12–25%</div><div>Прирост стабильности FPS</div></div>
-          <div class="card stat"><div class="stat-num">100%</div><div>Безопасно для античитов</div></div>
-          <div class="card stat"><div class="stat-num">1 клик</div><div>Полный откат (Restore)</div></div>
-          <div class="card stat"><div class="stat-num">30 сек</div><div>Автовыдача ключа Pro</div></div>
+
+        <div class="bento-grid">
+          <div class="card bento-wide aurora-border tilt-card">
+            <div class="bento-tag">⚡ Ядро оптимизации</div>
+            <div class="stat-num" style="font-size:2.6rem;margin:8px 0;">+12–25% FPS</div>
+            <h3>Прирост среднего FPS и сглаживание 1% Low</h3>
+            <p>Оптимизация планировщика задач Windows, приоритета потоков и кэша шейдеров DirectX убирает микрофризы в тяжёлых сценах Rust и перестрелках CS2.</p>
+          </div>
+
+          <div class="card tilt-card">
+            <div class="bento-tag">🛡️ Античит-безопасность</div>
+            <div class="stat-num" style="font-size:2.2rem;margin:8px 0;">100%</div>
+            <h3>Без бана в VAC и Vanguard</h3>
+            <p>Никакой модификации DLL или памяти игры — только официальные параметры ОС.</p>
+          </div>
+
+          <div class="card tilt-card">
+            <div class="bento-tag">↩️ Страховка системы</div>
+            <div class="stat-num" style="font-size:2.2rem;margin:8px 0;">1 клик</div>
+            <h3>Мгновенный откат (Restore)</h3>
+            <p>Перед стартом создаётся резервная копия схемы питания и реестра Windows.</p>
+          </div>
+
+          <div class="card bento-wide tilt-card">
+            <div class="bento-tag">🌐 Сетевой стек TCP/IP</div>
+            <div class="stat-num" style="font-size:2.4rem;margin:8px 0;">-3.5 мс</div>
+            <h3>Снижение Input Lag и сетевого джиттера</h3>
+            <p>Отключение алгоритма Нейгла, настройка системных таймеров и очистка DNS-буфера обеспечивают мгновенную регистрацию попаданий в шутерах.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -178,31 +221,54 @@
             <div class="f-grp">
               <label>1. Выберите игру</label>
               <div class="fps-pills" id="fpsGamePills">
-                <button type="button" class="btn-pill active" data-game="cs2" data-boost="0.18" onclick="selectFpsGame(this)">CS2</button>
-                <button type="button" class="btn-pill" data-game="valorant" data-boost="0.15" onclick="selectFpsGame(this)">Valorant</button>
-                <button type="button" class="btn-pill" data-game="rust" data-boost="0.24" onclick="selectFpsGame(this)">Rust</button>
-                <button type="button" class="btn-pill" data-game="gta5" data-boost="0.19" onclick="selectFpsGame(this)">GTA 5</button>
+                <div class="calc-active-pill" id="fpsGameSlider"></div>
+                <button type="button" class="calc-tab active" data-game="cs2" data-boost="0.18" onclick="selectFpsGame(this)">
+                  <img src="icons/cs2.png" alt="CS2" class="pill-game-img">
+                  <span>CS2</span>
+                </button>
+                <button type="button" class="calc-tab" data-game="valorant" data-boost="0.15" onclick="selectFpsGame(this)">
+                  <img src="icons/valorant.png" alt="Valorant" class="pill-game-img">
+                  <span>Valorant</span>
+                </button>
+                <button type="button" class="calc-tab" data-game="rust" data-boost="0.24" onclick="selectFpsGame(this)">
+                  <img src="icons/rust.png" alt="Rust" class="pill-game-img">
+                  <span>Rust</span>
+                </button>
+                <button type="button" class="calc-tab" data-game="gta5" data-boost="0.19" onclick="selectFpsGame(this)">
+                  <img src="icons/gta5.png" alt="GTA 5" class="pill-game-img">
+                  <span>GTA 5</span>
+                </button>
               </div>
             </div>
 
             <div class="f-grp">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-  <label style="margin:0;">2. Уровень вашего ПК / ноутбука</label>
-  <button type="button" class="detect-hw-btn" onclick="detectUserHardware()">🔍 Определить мой ПК</button>
-</div>
-<div id="detectedHwInfo" style="font-size:0.78rem;color:#38bdf8;margin-top:4px;display:none;"></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+                <label style="margin:0;">2. Конфигурация вашего ПК</label>
+                <button type="button" class="scan-hw-btn" onclick="detectUserHardware()">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="15" height="15"><path d="M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3"/><circle cx="12" cy="12" r="3"/></svg>
+                  <span>Авто-сканер ПК</span>
+                </button>
+              </div>
 
-              <div class="fps-pills" id="fpsPcPills">
-                <button type="button" class="btn-pill" data-mult="1.22" onclick="selectFpsPc(this)">Слабый ноутбук</button>
-                <button type="button" class="btn-pill active" data-mult="1.0" onclick="selectFpsPc(this)">Средний игровой</button>
-                <button type="button" class="btn-pill" data-mult="0.75" onclick="selectFpsPc(this)">Мощный ПК</button>
+              <!-- Красивая карточка телеметрии после сканирования ПК -->
+              <div class="hw-scan-card" id="hwScanResultCard" style="display:none;">
+                <div class="hw-chip"><span>CPU</span><strong id="hwCpuVal">24 потока</strong></div>
+                <div class="hw-chip"><span>GPU</span><strong id="hwGpuVal">Radeon RX 580</strong></div>
+                <div class="hw-chip hw-tier"><span>Профиль</span><strong id="hwTierVal">Средний ПК</strong></div>
+              </div>
+
+              <div class="calc-pill-bar" id="fpsPcPills">
+                <div class="calc-active-pill" id="fpsPcSlider"></div>
+                <button type="button" class="calc-tab" data-mult="1.22" onclick="selectFpsPc(this)"><span>Слабый ноутбук</span></button>
+                <button type="button" class="calc-tab active" data-mult="1.0" onclick="selectFpsPc(this)"><span>Средний игровой</span></button>
+                <button type="button" class="calc-tab" data-mult="0.75" onclick="selectFpsPc(this)"><span>Мощный ПК</span></button>
               </div>
             </div>
 
             <div class="f-grp" style="margin-bottom:0;">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
                 <label style="margin:0;">3. Текущий средний FPS в игре:</label>
-                <span id="currentFpsVal" class="stat-num" style="font-size:1.35rem;">120 FPS</span>
+                <span id="currentFpsVal" class="stat-num" style="font-size:1.4rem;">120 FPS</span>
               </div>
               <input type="range" id="fpsSlider" min="30" max="360" step="5" value="120" class="fps-range" oninput="calcFpsBoost()">
               <div style="display:flex;justify-content:space-between;font-size:0.76rem;color:#94a3b8;margin-top:4px;">
@@ -245,8 +311,8 @@
             </div>
 
             <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;">
-              <button type="button" class="btn-holo" style="flex:1;" onclick="buySelectedGameProfile()">Получить профиль (349 ₽) →</button>
-              <a href="#catalog" class="btn-sec" style="padding:14px 18px;">Скачать Lite (0 ₽)</a>
+                            <button type="button" class="btn-holo" style="flex:1;" onclick="buySelectedGameProfile()">Получить профиль (299 ₽) →</button>
+              <button type="button" class="btn-sec" style="padding:14px 18px;" onclick="downloadKryonixLite()">Скачать Lite (0 ₽)</button>
             </div>
           </div>
         </div>
@@ -276,43 +342,87 @@
           </article>
 
           <!-- 2. KRYONIX Pro (Основной тариф) -->
-          <article class="card item" data-cat="tier">
+          <article class="card item card-hit" data-cat="tier">
             <div class="hit-ribbon">🔥 ХИТ ПРОДАЖ</div>
             <div class="brand-logo logo-st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
-            <h3>KRYONIX Pro (Все игры)</h3>card-hit (<article class="card item card-hit" data-cat="tier">)
+            <h3>KRYONIX Pro (Все игры)</h3>
             <p>Полный ключ активации: все 4 игровых профиля (CS2, Valorant, Rust, GTA 5), твики сети и откат в 1 клик.</p>
-            <div class="card-foot"><span class="price">349 ₽</span><button type="button" class="btn-card" onclick="openOrder('KRYONIX Pro (Полный доступ)', 349, false)">Купить ключ →</button></div>
+            <div class="card-foot"><span class="price">499 ₽</span><button type="button" class="btn-card" onclick="openOrder('KRYONIX Pro (Все игры)', 499, false)">Купить ключ →</button></div>
           </article>
 
-          <!-- 3. KRYONIX Ultra (VIP-настройка) -->
+          <!-- 3. KRYONIX Ultra (Автопилот) -->
           <article class="card item" data-cat="tier">
             <div class="brand-logo logo-mj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5 2 7L12 16l-6.5 4.5 2-7L2 9h7l3-7z"/></svg></div>
-            <h3>KRYONIX Ultra (VIP + Инженер)</h3>
-            <p>Ключ Pro навсегда + персональная настройка Windows, BIOS и конфигов под ваш ПК через RustDesk / AnyDesk.</p>
-            <div class="card-foot"><span class="price">1 490 ₽</span><button type="button" class="btn-card" onclick="openOrder('KRYONIX Ultra (VIP-настройка)', 1490, false)">Оформить →</button></div>
+            <h3>KRYONIX Ultra (Автопилот)</h3>
+            <p>Все профили Pro + фоновый Игровой Автопилот, авто-подбор конфига под ваше железо и умный DNS.</p>
+            <div class="card-foot"><span class="price">899 ₽</span><button type="button" class="btn-card" onclick="openOrder('KRYONIX Ultra (Автопилот + ИИ-конфиг)', 899, false)">Оформить →</button></div>
           </article>
 
-          <!-- 4. Профиль Rust -->
-          <article class="card item" data-cat="games">
-            <div class="brand-logo logo-yt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+          <!-- 4. Профиль CS2 (Pro) -->
+          <article class="card item game-card gc-cs2 tilt-card" data-cat="games">
+            <div class="gc-banner">
+              <div class="gc-logo-box logo-cs2-official">
+                <img src="icons/cs2.png" alt="CS2" class="card-game-img">
+              </div>
+              <div class="gc-badges">
+                <span class="gc-engine">SOURCE 2</span>
+                <span class="gc-fps">+18% FPS</span>
+              </div>
+            </div>
+            <h3>Профиль CS2 (Pro)</h3>
+            <p>Снижение Input Lag, фиксация фреймтайма в дымах и оптимизация сетевых пакетов без потери кадров.</p>
+            <div class="gc-tags"><span>Input Lag ↓</span><span>Sub-tick Net</span><span>VAC Safe</span></div>
+            <div class="card-foot"><span class="price">299 ₽</span><button type="button" class="btn-card" onclick="openOrder('Профиль CS2 (Pro)', 299, false)">Купить →</button></div>
+          </article>
+
+          <!-- 5. Профиль Valorant (Pro) -->
+          <article class="card item game-card gc-val tilt-card" data-cat="games">
+            <div class="gc-banner">
+              <div class="gc-logo-box logo-val-official">
+                <img src="icons/valorant.png" alt="Valorant" class="card-game-img">
+              </div>
+              <div class="gc-badges">
+                <span class="gc-engine">UE5 • RIOT</span>
+                <span class="gc-fps">-3.2 MS LAG</span>
+              </div>
+            </div>
+            <h3>Профиль Valorant (Pro)</h3>
+            <p>Минимизация задержки ввода, приоритет потоков CPU и стабильный отклик на серверах Riot Vanguard.</p>
+            <div class="gc-tags"><span>Raw Input</span><span>Low Ping</span><span>Vanguard Safe</span></div>
+            <div class="card-foot"><span class="price">299 ₽</span><button type="button" class="btn-card" onclick="openOrder('Профиль Valorant (Pro)', 299, false)">Купить →</button></div>
+          </article>
+
+          <!-- 6. Профиль Rust (Pro) -->
+          <article class="card item game-card gc-rust tilt-card" data-cat="games">
+            <div class="gc-banner">
+              <div class="gc-logo-box logo-rust-official">
+                <img src="icons/rust.png" alt="Rust" class="card-game-img">
+              </div>
+              <div class="gc-badges">
+                <span class="gc-engine">UNITY • EAC</span>
+                <span class="gc-fps">+24% 1% LOW</span>
+              </div>
+            </div>
             <h3>Профиль Rust (Pro)</h3>
-            <p>Оптимизация выделения ОЗУ, снижение статтеров при подгрузке баз и настройка буфера подгрузки текстур.</p>
+            <p>Оптимизация выделения ОЗУ, устранение статтеров при подгрузке больших баз и ускорение кэша текстур.</p>
+            <div class="gc-tags"><span>RAM Boost</span><span>Анти-фриз</span><span>EAC Safe</span></div>
             <div class="card-foot"><span class="price">299 ₽</span><button type="button" class="btn-card" onclick="openOrder('Профиль Rust (Pro)', 299, false)">Купить →</button></div>
           </article>
 
-          <!-- 5. Профиль CS2 / Valorant -->
-          <article class="card item" data-cat="games">
-            <div class="brand-logo logo-tg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></div>
-            <h3>Профиль CS2 + Valorant</h3>
-            <p>Снижение Input Lag, настройка таймеров Windows, отключение парковки ядер CPU и оптимизация сетевого пинга.</p>
-            <div class="card-foot"><span class="price">299 ₽</span><button type="button" class="btn-card" onclick="openOrder('Профиль CS2 + Valorant', 299, false)">Купить →</button></div>
-          </article>
-
-          <!-- 6. Профиль GTA 5 -->
-          <article class="card item" data-cat="games">
-            <div class="brand-logo logo-sp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg></div>
+          <!-- 7. Профиль GTA 5 / RP -->
+          <article class="card item game-card gc-gta tilt-card" data-cat="games">
+            <div class="gc-banner">
+              <div class="gc-logo-box logo-gta-official">
+                <img src="icons/gta5.png" alt="GTA 5" class="card-game-img">
+              </div>
+              <div class="gc-badges">
+                <span class="gc-engine">RAGE • RP</span>
+                <span class="gc-fps">+19% FPS</span>
+              </div>
+            </div>
             <h3>Профиль GTA 5 / RP</h3>
-            <p>Балансировка многопоточности процессора, очистка кэша шейдеров и устранение просадок на RP-серверах.</p>
+            <p>Балансировка многопоточности процессора, очистка кэша шейдеров и плавный FPS в густонаселённых зонах.</p>
+            <div class="gc-tags"><span>CPU Threads</span><span>Shader Cache</span><span>Majestic / 5RP</span></div>
             <div class="card-foot"><span class="price">299 ₽</span><button type="button" class="btn-card" onclick="openOrder('Профиль GTA 5 / RP', 299, false)">Купить →</button></div>
           </article>
         </div>
@@ -322,7 +432,7 @@
     <section class="sec" id="bundle-calc">
       <div class="container">
         <div class="sec-head">
-          <div class="badge">🧮 Конструктор выгоды • Скидка до 15%</div>
+          <div class="badge">Конструктор выгоды • Скидка до 15%</div>
           <h2>Собери свой набор профилей KRYONIX</h2>
           <p>Отметь 2 или более игровых модуля — система автоматически применит скидку на единый ключ активации</p>
         </div>
@@ -330,26 +440,27 @@
         <div class="bundle-box">
           <div class="bundle-list" id="bundleItems">
             <label class="bundle-item active-b">
-              <input type="checkbox" value="299" data-name="Профиль CS2 + Valorant" checked onchange="updateBundle()">
-              <span class="b-info">🎯 Профиль CS2 + Valorant (Input Lag и пинг)</span>
+              <input type="checkbox" value="299" data-name="Профиль CS2" checked onchange="updateBundle()">
+              <span class="b-info"><span class="b-svg c-cs2"><img src="icons/cs2.png" alt="CS2" class="bundle-game-img"></span> Профиль CS2 (Source 2 и Input Lag)</span>
               <span class="b-price">299 ₽</span>
             </label>
             <label class="bundle-item active-b">
-              <input type="checkbox" value="299" data-name="Профиль Rust" checked onchange="updateBundle()">
-              <span class="b-info">⚙️ Профиль Rust (ОЗУ и анти-фриз)</span>
+              <input type="checkbox" value="299" data-name="Профиль Valorant" checked onchange="updateBundle()">
+              <span class="b-info"><span class="b-svg c-val"><img src="icons/valorant.png" alt="Valorant" class="bundle-game-img"></span> Профиль Valorant (Отклик и пинг Riot)</span>
+              <span class="b-price">299 ₽</span>
+            </label>
+            <label class="bundle-item">
+              <input type="checkbox" value="299" data-name="Профиль Rust" onchange="updateBundle()">
+              <span class="b-info"><span class="b-svg c-rust"><img src="icons/rust.png" alt="Rust" class="bundle-game-img"></span> Профиль Rust (ОЗУ и анти-фриз)</span>
               <span class="b-price">299 ₽</span>
             </label>
             <label class="bundle-item">
               <input type="checkbox" value="299" data-name="Профиль GTA 5 / RP" onchange="updateBundle()">
-              <span class="b-info">🎮 Профиль GTA 5 / RP (Потоки CPU)</span>
+              <span class="b-info"><span class="b-svg c-gta"><img src="icons/gta5.png" alt="GTA 5" class="bundle-game-img"></span> Профиль GTA 5 / RP (Потоки CPU)</span>
               <span class="b-price">299 ₽</span>
             </label>
-            <label class="bundle-item">
-              <input type="checkbox" value="199" data-name="Сетевой бустер (Network Tweaks)" onchange="updateBundle()">
-              <span class="b-info">🌐 Модуль снижения задержки сети (TCP/IP)</span>
-              <span class="b-price">199 ₽</span>
-            </label>
           </div>
+
 
           <div class="bundle-summary">
             <div class="b-badge" id="bundleDiscountBadge">Скидка за комплект (2 шт.): 10%</div>
@@ -361,60 +472,70 @@
         </div>
       </div>
     </section>
-        <section class="sec" id="compare">
+    <section class="sec" id="compare">
       <div class="container">
         <div class="sec-head">
-          <div class="badge">⚖️ Честное сравнение возможностей</div>
-          <h2>Выбери свой уровень буста KRYONIX</h2>
-          <p>Начни с бесплатной версии Lite или разблокируй все игровые профили за 30 секунд</p>
+          <div class="badge">⚖️ Архитектура тарифов KRYONIX</div>
+          <h2>Сравнение возможностей Lite, Pro и Ultra</h2>
+          <p>Прозрачная таблица функций: начните с бесплатной утилиты или разблокируйте все игровые модули</p>
         </div>
 
-        <div class="compare-wrap">
-          <table class="compare-table">
+        <div class="matrix-card">
+          <table class="matrix-table">
             <thead>
               <tr>
-                <th>Функция оптимизации</th>
-                <th>Lite <span class="t-sub">0 ₽</span></th>
-                <th class="t-pro">Pro <span class="t-sub">349 ₽</span></th>
-                <th>Ultra <span class="t-sub">1 490 ₽</span></th>
+                <th class="m-feat-col">Модуль и функционал</th>
+                <th>
+                  <div class="m-tier-name">Lite</div>
+                  <div class="m-tier-price">0 ₽</div>
+                </th>
+                <th class="m-pro-col">
+                  <div class="m-popular-pill">ВЫБОР ИГРОКОВ</div>
+                  <div class="m-tier-name" style="color:#00f5d4;">Pro</div>
+                  <div class="m-tier-price">499 ₽</div>
+                </th>
+                <th>
+                  <div class="m-tier-name" style="color:#a78bfa;">Ultra</div>
+                  <div class="m-tier-price">899 ₽</div>
+                </th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>Очистка кэша Windows и шейдеров DirectX</td>
-                <td>✓</td>
-                <td class="t-pro">✓</td>
-                <td>✓</td>
+                <td><span class="chk-ok">✓</span></td>
+                <td class="m-pro-col"><span class="chk-pro">✓</span></td>
+                <td><span class="chk-ok">✓</span></td>
               </tr>
               <tr>
-                <td>Мониторинг CPU / RAM и точка восстановления</td>
-                <td>✓</td>
-                <td class="t-pro">✓</td>
-                <td>✓</td>
-              </tr>
-              <tr>
-                <td>Профили под CS2, Valorant, Rust и GTA 5</td>
-                <td class="t-no">—</td>
-                <td class="t-pro">✓ Все 4 игры</td>
-                <td>✓ Все 4 игры</td>
-              </tr>
-              <tr>
-                <td>Оптимизация сети (снижение пинга и Input Lag)</td>
-                <td class="t-no">—</td>
-                <td class="t-pro">✓</td>
-                <td>✓</td>
+                <td>Телеметрия CPU / RAM и точка восстановления</td>
+                <td><span class="chk-ok">✓</span></td>
+                <td class="m-pro-col"><span class="chk-pro">✓</span></td>
+                <td><span class="chk-ok">✓</span></td>
               </tr>
               <tr>
                 <td>Полный откат настроек в 1 клик (Restore)</td>
-                <td>✓</td>
-                <td class="t-pro">✓</td>
-                <td>✓</td>
+                <td><span class="chk-ok">✓</span></td>
+                <td class="m-pro-col"><span class="chk-pro">✓</span></td>
+                <td><span class="chk-ok">✓</span></td>
               </tr>
               <tr>
-                <td>Личная настройка ПК и BIOS через AnyDesk / RustDesk</td>
-                <td class="t-no">—</td>
-                <td class="t-pro">—</td>
-                <td>✓ Инженер 1-на-1</td>
+                <td>Профили под CS2, Valorant, Rust и GTA 5</td>
+                <td><span class="chk-no">—</span></td>
+                <td class="m-pro-col"><span class="pill-tag">Все 4 игры</span></td>
+                <td><span class="pill-tag ultra-tag">Все 4 игры</span></td>
+              </tr>
+              <tr>
+                <td>Оптимизация сети (снижение пинга и Input Lag)</td>
+                <td><span class="chk-no">—</span></td>
+                <td class="m-pro-col"><span class="chk-pro">✓</span></td>
+                <td><span class="chk-ok">✓</span></td>
+              </tr>
+              <tr>
+                <td>Игровой Автопилот + авто-конфиг под ваше железо</td>
+                <td><span class="chk-no">—</span></td>
+                <td class="m-pro-col"><span class="chk-no">—</span></td>
+                <td><span class="pill-tag ultra-tag">Полная автоматизация</span></td>
               </tr>
             </tbody>
           </table>
@@ -425,19 +546,19 @@
     <section class="sec" id="live-history">
       <div class="container">
         <div class="sec-head">
-          <div class="badge">📊 Прозрачная статистика в реальном времени</div>
+          <div class="badge">📊 Журнал реальных активаций</div>
           <h2>Последние активации KRYONIX</h2>
-          <p>Каждый оформленный ключ автоматически фиксируется в ленте транзакций</p>
+          <p>История оформленных ключей с фиксацией точной даты и времени транзакции</p>
         </div>
 
         <div class="history-stats">
           <div class="card stat">
-            <div class="stat-num" id="ordersTodayCount">14</div>
+            <div class="stat-num" id="ordersTodayCount">0</div>
             <div>Активаций за сегодня</div>
           </div>
           <div class="card stat">
-            <div class="stat-num" id="ordersTotalCount">1 284</div>
-            <div>Оптимизированных ПК</div>
+            <div class="stat-num" id="ordersTotalCount">0</div>
+            <div>Всего выдано ключей</div>
           </div>
         </div>
 
@@ -496,9 +617,9 @@
           <h2>Первым клиентам — скидка 10%</h2>
           <p>Промокод <strong>START10</strong> применится автоматически при нажатии на кнопку ниже</p>
           <div class="btn-group">
-            <button type="button" class="btn-holo" onclick="openOrder('ChatGPT Plus (1 мес.)', 2290, false, 'START10', true)">Оплатить со скидкой 10% →</button>
+            <button type="button" class="btn-holo" onclick="openOrder('KRYONIX Pro (Все игры)', 499, false, 'START10', true)">Оплатить со скидкой 10% →</button>
             <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="btn-sec">Написать в лс →</a>
-            <a href="https://t.me/spaceeepass" target="_blank" rel="noopener noreferrer" class="btn-holo">Перейти в Телеграмм канал →</a>
+            <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="btn-holo">Перейти в Telegram-канал →</a>
           </div>
         </div>
       </div>
@@ -508,29 +629,30 @@
   <footer class="foot" id="contacts">
     <div class="container">
       <div class="logo" style="margin-bottom: 10px;">🪐 <span>KRYONIX</span></div>
-      <p style="margin-bottom:10px;">Сервис цифровых подписок и пополнения онлайн-платформ</p>
-      <p style="margin-bottom:14px;">Связь и поддержка: <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="tg-link">t.me/kl0ndy</a> • <a href="faq.html" class="tg-link"></a></p>
+      <p style="margin-bottom:10px;">Программная оптимизация Windows, снижение Input Lag и буст FPS</p>
+      <p style="margin-bottom:14px;">Связь и поддержка: <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="tg-link">t.me/kl0ndy</a> • <a href="faq.html" class="tg-link">FAQ и безопасность</a></p>
       <p style="opacity:0.6;">© 2026 KRYONIX. Все права защищены.</p>
     </div>
   </footer>
 
   <!-- Модальное окно оформления и оплаты СБП -->
-  <div class="modal" id="orderModal">
+    <div class="modal" id="orderModal">
     <div class="modal-box">
       <button type="button" class="close" onclick="closeOrder()" aria-label="Закрыть">×</button>
 
-      <!-- Шаг 1: Выбор, юзернейм ТГ, промокод и расчет скидки -->
+      <!-- ШАГ 1: ВВОД ДАННЫХ -->
       <div id="orderStep1">
         <div id="modalLogos" class="modal-logos"></div>
-        <h3 id="modalTitle" style="margin-bottom:10px;">Оформление подписки</h3>
+        <h3 id="modalTitle" style="margin-bottom:10px;">Активация KRYONIX</h3>
         <div id="modalTags" class="modal-tags"></div>
-        <div class="f-grp" id="serviceSelectGroup" style="display:none;">
-            <label>Выберите сервис для оплаты</label>
+
+        <form id="orderForm" onsubmit="goToPayment(event)">
+          <div class="f-grp" id="serviceSelectGroup" style="display:none;">
+            <label>Выберите тариф или игровой профиль</label>
             <div class="custom-select-wrap" id="customServiceDropdown">
               <button type="button" class="custom-select-btn" onclick="toggleCustomSelect()">
                 <span class="cs-left" id="csSelectedDisplay">
-                  <span class="mini-logo logo-gpt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.06 6.06 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07z"/></svg></span>
-                  <span>ChatGPT Plus (1 мес.) — 2 290 ₽</span>
+                  <span>KRYONIX Pro (Все игры) — 499 ₽</span>
                 </span>
                 <span class="cs-arrow">▾</span>
               </button>
@@ -538,75 +660,64 @@
             </div>
           </div>
 
-        <div class="price-box">
-          <div style="font-size:0.88rem;color:#94a3b8;">Итого к оплате по СБП:</div>
-          <div id="finalPriceDisplay" style="font-size:1.75rem;font-weight:800;color:#80ffdb;">2 290 ₽</div>
-          <div id="promoMessage" class="promo-status"></div>
-        </div>
+          <div class="price-box">
+            <div style="font-size:0.84rem;color:#cbd5e1;">Итого к оплате по СБП:</div>
+            <div id="finalPriceDisplay" style="font-size:1.85rem;font-weight:800;color:#00f5d4;margin:4px 0;">499 ₽</div>
+            <div id="promoMessage" class="promo-status"></div>
+          </div>
 
-        <form id="orderForm" onsubmit="goToPayment(event)">
           <div class="f-grp" id="steamAmountGroup" style="display:none;">
-            <label for="steamInput">Сумма зачисления на Steam (от 100 ₽)</label>
-            <div class="steam-input-wrap">
-              <button type="button" class="steam-step-btn" data-delta="-1">−</button>
-              <input type="number" id="steamInput" min="100" max="50000" value="500" style="text-align:center;font-weight:700;" oninput="recalculatePrice()">
-              <button type="button" class="steam-step-btn" data-delta="1">+</button>
-            </div>
-            <div class="steam-chips">
-              <button type="button" class="steam-chip" onclick="setSteamSum(500)">500 ₽</button>
-              <button type="button" class="steam-chip" onclick="setSteamSum(1000)">1 000 ₽</button>
-              <button type="button" class="steam-chip" onclick="setSteamSum(2500)">2 500 ₽</button>
-              <button type="button" class="steam-chip" onclick="setSteamSum(5000)">5 000 ₽</button>
-            </div>
+            <input type="number" id="steamInput" value="500">
           </div>
-          </div>
+
           <div class="f-grp">
-            <label for="tgInput">Ваш юзернейм в Telegram (куда прислать доступ)</label>
+            <label for="tgInput">Ваш юзернейм в Telegram (дубликат ключа)</label>
             <input type="text" id="tgInput" placeholder="@username" required>
           </div>
+
           <div class="f-grp">
             <label for="promoInput">Промокод (введите START10 для скидки 10%)</label>
             <input type="text" id="promoInput" placeholder="START10" oninput="recalculatePrice()">
           </div>
+
           <button type="submit" class="btn-holo" style="width:100%;margin-top:6px;">Перейти к оплате СБП →</button>
         </form>
       </div>
 
+      <!-- ШАГ 2: ОПЛАТА ПО QR-КОДУ СБП -->
       <div id="orderStep2" style="display:none;">
-        <div class="badge" style="margin-bottom:10px;">Счет сформирован • Оплата через СБП</div>
-        <h3 id="payAmountTitle" style="font-size:1.8rem;color:#80ffdb;margin-bottom:6px;">2 290 ₽</h3>
-
+        <div class="pay-header-pill">● Счет сформирован • СБП Эквайринг</div>
+        <h3 id="payAmountTitle" style="font-size:2rem;margin:10px 0 4px;color:#fff;">299 ₽</h3>
         <div class="qr-card">
-          <svg width="140" height="140" viewBox="0 0 100 100" fill="#0f172a">
-            <rect x="10" y="10" width="25" height="25" rx="4"/>
-            <rect x="15" y="15" width="15" height="15" fill="#fff"/>
-            <rect x="18" y="18" width="9" height="9"/>
-            <rect x="65" y="10" width="25" height="25" rx="4"/>
-            <rect x="70" y="15" width="15" height="15" fill="#fff"/>
-            <rect x="73" y="18" width="9" height="9"/>
-            <rect x="10" y="65" width="25" height="25" rx="4"/>
-            <rect x="15" y="70" width="15" height="15" fill="#fff"/>
-            <rect x="18" y="73" width="9" height="9"/>
-            <rect x="42" y="12" width="16" height="8"/>
-            <rect x="42" y="26" width="8" height="18"/>
-            <rect x="54" y="34" width="10" height="10"/>
-            <rect x="12" y="44" width="22" height="12"/>
-            <rect x="42" y="50" width="18" height="18" rx="3"/>
-            <rect x="66" y="46" width="24" height="10"/>
-            <rect x="44" y="74" width="14" height="16"/>
-            <rect x="66" y="64" width="24" height="26" rx="4"/>
+          <svg width="144" height="144" viewBox="0 0 100 100" fill="#0f172a">
+            <rect x="5" y="5" width="25" height="25" fill="none" stroke="#0f172a" stroke-width="5"/><rect x="12" y="12" width="11" height="11"/>
+            <rect x="70" y="5" width="25" height="25" fill="none" stroke="#0f172a" stroke-width="5"/><rect x="77" y="12" width="11" height="11"/>
+            <rect x="5" y="70" width="25" height="25" fill="none" stroke="#0f172a" stroke-width="5"/><rect x="12" y="77" width="11" height="11"/>
+            <rect x="40" y="10" width="8" height="8"/><rect x="52" y="18" width="8" height="8"/><rect x="42" y="42" width="16" height="16" fill="#2563eb"/>
+            <rect x="10" y="44" width="10" height="10"/><rect x="74" y="45" width="12" height="8"/><rect x="45" y="75" width="10" height="12"/><rect x="70" y="72" width="18" height="18"/>
           </svg>
         </div>
-                <div class="sbp-info">
+        <div class="sbp-info">
           <div><strong>Продукт:</strong> <span id="payServiceName">KRYONIX Pro</span></div>
-          <div><strong>Получатель (Telegram):</strong> <span id="payUserTg">@user</span></div>
-          <div><strong>Шлюз оплаты:</strong> СБП Эквайринг (автовыдача ключа)</div>
+          <div><strong>Получатель:</strong> <span id="payUserTg">@user</span></div>
+          <div><strong>Выдача:</strong> Моментальный лицензионный ключ</div>
         </div>
-        <button type="button" class="btn-holo" style="width:100%;" onclick="confirmPayment()">Я оплатил ✓</button>
-        <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="btn-sec" style="display:block;width:100%;margin-top:10px;padding:12px;">Отправить чек в t.me/kl0ndy</a>
+        <button type="button" class="btn-holo" style="width:100%;margin-bottom:10px;" onclick="confirmPayment()">Я оплатил — получить ключ ✓</button>
+        <button type="button" class="btn-sec" style="width:100%;padding:12px;" onclick="document.getElementById('orderStep2').style.display='none'; document.getElementById('orderStep1').style.display='block';">← Назад к параметрам</button>
+      </div>
+
+      <!-- ШАГ 3: КРАСИВАЯ ВЫДАЧА КЛЮЧА ВНУТРИ ОКНА -->
+      <div id="orderStep3" style="display:none;">
+        <div class="pay-header-pill">✓ Оплата подтверждена</div>
+        <h3 style="margin:12px 0 6px;font-size:1.35rem;">Ваш лицензионный ключ</h3>
+        <p style="font-size:0.88rem;color:#94a3b8;">Скопируйте ключ и вставьте его в программу KRYONIX Optimizer</p>
+        <div class="key-result-box" id="issuedKeyDisplay">KRYONIX-PRO-XXXX-XXXX</div>
+        <button type="button" class="btn-holo" style="width:100%;margin-bottom:10px;" onclick="copyIssuedKey()">Скопировать ключ 📋</button>
+        <button type="button" class="btn-sec" style="width:100%;padding:12px;" onclick="closeOrder()">Закрыть окно</button>
       </div>
     </div>
   </div>
+
     <!-- Модальное окно выбора направления перехода в Telegram -->
   <div class="modal" id="tgConfirmModal">
     <div class="modal-box" style="max-width: 420px;">
@@ -629,11 +740,7 @@
         <button type="button" class="btn-sec" style="width: 100%; padding: 14px;" onclick="document.getElementById('tgConfirmModal').classList.remove('active'); window.open('https://t.me' + '/spaceeepass', '_blank');">
         Перейти в Telegram-канал
         </button>
-        <!-- Кнопка 2: В канал / бот / группу -->
-        <button type="button" class="btn-holo" style="width: 100%; padding: 14px;" onclick="document.getElementById('tgConfirmModal').classList.remove('active'); window.open('https://t.me' + '', '_blank');">
-        Перейти в Telegram-канал
-        </button>
-
+        
         <!-- Кнопка 3: Закрыть окно -->
         <button type="button" style="background: none; border: none; color: #94a3b8; font-size: 0.88rem; margin-top: 6px; cursor: pointer;" onclick="document.getElementById('tgConfirmModal').classList.remove('active')">
           Остаться на сайте
