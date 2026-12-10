@@ -4,10 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>KRYONIX Optimizer — Оптимизация Windows и буст FPS</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="stylesheet" href="https://googleapis.com">
-  <link rel="stylesheet" href="style.css?v=65">
+  <link rel="stylesheet" href="style.css?v=61">
   <link href="https://fonts.googleapis.com/css2?family=Aldrich&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&family=Tektur:wght@400;700;800&display=swap" rel="stylesheet">
     <style>
     /* Усиленное звездное небо с мерцанием */
     .stars {
@@ -34,18 +33,6 @@
     @media (max-width: 768px) {
       .container { padding: 0 16px !important; }
       .planet-left, .planet-right { display: none !important; }
-
-      .topbar { padding: 10px 0 !important; }
-      .nav-inner { flex-wrap: nowrap !important; justify-content: space-between !important; }
-      .logo { font-size: 1.15rem !important; }
-      .nav-links { gap: 0 !important; }
-      .nav-links li:not(:last-child) { display: none !important; }
-      .nav-links .btn-holo {
-        padding: 9px 15px !important;
-        font-size: 0.78rem !important;
-        border-radius: 12px !important;
-        width: auto !important;
-      }
 
       .hero { padding: 4px 0 40px !important; }
       .saturn-wrap {
@@ -223,19 +210,19 @@
               <div class="fps-pills" id="fpsGamePills">
                 <div class="calc-active-pill" id="fpsGameSlider"></div>
                 <button type="button" class="calc-tab active" data-game="cs2" data-boost="0.18" onclick="selectFpsGame(this)">
-                  <img src="cs2.png" alt="CS2" class="pill-game-img">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" class="pill-game-img"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/><circle cx="12" cy="12" r="1.5" fill="#f59e0b"/></svg>
                   <span>CS2</span>
                 </button>
                 <button type="button" class="calc-tab" data-game="valorant" data-boost="0.15" onclick="selectFpsGame(this)">
-                  <img src="valorant.png" alt="Valorant" class="pill-game-img">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#ff4655" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" class="pill-game-img"><path d="M12 3l4 12L4 15z"/><circle cx="12" cy="10" r="1.5" fill="#ff4655"/></svg>
                   <span>Valorant</span>
                 </button>
                 <button type="button" class="calc-tab" data-game="rust" data-boost="0.24" onclick="selectFpsGame(this)">
-                  <img src="rust.png" alt="Rust" class="pill-game-img">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" class="pill-game-img"><path d="M12 3v10"/><path d="M8 7l4 6 4-6"/><path d="M12 13l-4 4 4 4"/></svg>
                   <span>Rust</span>
                 </button>
                 <button type="button" class="calc-tab" data-game="gta5" data-boost="0.19" onclick="selectFpsGame(this)">
-                  <img src="gta5.png" alt="GTA 5" class="pill-game-img">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" class="pill-game-img"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/><circle cx="12" cy="12" r="1.5" fill="#10b981"/></svg>
                   <span>GTA 5</span>
                 </button>
               </div>
@@ -257,11 +244,96 @@
                 <div class="hw-chip hw-tier"><span>Профиль</span><strong id="hwTierVal">Средний ПК</strong></div>
               </div>
 
-              <div class="calc-pill-bar" id="fpsPcPills">
-                <div class="calc-active-pill" id="fpsPcSlider"></div>
-                <button type="button" class="calc-tab" data-mult="1.22" onclick="selectFpsPc(this)"><span>Слабый ноутбук</span></button>
-                <button type="button" class="calc-tab active" data-mult="1.0" onclick="selectFpsPc(this)"><span>Средний игровой</span></button>
-                <button type="button" class="calc-tab" data-mult="0.75" onclick="selectFpsPc(this)"><span>Мощный ПК</span></button>
+              <div class="hw-selects-grid">
+                <div class="hw-select-wrap">
+                  <label for="calcCpuSelect" class="hw-select-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></svg>
+                    <span>Процессор (CPU)</span>
+                  </label>
+                  <select id="calcCpuSelect" class="hw-select" onchange="onHardwareChange()">
+                    <option value="r5-3600">AMD Ryzen 5 3600</option>
+                    <option value="i3-12100f">Intel Core i3-12100F</option>
+                    <option value="i5-12400f">Intel Core i5-12400F</option>
+                    <option value="r5-5600" selected>AMD Ryzen 5 5600</option>
+                    <option value="i5-13400f">Intel Core i5-13400F</option>
+                    <option value="r5-7500f">AMD Ryzen 5 7500F</option>
+                  </select>
+                </div>
+
+                <div class="hw-select-wrap">
+                  <label for="calcGpuSelect" class="hw-select-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9v6M10 9v6M14 9v6M18 9v6"/></svg>
+                    <span>Видеокарта (GPU)</span>
+                  </label>
+                  <select id="calcGpuSelect" class="hw-select" onchange="onHardwareChange()">
+                    <option value="gtx-1650">NVIDIA GeForce GTX 1650</option>
+                    <option value="rx-580">AMD Radeon RX 580</option>
+                    <option value="gtx-1660s">NVIDIA GeForce GTX 1660 Super</option>
+                    <option value="rx-6600">AMD Radeon RX 6600</option>
+                    <option value="rtx-3060" selected>NVIDIA GeForce RTX 3060</option>
+                    <option value="rtx-4060">NVIDIA GeForce RTX 4060</option>
+                    <option value="rtx-4070">NVIDIA GeForce RTX 4070</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Плашка проверки узкого горлышка (Bottleneck) -->
+              <div class="bottleneck-panel bn-balanced" id="bottleneckPanel">
+                <div class="bn-header">
+                  <div class="bn-left">
+                    <span class="bn-dot" id="bnDot"></span>
+                    <strong id="bnTitle">Сбалансированная сборка</strong>
+                  </div>
+                  <span class="bn-badge" id="bnBadge">0% Bottleneck</span>
+                </div>
+                <div class="bn-bar-track">
+                  <div class="bn-bar-fill" id="bnBarFill" style="width: 100%;"></div>
+                </div>
+                <div class="bn-desc" id="bnDesc">Процессор и видеокарта отлично сбалансированы. Потери кадров из-за упора в железо отсутствуют.</div>
+              </div>
+
+              <!-- Блок рекомендуемых настроек графики -->
+              <div class="recommended-settings" id="recommendedSettings">
+                <div class="rs-head">
+                  <span class="rs-icon">🎨</span>
+                  <strong>Рекомендуемые настройки графики</strong>
+                </div>
+                <div class="rs-grid">
+                  <div class="rs-item">
+                    <span class="rs-label">Разрешение</span>
+                    <span class="rs-value" id="rsResolution">1920×1080</span>
+                  </div>
+                  <div class="rs-item">
+                    <span class="rs-label">Качество текстур</span>
+                    <span class="rs-value" id="rsTexture">Среднее</span>
+                  </div>
+                  <div class="rs-item">
+                    <span class="rs-label">Тени</span>
+                    <span class="rs-value" id="rsShadows">Низкое</span>
+                  </div>
+                  <div class="rs-item">
+                    <span class="rs-label">Антиалиасинг</span>
+                    <span class="rs-value" id="rsAA">Выкл</span>
+                  </div>
+                  <div class="rs-item">
+                    <span class="rs-label">Дальность прорисовки</span>
+                    <span class="rs-value" id="rsDrawDistance">Средняя</span>
+                  </div>
+                  <div class="rs-item">
+                    <span class="rs-label">Верт. синхронизация</span>
+                    <span class="rs-value" id="rsVSync">Выкл</span>
+                  </div>
+                </div>
+                <p class="rs-note" id="rsNote">Настройки подобраны под ваш процессор и видеокарту для комфортного FPS в 1080p.</p>
+              </div>
+
+              <!-- Кнопка «Посмотреть цены на комплектующие» -->
+              <div class="hw-prices-row">
+                <button type="button" class="btn-check-prices" id="btnCheckPrices" onclick="openComponentPrices()">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                  <span>Посмотреть цены на комплектующие</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="14" height="14"><path d="M7 17l9.2-9.2M17 17V8H8"/></svg>
+                </button>
               </div>
             </div>
 
@@ -270,9 +342,9 @@
                 <label style="margin:0;">3. Текущий средний FPS в игре:</label>
                 <span id="currentFpsVal" class="stat-num" style="font-size:1.4rem;">120 FPS</span>
               </div>
-              <input type="range" id="fpsSlider" min="30" max="360" step="5" value="120" class="fps-range" oninput="calcFpsBoost()">
+              <input type="range" id="fpsSlider" min="30" max="500" step="5" value="250" class="fps-range" oninput="calcFpsBoost()">
               <div style="display:flex;justify-content:space-between;font-size:0.76rem;color:#94a3b8;margin-top:4px;">
-                <span>30 FPS</span><span>144 FPS</span><span>240 FPS</span><span>360 FPS</span>
+                <span>30 FPS</span><span>144 FPS</span><span>240 FPS</span><span>360 FPS</span><span>500 FPS</span>
               </div>
             </div>
           </div>
@@ -327,103 +399,43 @@
         </div>
 
         <div class="filter-bar">
-          <button type="button" class="btn-pill active" onclick="filterItems('all', this)">Все тарифы (6)</button>
-          <button type="button" class="btn-pill" onclick="filterItems('tier', this)">Lite / Pro / Ultra</button>
-          <button type="button" class="btn-pill" onclick="filterItems('games', this)">Игровые профили</button>
+          <button type="button" class="btn-pill active" onclick="filterItems('all', this)">Все тарифы (4)</button>
+          <button type="button" class="btn-pill" onclick="filterItems('tier', this)">Все тарифы</button>
+          <button type="button" class="btn-pill" onclick="filterItems('games', this)">Игровые режимы</button>
         </div>
 
         <div class="grid-3">
           <!-- 1. KRYONIX Lite (Бесплатно) -->
           <article class="card item" data-cat="tier">
-            <div class="brand-logo logo-gpt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+            <div class="brand-logo logo-lite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6l4 10H5z"/><path d="M9 12H5l3-6 3 6z"/><path d="M12 22v-4"/></svg></div>
             <h3>KRYONIX Lite (Бесплатно)</h3>
             <p>Базовая утилита на Python: безопасная очистка кэша Windows и DirectX, анализ железа и точка восстановления.</p>
             <div class="card-foot"><span class="price">0 ₽</span><button type="button" class="btn-card" onclick="downloadKryonixLite()">Скачать Lite ↓</button></div>
           </article>
 
-          <!-- 2. KRYONIX Pro (Основной тариф) -->
+          <!-- 2. Проверка сборки ПК — 299 ₽ -->
+          <article class="card item" data-cat="tier">
+            <div class="brand-logo logo-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6z"/><polyline points="7 12 10 15 17 9"/></svg></div>
+            <h3>Проверка сборки ПК</h3>
+            <p>Анализ процессора и видеокарты на узкие места, подбор оптимальных настроек и рекомендации по апгрейду.</p>
+            <div class="card-foot"><span class="price">299 ₽</span><button type="button" class="btn-card" onclick="openOrder('Проверка сборки ПК', 299, false)">Оформить →</button></div>
+          </article>
+
+          <!-- 3. KRYONIX Pro — Игровой режим — 399 ₽ -->
+          <article class="card item" data-cat="tier">
+            <div class="brand-logo logo-pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h6v14H9z"/><circle cx="13" cy="9" r="1"/><circle cx="16" cy="13" r="1"/></svg></div>
+            <h3>KRYONIX Pro — Игровой режим</h3>
+            <p>Все 4 игровых профиля (CS2, Valorant, Rust, GTA 5), твики сети и откат в 1 клик.</p>
+            <div class="card-foot"><span class="price">399 ₽</span><button type="button" class="btn-card" onclick="openOrder('KRYONIX Pro — Игровой режим', 399, false)">Купить ключ →</button></div>
+          </article>
+
+          <!-- 4. Идеальная сборка ПК под бюджет — 499 ₽ (ХИТ ПРОДАЖ) -->
           <article class="card item card-hit" data-cat="tier">
             <div class="hit-ribbon">🔥 ХИТ ПРОДАЖ</div>
-            <div class="brand-logo logo-st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
-            <h3>KRYONIX Pro (Все игры)</h3>
-            <p>Полный ключ активации: все 4 игровых профиля (CS2, Valorant, Rust, GTA 5), твики сети и откат в 1 клик.</p>
-            <div class="card-foot"><span class="price">499 ₽</span><button type="button" class="btn-card" onclick="openOrder('KRYONIX Pro (Все игры)', 499, false)">Купить ключ →</button></div>
-          </article>
-
-          <!-- 3. KRYONIX Ultra (Автопилот) -->
-          <article class="card item" data-cat="tier">
-            <div class="brand-logo logo-mj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5 2 7L12 16l-6.5 4.5 2-7L2 9h7l3-7z"/></svg></div>
-            <h3>KRYONIX Ultra (Автопилот)</h3>
-            <p>Все профили Pro + фоновый Игровой Автопилот, авто-подбор конфига под ваше железо и умный DNS.</p>
-            <div class="card-foot"><span class="price">899 ₽</span><button type="button" class="btn-card" onclick="openOrder('KRYONIX Ultra (Автопилот + ИИ-конфиг)', 899, false)">Оформить →</button></div>
-          </article>
-
-          <!-- 4. Профиль CS2 (Pro) -->
-          <article class="card item game-card gc-cs2 tilt-card" data-cat="games">
-            <div class="gc-banner">
-              <div class="gc-logo-box logo-cs2-official">
-                <img src="cs2.png" alt="CS2" class="card-game-img">
-              </div>
-              <div class="gc-badges">
-                <span class="gc-engine">SOURCE 2</span>
-                <span class="gc-fps">+18% FPS</span>
-              </div>
-            </div>
-            <h3>Профиль CS2 (Pro)</h3>
-            <p>Снижение Input Lag, фиксация фреймтайма в дымах и оптимизация сетевых пакетов без потери кадров.</p>
-            <div class="gc-tags"><span>Input Lag ↓</span><span>Sub-tick Net</span><span>VAC Safe</span></div>
-            <div class="card-foot"><span class="price">299 ₽</span><button type="button" class="btn-card" onclick="openOrder('Профиль CS2 (Pro)', 299, false)">Купить →</button></div>
-          </article>
-
-          <!-- 5. Профиль Valorant (Pro) -->
-          <article class="card item game-card gc-val tilt-card" data-cat="games">
-            <div class="gc-banner">
-              <div class="gc-logo-box logo-val-official">
-                <img src="valorant.png" alt="Valorant" class="card-game-img">
-              </div>
-              <div class="gc-badges">
-                <span class="gc-engine">UE5 • RIOT</span>
-                <span class="gc-fps">-3.2 MS LAG</span>
-              </div>
-            </div>
-            <h3>Профиль Valorant (Pro)</h3>
-            <p>Минимизация задержки ввода, приоритет потоков CPU и стабильный отклик на серверах Riot Vanguard.</p>
-            <div class="gc-tags"><span>Raw Input</span><span>Low Ping</span><span>Vanguard Safe</span></div>
-            <div class="card-foot"><span class="price">299 ₽</span><button type="button" class="btn-card" onclick="openOrder('Профиль Valorant (Pro)', 299, false)">Купить →</button></div>
-          </article>
-
-          <!-- 6. Профиль Rust (Pro) -->
-          <article class="card item game-card gc-rust tilt-card" data-cat="games">
-            <div class="gc-banner">
-              <div class="gc-logo-box logo-rust-official">
-                <img src="rust.png" alt="Rust" class="card-game-img">
-              </div>
-              <div class="gc-badges">
-                <span class="gc-engine">UNITY • EAC</span>
-                <span class="gc-fps">+24% 1% LOW</span>
-              </div>
-            </div>
-            <h3>Профиль Rust (Pro)</h3>
-            <p>Оптимизация выделения ОЗУ, устранение статтеров при подгрузке больших баз и ускорение кэша текстур.</p>
-            <div class="gc-tags"><span>RAM Boost</span><span>Анти-фриз</span><span>EAC Safe</span></div>
-            <div class="card-foot"><span class="price">299 ₽</span><button type="button" class="btn-card" onclick="openOrder('Профиль Rust (Pro)', 299, false)">Купить →</button></div>
-          </article>
-
-          <!-- 7. Профиль GTA 5 / RP -->
-          <article class="card item game-card gc-gta tilt-card" data-cat="games">
-            <div class="gc-banner">
-              <div class="gc-logo-box logo-gta-official">
-                <img src="gta5.png" alt="GTA 5" class="card-game-img">
-              </div>
-              <div class="gc-badges">
-                <span class="gc-engine">RAGE • RP</span>
-                <span class="gc-fps">+19% FPS</span>
-              </div>
-            </div>
-            <h3>Профиль GTA 5 / RP</h3>
-            <p>Балансировка многопоточности процессора, очистка кэша шейдеров и плавный FPS в густонаселённых зонах.</p>
-            <div class="gc-tags"><span>CPU Threads</span><span>Shader Cache</span><span>Majestic / 5RP</span></div>
-            <div class="card-foot"><span class="price">299 ₽</span><button type="button" class="btn-card" onclick="openOrder('Профиль GTA 5 / RP', 299, false)">Купить →</button></div>
+            <div class="brand-logo logo-hit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="16" rx="2"/><rect x="9" y="8" width="6" height="8" rx="1"/><path d="M9 14h6M9 18h6"/></svg></div>
+            <h3>Идеальная сборка ПК под бюджет</h3>
+            <p>Подбор процессора, видеокарты и настроек под ваш бюджет с учётом выбранной игры и расчёта бутылкнека.</p>
+            <div class="card-foot"><span class="price">499 ₽</span><button type="button" class="btn-card" onclick="openOrder('Идеальная сборка ПК под бюджет', 499, false)">Заказать подбор →</button></div>
           </article>
         </div>
       </div>
@@ -441,22 +453,22 @@
           <div class="bundle-list" id="bundleItems">
             <label class="bundle-item active-b">
               <input type="checkbox" value="299" data-name="Профиль CS2" checked onchange="updateBundle()">
-              <span class="b-info"><span class="b-svg c-cs2"><img src="cs2.png" alt="CS2" class="bundle-game-img"></span> Профиль CS2 (Source 2 и Input Lag)</span>
+              <span class="b-info"><span class="b-svg c-cs2"><svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/><circle cx="12" cy="12" r="1.5" fill="#f59e0b"/></svg></span> Профиль CS2 (Source 2 и Input Lag)</span>
               <span class="b-price">299 ₽</span>
             </label>
             <label class="bundle-item active-b">
               <input type="checkbox" value="299" data-name="Профиль Valorant" checked onchange="updateBundle()">
-              <span class="b-info"><span class="b-svg c-val"><img src="valorant.png" alt="Valorant" class="bundle-game-img"></span> Профиль Valorant (Отклик и пинг Riot)</span>
+              <span class="b-info"><span class="b-svg c-val"><svg viewBox="0 0 24 24" fill="none" stroke="#ff4655" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M12 3l4 12L4 15z"/><circle cx="12" cy="10" r="1.5" fill="#ff4655"/></svg></span> Профиль Valorant (Отклик и пинг Riot)</span>
               <span class="b-price">299 ₽</span>
             </label>
             <label class="bundle-item">
               <input type="checkbox" value="299" data-name="Профиль Rust" onchange="updateBundle()">
-              <span class="b-info"><span class="b-svg c-rust"><img src="rust.png" alt="Rust" class="bundle-game-img"></span> Профиль Rust (ОЗУ и анти-фриз)</span>
+              <span class="b-info"><span class="b-svg c-rust"><svg viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M12 3v10"/><path d="M8 7l4 6 4-6"/><path d="M12 13l-4 4 4 4"/></svg></span> Профиль Rust (ОЗУ и анти-фриз)</span>
               <span class="b-price">299 ₽</span>
             </label>
             <label class="bundle-item">
               <input type="checkbox" value="299" data-name="Профиль GTA 5 / RP" onchange="updateBundle()">
-              <span class="b-info"><span class="b-svg c-gta"><img src="gta5.png" alt="GTA 5" class="bundle-game-img"></span> Профиль GTA 5 / RP (Потоки CPU)</span>
+              <span class="b-info"><span class="b-svg c-gta"><svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/><circle cx="12" cy="12" r="1.5" fill="#10b981"/></svg></span> Профиль GTA 5 / RP (Потоки CPU)</span>
               <span class="b-price">299 ₽</span>
             </label>
           </div>
@@ -577,7 +589,7 @@
             <input type="text" id="refNickInput" placeholder="Введите ваш ник (например: kryonix_tt)" style="flex:1;min-width:220px;padding:13px 16px;border-radius:14px;border:1px solid rgba(56,189,248,0.45);background:rgba(9,11,24,0.85);color:#fff;font-weight:600;" oninput="updateRefLink()">
             <button type="button" class="btn-holo" onclick="copyRefLink()">Скопировать ссылку 📋</button>
           </div>
-          <div id="refLinkOutput" style="margin-top:12px;font-family:'Consolas',monospace;font-size:0.9rem;color:#00f5d4;">Ваша ссылка: https://kryonix-fps.ru</div>
+          <div id="refLinkOutput" style="margin-top:12px;font-family:'Consolas',monospace;font-size:0.9rem;color:#00f5d4;">Ваша ссылка: https://kryonix-fps.ru/?ref=player</div>
         </div>
       </div>
     </section>
@@ -597,29 +609,14 @@
       </div>
     </section>
 
-      <div class="container">
-        <div class="sec-head">
-          <h2>Как получить доступ</h2>
-          <p>Четыре простых шага от заявки до активированной подписки</p>
-        </div>
-        <div class="grid-4">
-          <article class="card"><div class="step-num">1</div><h3>Выбор тарифа</h3><p>Нажимаете «Оплатить» на карточке и вводите свой логин Telegram.</p></article>
-          <article class="card"><div class="step-num">2</div><h3>Оплата по СБП</h3><p>Сканируете QR-код СБП прямо в окне оплаты без скрытых комиссий.</p></article>
-          <article class="card"><div class="step-num">3</div><h3>Быстрая выдача</h3><p>Получаете код активации или пополнение аккаунта в течение 5–15 минут.</p></article>
-          <article class="card"><div class="step-num">4</div><h3>Помощь с входом</h3><p>Помогаем активировать подписку, если вы делаете это впервые.</p></article>
-        </div>
-      </div>
-    </section>
-
     <section class="sec">
       <div class="container">
         <div class="cta">
           <h2>Первым клиентам — скидка 10%</h2>
           <p>Промокод <strong>START10</strong> применится автоматически при нажатии на кнопку ниже</p>
           <div class="btn-group">
-            <button type="button" class="btn-holo" onclick="openOrder('KRYONIX Pro (Все игры)', 499, false, 'START10', true)">Оплатить со скидкой 10% →</button>
-            <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="btn-sec">Написать в лс →</a>
-            <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="btn-holo">Перейти в Telegram-канал →</a>
+            <button type="button" class="btn-holo" onclick="openOrder('KRYONIX Pro — Игровой режим', 399, false, 'START10', true)">Оплатить со скидкой 10% →</button>
+            <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="btn-sec">Написать в Telegram →</a>
           </div>
         </div>
       </div>
@@ -664,10 +661,6 @@
             <div style="font-size:0.84rem;color:#cbd5e1;">Итого к оплате по СБП:</div>
             <div id="finalPriceDisplay" style="font-size:1.85rem;font-weight:800;color:#00f5d4;margin:4px 0;">499 ₽</div>
             <div id="promoMessage" class="promo-status"></div>
-          </div>
-
-          <div class="f-grp" id="steamAmountGroup" style="display:none;">
-            <input type="number" id="steamInput" value="500">
           </div>
 
           <div class="f-grp">
@@ -725,23 +718,15 @@
       <div class="brand-logo logo-tg" style="margin: 0 auto 14px; width: 56px; height: 56px;">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.94 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.06 0zm4.96 7.22c.1-.01.32.02.47.14a.5.5 0 0 1 .17.32c.02.09.04.3.02.47-.18 1.9-.96 6.5-1.36 8.63-.17.9-.5 1.2-.82 1.23-.7.06-1.23-.46-1.9-.9-1.06-.7-1.65-1.13-2.68-1.8-1.19-.78-.42-1.21.26-1.91.18-.18 3.25-2.98 3.31-3.23.01-.03.01-.15-.06-.21-.07-.06-.17-.04-.25-.02-.11.02-1.79 1.14-5.06 3.35-.48.33-.91.49-1.3.48-.43-.01-1.25-.24-1.87-.44-.75-.24-1.35-.37-1.3-.79.03-.22.32-.44.89-.67 3.5-1.52 5.83-2.53 7-3.02 3.33-1.39 4.03-1.63 4.48-1.64z"/></svg>
 </div>
-      <h3 style="margin-bottom: 10px;">Куда перейдем в Telegram?</h3>
+      <h3 style="margin-bottom: 10px;">Переход в Telegram</h3>
       <p style="color: #94a3b8; font-size: 0.94rem; margin-bottom: 22px;">
-        Выберите удобный вариант связи или перейдите в наш основной канал:
+        Свяжитесь с поддержкой KRYONIX напрямую в Telegram:
       </p>
       <div style="display: flex; flex-direction: column; gap: 10px;">
-
-        <!-- Кнопка 1: В личные сообщения -->
-        <button type="button" class="btn-holo" style="width: 100%; padding: 14px;" onclick="document.getElementById('tgConfirmModal').classList.remove('active'); window.open('https://t.me' + '/kl0ndy', '_blank');">
-          💬 Написать менеджеру в ЛС (@kl0ndy)
+        <button type="button" class="btn-holo" style="width: 100%; padding: 14px;" onclick="document.getElementById('tgConfirmModal').classList.remove('active'); window.open('https://t.me/kl0ndy', '_blank');">
+          💬 Написать в Telegram (@kl0ndy)
         </button>
 
-        <!-- Кнопка 2: В канал / бот / группу -->
-        <button type="button" class="btn-sec" style="width: 100%; padding: 14px;" onclick="document.getElementById('tgConfirmModal').classList.remove('active'); window.open('https://t.me' + '/spaceeepass', '_blank');">
-        Перейти в Telegram-канал
-        </button>
-        
-        <!-- Кнопка 3: Закрыть окно -->
         <button type="button" style="background: none; border: none; color: #94a3b8; font-size: 0.88rem; margin-top: 6px; cursor: pointer;" onclick="document.getElementById('tgConfirmModal').classList.remove('active')">
           Остаться на сайте
         </button>
@@ -749,6 +734,42 @@
     </div>
   </div>
 
-  <script src="script.js?v=65"></script>
+  <!-- Модальное окно цен на комплектующие с партнерскими ссылками -->
+  <div class="modal" id="pricesModal">
+    <div class="modal-box" style="max-width: 440px;">
+      <button type="button" class="close" onclick="closePricesModal()" aria-label="Закрыть">×</button>
+      <div class="brand-logo logo-pro" style="margin: 0 auto 14px; width: 52px; height: 52px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      </div>
+      <h3 style="margin-bottom: 8px;">Цены на комплектующие</h3>
+      <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 20px;">
+        Актуальные предложения и цены на выбранные компоненты вашей сборки:
+      </p>
+      <div class="prices-links-list">
+        <a id="priceCpuLink" href="https://ya.cc/m/amd-ryzen-5-5600" target="_blank" rel="noopener noreferrer" class="price-link-card">
+          <div class="plc-icon">💻</div>
+          <div class="plc-info">
+            <span class="plc-type">Процессор</span>
+            <strong id="priceCpuName">AMD Ryzen 5 5600</strong>
+          </div>
+          <span class="plc-arrow">Купить ↗</span>
+        </a>
+        <a id="priceGpuLink" href="https://ya.cc/m/geforce-rtx-3060" target="_blank" rel="noopener noreferrer" class="price-link-card">
+          <div class="plc-icon">🎮</div>
+          <div class="plc-info">
+            <span class="plc-type">Видеокарта</span>
+            <strong id="priceGpuName">NVIDIA GeForce RTX 3060</strong>
+          </div>
+          <span class="plc-arrow">Купить ↗</span>
+        </a>
+      </div>
+      <button type="button" class="btn-sec" style="width: 100%; margin-top: 16px; padding: 12px;" onclick="closePricesModal()">
+        Закрыть окно
+      </button>
+    </div>
+  </div>
+
+  <script src="data.js?v=61"></script>
+  <script src="script.js?v=61"></script>
 </body>
 </html>

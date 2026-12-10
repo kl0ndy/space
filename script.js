@@ -16,7 +16,7 @@ document.querySelectorAll('.btn-holo, .btn-card, .btn-sec').forEach(btn => {
 });
 
 
-let currentBasePrice = 499, isCustomSteam = false, currentServiceName = 'KRYONIX Pro (Все игры)';
+let currentBasePrice = 499, currentServiceName = 'KRYONIX Pro (Все игры)';
 const modal = document.getElementById('orderModal');
 
 function formatRub(n) { return Math.round(n).toLocaleString('ru-RU') + ' ₽'; }
@@ -63,20 +63,18 @@ function detectBrandKey(serviceName) {
   if (low.includes('gta')) return 'gta';
   return 'pro';
 }
-const SELECT_SERVICES = new Array(
-  { name: 'KRYONIX Pro (Все 4 игры)', price: 349, isSteam: false, key: 'st', label: 'KRYONIX Pro (Все 4 игры) — 349 ₽' },
-  { name: 'KRYONIX Ultra (VIP-настройка)', price: 1490, isSteam: false, key: 'mj', label: 'KRYONIX Ultra (VIP) — 1 490 ₽' },
-  { name: 'Профиль CS2 (Pro)', price: 299, isSteam: false, key: 'tg', label: 'Профиль CS2 (Pro) — 299 ₽' },
-  { name: 'Профиль Valorant (Pro)', price: 299, isSteam: false, key: 'mj', label: 'Профиль Valorant (Pro) — 299 ₽' },
-  { name: 'Профиль Rust (Pro)', price: 299, isSteam: false, key: 'yt', label: 'Профиль Rust (Pro) — 299 ₽' },
-  { name: 'Профиль GTA 5 / RP', price: 299, isSteam: false, key: 'sp', label: 'Профиль GTA 5 / RP — 299 ₽' }
-);
+const SELECT_SERVICES = [
+  { name: 'KRYONIX Lite (Бесплатно)', price: 0, key: 'lite', label: 'KRYONIX Lite (Бесплатно) — 0 ₽' },
+  { name: 'Проверка сборки ПК', price: 299, key: 'pro', label: 'Проверка сборки ПК — 299 ₽' },
+  { name: 'KRYONIX Pro — Игровой режим', price: 399, key: 'pro', label: 'KRYONIX Pro — Игровой режим — 399 ₽' },
+  { name: 'Идеальная сборка ПК под бюджет', price: 499, key: 'pro', label: 'Идеальная сборка ПК под бюджет — 499 ₽' }
+];
 
 function buildCustomSelect() {
   const list = document.getElementById('csOptionsList');
   if (!list) return;
   list.innerHTML = SELECT_SERVICES.map((s, idx) => {
-    const b = BRAND_SVGS[s.key] || BRAND_SVGS.gpt;
+    const b = BRAND_SVGS[s.key] || BRAND_SVGS.pro;
     return '<div class="cs-option" onclick="pickCustomService(' + idx + ')"><span class="mini-logo ' + b.cls + '">' + b.svg + '</span><span>' + s.label + '</span></div>';
   }).join('');
 }
@@ -91,17 +89,14 @@ function pickCustomService(idx) {
   if (!s) return;
   currentServiceName = s.name;
   currentBasePrice = s.price;
-  isCustomSteam = s.isSteam;
 
-  const b = BRAND_SVGS[s.key] || BRAND_SVGS.gpt;
+  const b = BRAND_SVGS[s.key] || BRAND_SVGS.pro;
   const disp = document.getElementById('csSelectedDisplay');
   if (disp) disp.innerHTML = '<span class="mini-logo ' + b.cls + '">' + b.svg + '</span><span>' + s.label + '</span>';
 
   const wrap = document.getElementById('customServiceDropdown');
   if (wrap) wrap.classList.remove('open');
 
-  document.getElementById('steamAmountGroup').style.display = isCustomSteam ? 'block' : 'none';
-  if (isCustomSteam) document.getElementById('steamInput').value = 500;
   recalculatePrice();
   renderModalHeader(currentServiceName, true);
 }
@@ -133,10 +128,10 @@ function renderModalHeader(rawName, isSelectMode) {
   }
 }
 
-function openOrder(name, basePrice, isSteam = false, defaultPromo = '', showSelect = false) {
+function openOrder(name, basePrice, _unused = false, defaultPromo = '', showSelect = false) {
   const s3 = document.getElementById('orderStep3'); if (s3) s3.style.display = 'none';
   if (!modal) return;
-  currentServiceName = name; currentBasePrice = basePrice; isCustomSteam = isSteam;
+  currentServiceName = name; currentBasePrice = basePrice;
   document.getElementById('orderStep1').style.display = 'block';
   document.getElementById('orderStep2').style.display = 'none';
   const selectGrp = document.getElementById('serviceSelectGroup');
@@ -147,11 +142,9 @@ function openOrder(name, basePrice, isSteam = false, defaultPromo = '', showSele
       pickCustomService(0);
     }
   }
-  document.getElementById('steamAmountGroup').style.display = isCustomSteam ? 'block' : 'none';
-  if (isCustomSteam) document.getElementById('steamInput').value = basePrice;
   document.getElementById('promoInput').value = defaultPromo;
   recalculatePrice();
-    renderModalHeader(showSelect ? 'KRYONIX Pro (Все игры)' : name, showSelect);
+  renderModalHeader(showSelect ? 'KRYONIX Pro (Все игры)' : name, showSelect);
   modal.classList.add('active');
 }
 
@@ -159,22 +152,17 @@ function recalculatePrice() {
   const disp = document.getElementById('finalPriceDisplay');
   const msg = document.getElementById('promoMessage');
   const code = document.getElementById('promoInput').value.trim().toUpperCase();
-  let sum = currentBasePrice, note = '';
-  if (isCustomSteam) {
-    const val = Math.max(100, Number(document.getElementById('steamInput').value) || 100);
-    sum = val + 50 + Math.round(val * 0.06);
-    note = ' (на баланс ~' + formatRub(val * 0.93) + ' + сбор 50 ₽ и 6%)';
-  }
+  const sum = currentBasePrice;
   if (code === 'START10') {
     const disc = sum * 0.9;
     disp.innerHTML = '<s style="font-size:1rem;color:#94a3b8;margin-right:8px;">' + formatRub(sum) + '</s>' + formatRub(disc);
     msg.className = 'promo-status promo-ok';
-    msg.innerText = '✨ Промокод START10: скидка 10%!' + note;
+    msg.innerText = '✨ Промокод START10: скидка 10%!';
     return formatRub(disc);
   }
   disp.innerText = formatRub(sum);
   msg.className = code ? 'promo-status promo-err' : 'promo-status';
-  msg.innerText = (code ? 'Промокод не найден (введите START10)' : '') + note;
+  msg.innerText = code ? 'Промокод не найден (введите START10)' : '';
   return formatRub(sum);
 }
 
@@ -433,14 +421,6 @@ function orderBundle() {
   openOrder(bundleTitle, bundleFinalSum, false);
 }
 
-const DEFAULT_ORDERS = new Array(
-  { user: '@anonim', item: 'KRYONIX Pro (Все 4 игры)', price: '499 ₽', key: 'pro', time: '2 мин назад' },
-  { user: '@anonim', item: 'Комплект (2 шт.): Профиль CS2 + Профиль Valorant', price: '538 ₽', key: 'bundle', time: '5 мин назад' },
-  { user: '@anonim', item: 'Профиль Rust (Pro)', price: '299 ₽', key: 'rust', time: '9 мин назад' },
-  { user: '@anonim', item: 'KRYONIX Ultra (Автопилот)', price: '899 ₽', key: 'ultra', time: '14 мин назад' },
-  { user: '@anonim', item: 'Профиль CS2 (Pro)', price: '299 ₽', key: 'cs2', time: '19 мин назад' }
-);
-
 // === ЧЕСТНЫЙ ЖУРНАЛ РЕАЛЬНЫХ ПОКУПОК С ТОЧНОЙ ДАТОЙ И ВРЕМЕНЕМ ===
 let LIVE_ORDERS = JSON.parse(localStorage.getItem('kryonix_real_orders_v1') || '[]');
 
@@ -536,110 +516,6 @@ function generateLicenseKey(serviceName) {
   }
   return 'KRYONIX-' + tier + '-' + part1 + '-' + part2;
 }
-
-function confirmPayment() {
-  const userEl = document.getElementById('payUserTg');
-  const serviceEl = document.getElementById('payServiceName');
-  const priceEl = document.getElementById('payAmountTitle');
-
-  const rawUser = userEl ? userEl.innerText.trim() : '@user';
-  const formattedUser = rawUser.startsWith('@') ? rawUser : '@' + rawUser;
-  const item = serviceEl ? serviceEl.innerText : 'KRYONIX Pro';
-  const price = priceEl ? priceEl.innerText : '499 ₽';
-  const licenseKey = generateLicenseKey(item);
-
-  const newOrder = {
-    user: formattedUser,
-    item: item,
-    price: price,
-    key: detectBrandKey(item),
-    time: getFormattedDateTime(),
-    dateOnly: getTodayDateString()
-  };
-
-  LIVE_ORDERS.unshift(newOrder);
-  localStorage.setItem('kryonix_real_orders_v1', JSON.stringify(LIVE_ORDERS.slice(0, 20)));
-
-  closeOrder();
-  const form = document.getElementById('orderForm');
-  if (form) form.reset();
-
-  updateHistorySection();
-  prompt('Оплата подтверждена! Скопируйте ваш лицензионный ключ для KRYONIX Optimizer:', licenseKey);
-  setTimeout(() => renderToast(newOrder), 500);
-}
-
-function confirmPayment() {
-  const userEl = document.getElementById('payUserTg');
-  const serviceEl = document.getElementById('payServiceName');
-  const priceEl = document.getElementById('payAmountTitle');
-
-  const rawUser = userEl ? userEl.innerText.trim() : '@user';
-  const formattedUser = rawUser.startsWith('@') ? rawUser : '@' + rawUser;
-  const item = serviceEl ? serviceEl.innerText : 'KRYONIX Pro';
-  const price = priceEl ? priceEl.innerText : '349 ₽';
-  const licenseKey = generateLicenseKey(item);
-
-  const newOrder = {
-    user: formattedUser,
-    item: item,
-    price: price,
-    key: detectBrandKey(item),
-    time: 'только что'
-  };
-
-  LIVE_ORDERS.unshift(newOrder);
-  extraCount++;
-  localStorage.setItem('kryonix_orders_v1', JSON.stringify(LIVE_ORDERS.slice(0, 10)));
-  localStorage.setItem('kryonix_extra_count', extraCount);
-
-  closeOrder();
-  const form = document.getElementById('orderForm');
-  if (form) form.reset();
-
-  updateHistorySection();
-  prompt('Оплата подтверждена! Скопируйте ваш лицензионный ключ для KRYONIX Optimizer:', licenseKey);
-  setTimeout(() => renderToast(newOrder), 600);
-}
-
-function changeSteamSum(delta) {
-  const inp = document.getElementById('steamInput');
-  if (!inp) return;
-  const next = Math.min(50000, Math.max(100, (Number(inp.value) || 500) + delta));
-  inp.value = next;
-  recalculatePrice();
-}
-
-function setSteamSum(amount) {
-  const inp = document.getElementById('steamInput');
-  if (!inp) return;
-  inp.value = amount;
-  recalculatePrice();
-}
-
-let holdDelay = null;
-let holdInterval = null;
-function stopHold() { clearTimeout(holdDelay); clearInterval(holdInterval); }
-
-function bindSteamHold() {
-  document.querySelectorAll('.steam-step-btn').forEach(btn => {
-    if (btn.dataset.bound === '1') return;
-    btn.dataset.bound = '1';
-    const delta = Number(btn.dataset.delta) || 1;
-    btn.addEventListener('pointerdown', e => {
-      e.preventDefault();
-      stopHold();
-      changeSteamSum(delta);
-      holdDelay = setTimeout(() => {
-        holdInterval = setInterval(() => changeSteamSum(delta), 40);
-      }, 300);
-    });
-    btn.addEventListener('pointerup', stopHold);
-    btn.addEventListener('pointerleave', stopHold);
-    btn.addEventListener('pointercancel', stopHold);
-  });
-}
-bindSteamHold();
 
 updateHistorySection();
 setTimeout(() => {
@@ -819,13 +695,10 @@ async function navigateSpa(targetUrl, clickedLink) {
       });
       if (typeof updateHistorySection === 'function') updateHistorySection();
       initSaturn();
-      bindSteamHold();
 
       if (clickedLink) moveMtsPill(clickedLink, false);
 
-      if (url.searchParams.get('steam') === '1') {
-        setTimeout(() => openOrder('Пополнение Steam', 500, true), 120);
-      } else if (url.hash && document.querySelector(url.hash)) {
+      if (url.hash && document.querySelector(url.hash)) {
         setTimeout(() => {
           document.querySelector(url.hash).scrollIntoView({ behavior: 'smooth' });
         }, 60);
@@ -871,42 +744,204 @@ document.addEventListener('click', e => {
 let selectedFpsGameName = 'CS2';
 let baseGameBoost = 0.18;
 let pcLevelMult = 1.0;
+let currentCpuId = 'r5-5600';
+let currentGpuId = 'rtx-3060';
 
-function selectFpsGame(btn) {
-  document.querySelectorAll('#fpsGamePills .btn-pill').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  selectedFpsGameName = btn.innerText.trim();
-  baseGameBoost = Number(btn.dataset.boost) || 0.18;
+function initHardwareSelects() {
+  const cpuSel = document.getElementById('calcCpuSelect');
+  const gpuSel = document.getElementById('calcGpuSelect');
+  if (!cpuSel || !gpuSel || typeof CPU_DATABASE === 'undefined') return;
+
+  cpuSel.innerHTML = CPU_DATABASE.map(c => '<option value="' + c.id + '">' + c.name + '</option>').join('');
+  gpuSel.innerHTML = GPU_DATABASE.map(g => '<option value="' + g.id + '">' + g.name + '</option>').join('');
+
+  cpuSel.value = currentCpuId;
+  gpuSel.value = currentGpuId;
+}
+
+function onHardwareChange() {
+  currentCpuId = document.getElementById('calcCpuSelect').value;
+  currentGpuId = document.getElementById('calcGpuSelect').value;
   calcFpsBoost();
 }
 
-function selectFpsPc(btn) {
-  document.querySelectorAll('#fpsPcPills .btn-pill').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  pcLevelMult = Number(btn.dataset.mult) || 1.0;
-  calcFpsBoost();
+function calculateHardwareFps(gameId, cpuId, gpuId) {
+  const cpu = CPU_DATABASE.find(c => c.id === cpuId) || CPU_DATABASE[0];
+  const gpu = GPU_DATABASE.find(g => g.id === gpuId) || GPU_DATABASE[0];
+  const cfg = GAME_BENCH_CONFIG[gameId] || GAME_BENCH_CONFIG.cs2;
+
+  const cpuRaw = cpu.scores[gameId];
+  const gpuRaw = gpu.scores[gameId];
+
+  const baseFps = cpuRaw * cfg.cpuWeight + gpuRaw * cfg.gpuWeight;
+  const ratio = Math.min(cpuRaw, gpuRaw) / Math.max(cpuRaw, gpuRaw);
+  const bottleneckPct = (1 - ratio) * 100;
+
+  const effectiveFps = Math.round(baseFps * (0.75 + 0.25 * ratio));
+  const low1Pct = Math.round(effectiveFps * (0.6 + 0.3 * ratio));
+  const inputLag = Math.round(20 + 20 * (1 - ratio) + (bottleneckPct > 30 ? 10 : 0));
+
+  return { cpu, gpu, cpuRaw, gpuRaw, baseFps, effectiveFps, bottleneckPct, low1Pct, inputLag, ratio };
 }
+
+function updateBottleneckPanel(hw) {
+  const panel = document.getElementById('bottleneckPanel');
+  const title = document.getElementById('bnTitle');
+  const badge = document.getElementById('bnBadge');
+  const dot = document.getElementById('bnDot');
+  const desc = document.getElementById('bnDesc');
+  const fill = document.getElementById('bnBarFill');
+  if (!panel) return;
+
+  const pct = Math.round(hw.bottleneckPct);
+  const balanced = pct <= 10;
+  const caution = pct > 10 && pct <= 25;
+
+  panel.className = 'bottleneck-panel';
+  fill.style.width = Math.max(0, 100 - pct) + '%';
+
+  if (balanced) {
+    panel.classList.add('bn-balanced');
+    title.innerText = 'Сбалансированная сборка';
+    badge.innerText = pct + '% Bottleneck';
+    dot.style.background = '#00f5d4';
+    dot.style.boxShadow = '0 0 10px #00f5d4';
+    desc.innerText = 'Процессор и видеокарта отлично сбалансированы. Потери кадров из-за упора в железо отсутствуют.';
+    fill.style.background = '#00f5d4';
+    fill.style.boxShadow = '0 0 12px #00f5d4';
+  } else if (caution) {
+    panel.classList.add('bn-caution');
+    title.innerText = 'Незначительный перекос';
+    badge.innerText = pct + '% Bottleneck';
+    dot.style.background = '#ffd6a5';
+    dot.style.boxShadow = '0 0 10px #ffd6a5';
+    desc.innerText = 'Одна из комплектующих légèrement ограничивает другую. Потери кадров минимальны.'.replace('légerment', 'немного');
+    fill.style.background = '#ffd6a5';
+    fill.style.boxShadow = '0 0 12px #ffd6a5';
+  } else {
+    panel.classList.add('bn-critical');
+    const weaker = hw.cpuRaw < hw.gpuRaw ? 'процессор' : 'видеокарта';
+    title.innerText = 'Узкое место: ' + weaker;
+    badge.innerText = pct + '% Bottleneck';
+    dot.style.background = '#ffadad';
+    dot.style.boxShadow = '0 0 10px #ffadad';
+    desc.innerText = weaker.charAt(0).toUpperCase() + weaker.slice(1) + ' значительно слабее второй детали связки — часть кадров теряется из-за дисбаланса.';
+    fill.style.background = '#ffadad';
+    fill.style.boxShadow = '0 0 12px #ffadad';
+  }
+}
+
+function updateRecommendedSettings(gameId, hw) {
+  const container = document.getElementById('recommendedSettings');
+  if (!container) return;
+
+  const fps = hw.effectiveFps;
+  document.getElementById('rsResolution').innerText = '1920×1080';
+
+  if (fps >= 200) {
+    document.getElementById('rsTexture').innerText = 'Высокое';
+    document.getElementById('rsShadows').innerText = 'Среднее';
+    document.getElementById('rsAA').innerText = 'Мерц. сглаживание';
+    document.getElementById('rsDrawDistance').innerText = 'Высокая';
+    document.getElementById('rsVSync').innerText = 'Выкл';
+  } else if (fps >= 100) {
+    document.getElementById('rsTexture').innerText = 'Среднее';
+    document.getElementById('rsShadows').innerText = 'Низкое';
+    document.getElementById('rsAA').innerText = 'Выкл';
+    document.getElementById('rsDrawDistance').innerText = 'Средняя';
+    document.getElementById('rsVSync').innerText = 'Выкл';
+  } else {
+    document.getElementById('rsTexture').innerText = 'Низкое';
+    document.getElementById('rsShadows').innerText = 'Низкое';
+    document.getElementById('rsAA').innerText = 'Выкл';
+    document.getElementById('rsDrawDistance').innerText = 'Низкая';
+    document.getElementById('rsVSync').innerText = 'Выкл';
+  }
+
+  if (gameId === 'cs2') {
+    document.getElementById('rsAA').innerText = 'Выкл (8x MSAA опц.)';
+  } else if (gameId === 'valorant') {
+    document.getElementById('rsTexture').innerText = 'Низкое';
+    document.getElementById('rsShadows').innerText = 'Выкл';
+  }
+
+  document.getElementById('rsNote').innerText =
+    'Настройки подобраны под ' + hw.cpu.shortName + ' + ' + hw.gpu.shortName +
+    ' для комфортного FPS в ' + (GAME_BENCH_CONFIG[gameId] || GAME_BENCH_CONFIG.cs2).title;
+}
+
+function findClosestCpu(cores) {
+  if (cores <= 4) return CPU_DATABASE.find(c => c.id === 'i3-12100f') || CPU_DATABASE[0];
+  if (cores <= 8) return CPU_DATABASE.find(c => c.id === 'r5-5600') || CPU_DATABASE[0];
+  if (cores <= 12) return CPU_DATABASE.find(c => c.id === 'i5-12400f') || CPU_DATABASE[0];
+  return CPU_DATABASE.find(c => c.id === 'r5-7500f') || CPU_DATABASE[0];
+}
+
+function findClosestGpu(gpuName) {
+  const low = gpuName.toLowerCase();
+  if (/1650|gtx\s*1650/i.test(low)) return GPU_DATABASE.find(g => g.id === 'gtx-1650');
+  if (/rx\.?\s*580|580/i.test(low)) return GPU_DATABASE.find(g => g.id === 'rx-580');
+  if (/1660|super/i.test(low)) return GPU_DATABASE.find(g => g.id === 'gtx-1660s');
+  if (/rx\.?\s*6600|6600/i.test(low)) return GPU_DATABASE.find(g => g.id === 'rx-6600');
+  if (/3060/i.test(low)) return GPU_DATABASE.find(g => g.id === 'rtx-3060');
+  if (/4060/i.test(low)) return GPU_DATABASE.find(g => g.id === 'rtx-4060');
+  if (/4070/i.test(low)) return GPU_DATABASE.find(g => g.id === 'rtx-4070');
+  return GPU_DATABASE[4];
+}
+
+function openComponentPrices() {
+  const cpu = CPU_DATABASE.find(c => c.id === currentCpuId);
+  const gpu = GPU_DATABASE.find(g => g.id === currentGpuId);
+  if (!cpu || !gpu) return;
+
+  document.getElementById('priceCpuName').innerText = cpu.name;
+  document.getElementById('priceGpuName').innerText = gpu.name;
+  document.getElementById('priceCpuLink').href = cpu.refUrl;
+  document.getElementById('priceGpuLink').href = gpu.refUrl;
+
+  const modal = document.getElementById('pricesModal');
+  if (modal) modal.classList.add('active');
+}
+
+function closePricesModal() {
+  const modal = document.getElementById('pricesModal');
+  if (modal) modal.classList.remove('active');
+}
+
+const pricesModalEl = document.getElementById('pricesModal');
+if (pricesModalEl) pricesModalEl.onclick = e => { if (e.target === pricesModalEl) closePricesModal(); };
 
 function calcFpsBoost() {
   const slider = document.getElementById('fpsSlider');
   if (!slider) return;
   const before = Number(slider.value);
-  const effectiveBoost = Math.min(0.28, Math.max(0.11, baseGameBoost * pcLevelMult));
+
+  const gameBtn = document.querySelector('#fpsGamePills .calc-tab.active');
+  const gameId = gameBtn ? gameBtn.dataset.game : 'cs2';
+  const boost = Number(gameBtn.dataset.boost) || 0.18;
+
+  const effectiveBoost = Math.min(0.28, Math.max(0.11, boost * pcLevelMult));
   const after = Math.round(before * (1 + effectiveBoost));
   const pct = Math.round(effectiveBoost * 100);
   const lowPct = Math.round(pct * 1.45);
   const lagDrop = (effectiveBoost * 18.5).toFixed(1);
 
+  const hw = calculateHardwareFps(gameId, currentCpuId, currentGpuId);
+
   document.getElementById('currentFpsVal').innerText = before + ' FPS';
   document.getElementById('fpsBeforeLabel').innerText = before + ' FPS';
   document.getElementById('fpsAfterLabel').innerText = after + ' FPS';
-  document.getElementById('fpsGainBadge').innerText = 'Прогноз для ' + selectedFpsGameName + ': +' + pct + '% FPS';
+  document.getElementById('fpsGainBadge').innerText =
+    'Железо: ~' + hw.effectiveFps + ' FPS • ' + selectedFpsGameName + ': +' + pct + '% после оптимизации';
   document.getElementById('fpsLowGain').innerText = '+' + lowPct + '% плавнее';
-  document.getElementById('fpsLagDrop').innerText = '-' + lagDrop + ' мс';
+  document.getElementById('fpsLagDrop').innerText = hw.inputLag + ' мс отклика';
 
-  const maxScale = Math.max(420, after + 30);
+  const maxScale = Math.max(420, after + 30, hw.effectiveFps + 30);
   document.getElementById('fpsBarBefore').style.width = Math.min(100, (before / maxScale) * 100) + '%';
   document.getElementById('fpsBarAfter').style.width = Math.min(100, (after / maxScale) * 100) + '%';
+
+  updateBottleneckPanel(hw);
+  updateRecommendedSettings(gameId, hw);
 }
 
 function buySelectedGameProfile() {
@@ -937,14 +972,16 @@ function updateRefLink() {
   const out = document.getElementById('refLinkOutput');
   if (!inp || !out) return;
   const raw = inp.value.trim().replace(/^@/, '') || 'player';
-  out.innerText = 'Ваша ссылка: https://kryonix-fps.ru' + encodeURIComponent(raw);
+  out.innerText = 'Ваша ссылка: https://kryonix-fps.ru/?ref=' + encodeURIComponent(raw);
 }
 
 function copyRefLink() {
   const inp = document.getElementById('refNickInput');
   const raw = (inp ? inp.value.trim().replace(/^@/, '') : '') || 'player';
-  const url = 'https://kryonix-fps.ru' + encodeURIComponent(raw);
-  navigator.clipboard.writeText(url);
+  const url = 'https://kryonix-fps.ru/?ref=' + encodeURIComponent(raw);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).catch(() => {});
+  }
   alert('Партнёрская ссылка скопирована!\n' + url + '\n\nДелитесь ей в TikTok и получайте 20% с каждой оплаты.');
 }
 // === 1. SPOTLIGHT ПОДСВЕТКА КАРТОЧЕК ОТ КУРСОРА ===
@@ -1026,20 +1063,32 @@ function detectUserHardware() {
 
   if (targetBtn) selectFpsPc(targetBtn);
 
+  // Подбор ближайшего железа из базы
+  const closestCpu = findClosestCpu(cores);
+  const closestGpu = findClosestGpu(gpuName);
+  document.getElementById('calcCpuSelect').value = closestCpu.id;
+  document.getElementById('calcGpuSelect').value = closestGpu.id;
+  currentCpuId = closestCpu.id;
+  currentGpuId = closestGpu.id;
+
+  calcFpsBoost();
+
   const card = document.getElementById('hwScanResultCard');
   if (card) {
     card.style.display = 'flex';
-    document.getElementById('hwCpuVal').innerText = cores + ' потоков CPU';
-    document.getElementById('hwGpuVal').innerText = gpuName.slice(0, 32);
+    document.getElementById('hwCpuVal').innerText = closestCpu.shortName;
+    document.getElementById('hwGpuVal').innerText = closestGpu.shortName;
     document.getElementById('hwTierVal').innerText = tierLabel;
   }
 }
 
 window.addEventListener('load', () => {
+  initHardwareSelects();
   const gBtn = document.querySelector('#fpsGamePills .calc-tab.active');
   const pBtn = document.querySelector('#fpsPcPills .calc-tab.active');
   if (gBtn) selectFpsGame(gBtn);
   if (pBtn) selectFpsPc(pBtn);
+  calcFpsBoost();
 });
 
 // === 3. ЖИВОЙ ОСЦИЛЛОГРАФ СТАБИЛЬНОСТИ FRAMETIME (ДО / ПОСЛЕ) ===
